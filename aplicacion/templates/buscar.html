@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titulo %}Buscar · Solicitudes en Orden{% endblock %}
+{% block contenido %}
+<h1>Buscar solicitudes</h1>
+<p class="mu">Los filtros se combinan: cada resultado cumple todos. El folio exacto abre la solicitud. La fecha es la <b>fecha de solicitud</b>, no la de captura. Sin criterios se listan todas, la captura más reciente primero.</p>
+{% include "_errores.html" %}
+<form method="get">
+  <input type="hidden" name="buscar" value="1">
+  <div class="g">
+    <div><label for="folio">Folio</label><input id="folio" name="folio" placeholder="SOL-2026-0001" value="{{ a.folio or '' }}" autocomplete="off"></div>
+    <div><label for="modo">Fecha de solicitud</label>
+      <select id="modo" name="modo">
+        <option value="dia" {{ 'selected' if a.modo != 'rango' }}>Día exacto</option>
+        <option value="rango" {{ 'selected' if a.modo == 'rango' }}>Rango (extremos incluidos)</option>
+      </select></div>
+    <div><label for="f1">Fecha (o inicial)</label><input type="date" id="f1" name="f1" value="{{ a.f1 or '' }}"></div>
+    <div><label for="f2">Fecha final (solo rango)</label><input type="date" id="f2" name="f2" value="{{ a.f2 or '' }}"></div>
+    <div><label for="area_id">Área</label>
+      <select id="area_id" name="area_id"><option value="">Todas</option>
+        {% for ar in areas %}<option value="{{ ar.id }}" {{ 'selected' if a.area_id == ar.id|string }}>{{ ar.nombre }}</option>{% endfor %}
+      </select></div>
+    <div><label for="estado">Estado</label>
+      <select id="estado" name="estado"><option value="">Todos</option>
+        {% for e in ESTADOS %}<option {{ 'selected' if a.estado == e }}>{{ e }}</option>{% endfor %}
+      </select></div>
+  </div>
+  <button class="p" type="submit">Buscar</button> <a class="boton" href="{{ url_for('buscar') }}">Limpiar</a>
+</form>
+{% if resultados is not none %}
+  {% if not resultados %}
+  <p class="mu">No se encontraron solicitudes con esos criterios.</p>
+  {% else %}
+  <p class="mu">{{ total }} solicitud(es){{ ', la captura más reciente primero' if sin_criterios else ', por fecha de solicitud y orden de captura' }}. Página {{ pagina }} de {{ paginas }}.</p>
+  {% include "_tabla.html" %}
+  <div class="paginas">
+    {% set q = a.to_dict() %}
+    {% if pagina > 1 %}{% set _ = q.update({'pagina': pagina - 1}) %}<a class="boton" href="{{ url_for('buscar', **q) }}">← Anterior</a>{% endif %}
+    {% if pagina < paginas %}{% set _ = q.update({'pagina': pagina + 1}) %}<a class="boton" href="{{ url_for('buscar', **q) }}">Siguiente →</a>{% endif %}
+  </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

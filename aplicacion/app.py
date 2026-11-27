@@ -405,6 +405,117 @@ def registrar():
                            con_error={e.campo for e in errores}, nuevo=request.args.get("nuevo"))
 
 
+# ---------- Consultar detalle, historial y observaciones (RF-002, RF-006) ----------
+
+CONSULTA = """SELECT s.*, a.nombre AS area, m.nombre AS material, m.unidad, m.presentacion,
+                     m.decimales, m.maximo_c
+              FROM solicitudes s JOIN areas a ON a.id = s.area_id
+                                 JOIN materiales m ON m.id = s.material_id"""
+
+
+def solicitud(folio):
+    return bd().execute(CONSULTA + " WHERE s.folio = ?", (folio,)).fetchone()
+
+
+def mostrar_detalle(folio, errores=(), valores=None, seccion=None):
+    s = solicitud(folio)
+    if s is None:
+        abort(404)
+    obs = bd().execute("SELECT * FROM observaciones WHERE solicitud_id = ? ORDER BY id",
+                       (s["id"],)).fetchall()
+    hist = bd().execute("SELECT * FROM historial WHERE solicitud_id = ? ORDER BY id DESC",
+                        (s["id"],)).fetchall()  # SUP-010: el más reciente primero
+    return render_template("detalle.html", s=s, observaciones=obs, historial=hist,
+                           errores=errores, valores=valores or {}, seccion=seccion,
+                           areas=areas(), materiales=materiales()), (400 if errores else 200)
+
+
+@app.route("/solicitud/<folio>")
+@requiere_sesion
+def detalle(folio):
+    return mostrar_detalle(folio)
+
+
+@app.route("/solicitud/<folio>/observacion", methods=["POST"])
+@requiere_sesion
+def observar(folio):
+    """RF-006: hasta 1 000 caracteres; se agregan con responsable, fecha y hora."""
+    s = solicitud(folio) or abort(404)
+    if not usar_token():
+        return redirect(url_for("detalle", folio=folio))
+    texto = (request.form.get("texto") or "").strip()
+    if not texto:
+        return mostrar_detalle(folio, [ErrorRegla("ERR-001", "Complete «Observación».")],
+                               request.form, "observacion")
+    if len(texto) > LIMITE_OBSERVACION:
+        return mostrar_detalle(folio, [ErrorRegla("ERR-003", f"La observación admite hasta "
+                               f"{LIMITE_OBSERVACION} caracteres (tiene {len(texto)}).")],
+                               request.form, "observacion")
+    with transaccion() as con:
+        con.execute("INSERT INTO observaciones(solicitud_id, texto, responsable, fecha_hora)"
+                    " VALUES (?,?,?,?)", (s["id"], texto, usuario_actual(), marca()))
+    flash("Observación agregada; las anteriores no se modificaron.", "ok")
+    return redirect(url_for("detalle", folio=folio))
+
+
+# ---------- Buscar (RF-003, RN-010, RN-015) ----------
+
+@app.route("/buscar")
+@requiere_sesion
+def buscar():
+    a = request.args
+    folio = a.get("folio", "").strip().upper()
+    modo, f1, f2 = a.get("modo", "dia"), a.get("f1", "").strip(), a.get("f2", "").strip()
+    area_id, estado = a.get("area_id", ""), a.get("estado", "")
+    try:
+        pagina = max(1, int(a.get("pagina", "1")))
+    except ValueError:
+        pagina = 1
+    errores, resultados, total = [], None, 0
+    if "buscar" in a:
+        hay_filtros = bool(f1 or f2 or area_id or estado)
+        if folio and not hay_filtros:  # folio exacto: abre la solicitud directamente
+            if solicitud(folio):
+                return redirect(url_for("detalle", folio=folio))
+            errores.append(ErrorRegla("ERR-006", f"No existe una solicitud con el folio {folio}."))
+        else:
+            donde, params = [], []
+            if folio:
+                donde.append("s.folio = ?")
+                params.append(folio)
+            try:
+                if modo == "rango" and (f1 or f2):
+                    d1 = leer_fecha(f1, "Fecha inicial", "f1")
+                    d2 = leer_fecha(f2, "Fecha final", "f2")
+                    if d1 > d2:
+                        raise ErrorRegla("ERR-007", "La fecha inicial no puede ser posterior a la final.")
+                    donde.append("s.fecha_solicitud BETWEEN ? AND ?")  # extremos incluidos
+                    params += [d1.isoformat(), d2.isoformat()]
+                elif f1:
+                    donde.append("s.fecha_solicitud = ?")
+                    params.append(leer_fecha(f1, "Fecha", "f1").isoformat())
+            except ErrorRegla as e:
+                errores.append(e)
+            if area_id:
+                donde.append("s.area_id = ?")
+                params.append(area_id)
+            if estado in ESTADOS:
+                donde.append("s.estado = ?")
+                params.append(estado)
+            if not errores:
+                filtro = (" WHERE " + " AND ".join(donde)) if donde else ""
+                # Con filtros: por fecha de solicitud y orden de captura. Sin criterios: lo más reciente.
+                orden = " ORDER BY s.fecha_solicitud, s.id" if donde else " ORDER BY s.id DESC"
+                total = bd().execute("SELECT COUNT(*) FROM solicitudes s" + filtro,
+                                     params).fetchone()[0]
+                resultados = bd().execute(CONSULTA + filtro + orden + " LIMIT ? OFFSET ?",
+                                          params + [POR_PAGINA, (pagina - 1) * POR_PAGINA]).fetchall()
+    paginas = max(1, -(-total // POR_PAGINA))
+    return render_template("buscar.html", errores=errores, resultados=resultados, total=total,
+                           pagina=pagina, paginas=paginas, areas=areas(), a=a,
+                           sin_criterios=not (folio or f1 or f2 or area_id or estado))
+
+
 # ---------- Línea de comandos ----------
 
 USO = """Uso:

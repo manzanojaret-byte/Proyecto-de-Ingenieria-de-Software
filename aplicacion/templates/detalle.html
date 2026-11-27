@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}{{ s.folio }} · Solicitudes en Orden{% endblock %}
+{% block contenido %}
+<a href="{{ url_for('buscar') }}">← Volver a buscar</a>
+<h1>{{ s.folio }} <span class="b b-{{ s.estado.split()[0] }}">{{ s.estado }}</span></h1>
+{% include "_errores.html" %}
+<dl>
+  <dt>Fecha de solicitud</dt><dd>{{ s.fecha_solicitud }}</dd>
+  <dt>Fecha y hora de captura</dt><dd>{{ s.captura }} (la genera el sistema)</dd>
+  <dt>Área</dt><dd>{{ s.area }}</dd>
+  <dt>Material</dt><dd>{{ s.material }} · {{ s.unidad }} ({{ s.presentacion }})</dd>
+  <dt>Cantidad</dt><dd>{{ fmt_cantidad(s.cantidad_c, s) }} {{ s.unidad }}</dd>
+</dl>
+
+
+
+<h2>Observaciones</h2>
+{% if observaciones %}<ul>{% for o in observaciones %}<li>{{ o.fecha_hora[:16] }} · {{ o.responsable }} · {{ o.texto }}</li>{% endfor %}</ul>
+{% else %}<p class="mu">Sin observaciones.</p>{% endif %}
+<form method="post" action="{{ url_for('observar', folio=s.folio) }}" class="fila-form">
+  <input type="hidden" name="token" value="{{ nuevo_token() }}">
+  <div><label for="texto">Agregar observación (hasta 1 000 caracteres; se acumulan, no se editan)</label><input id="texto" name="texto" value="{{ valores.texto if seccion == 'observacion' else '' }}" autocomplete="off"></div>
+  <button type="submit">Agregar</button>
+</form>
+
+<h2>Historial de cambios</h2>
+<div class="tw"><table>
+  <thead><tr><th>Fecha y hora</th><th>Campo</th><th>Anterior</th><th>Nuevo</th><th>Responsable</th><th>Motivo</th></tr></thead>
+  <tbody>{% for h in historial %}<tr><td>{{ h.fecha_hora[:16] }}</td><td>{{ h.campo }}</td><td>{{ h.anterior or '—' }}</td><td>{{ h.nuevo }}</td><td>{{ h.responsable }}</td><td>{{ h.motivo }}</td></tr>{% endfor %}</tbody>
+</table></div>
+<p class="mu">El más reciente primero. El historial solo se agrega: no puede editarse ni borrarse. El responsable lo toma el sistema de la sesión.</p>
+{% endblock %}

@@ -21,6 +21,7 @@
 {% if usuario_actual() %}
 <nav>
   <a href="{{ url_for('registrar') }}" class="{{ 'on' if request.endpoint == 'registrar' }}">Registrar</a>
+  <a href="{{ url_for('buscar') }}" class="{{ 'on' if request.endpoint in ('buscar', 'detalle') }}">Buscar</a>
 </nav>
 {% endif %}
 <main class="{{ 'solo' if not usuario_actual() else '' }}">

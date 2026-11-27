@@ -1,0 +1,12 @@
+<div class="tw"><table>
+  <thead><tr><th>Folio</th><th>Fecha de solicitud</th><th>Fecha de captura</th><th>Área</th><th>Material</th><th class="num">Cantidad</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for s in resultados %}
+  <tr class="fila" onclick="location.href='{{ url_for('detalle', folio=s.folio) }}'">
+    <td><a href="{{ url_for('detalle', folio=s.folio) }}"><b>{{ s.folio }}</b></a></td><td>{{ s.fecha_solicitud }}</td><td>{{ s.captura[:16] }}</td>
+    <td>{{ s.area }}</td><td>{{ s.material }}</td><td class="num">{{ fmt_cantidad(s.cantidad_c, s) }} {{ s.unidad }}</td>
+    <td><span class="b b-{{ s.estado.split()[0] }}">{{ s.estado }}</span></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
