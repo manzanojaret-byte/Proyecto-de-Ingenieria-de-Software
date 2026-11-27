@@ -20,6 +20,7 @@
 </header>
 {% if usuario_actual() %}
 <nav>
+  <a href="{{ url_for('pendientes') }}" class="{{ 'on' if request.endpoint == 'pendientes' }}">Pendientes</a>
   <a href="{{ url_for('registrar') }}" class="{{ 'on' if request.endpoint == 'registrar' }}">Registrar</a>
   <a href="{{ url_for('buscar') }}" class="{{ 'on' if request.endpoint in ('buscar', 'detalle') }}">Buscar</a>
 </nav>

@@ -12,6 +12,19 @@
   <dt>Cantidad</dt><dd>{{ fmt_cantidad(s.cantidad_c, s) }} {{ s.unidad }}</dd>
 </dl>
 
+<h2>Cambiar estado</h2>
+{% set destinos = TRANSICIONES[s.estado] %}
+{% if destinos %}
+<form method="post" action="{{ url_for('cambiar_estado', folio=s.folio) }}" class="fila-form">
+  <input type="hidden" name="token" value="{{ nuevo_token() }}"><input type="hidden" name="version" value="{{ s.version }}">
+  <div><label for="destino">Estado destino</label><select id="destino" name="destino"><option value="">Elija…</option>
+    {% for d in destinos %}<option {{ 'selected' if valores.destino == d }}>{{ d }}</option>{% endfor %}</select></div>
+  <div><label for="motivo_estado">Motivo *</label><input id="motivo_estado" name="motivo" value="{{ valores.motivo if seccion == 'estado' else '' }}" autocomplete="off"></div>
+  <button class="p" type="submit">Cambiar estado</button>
+</form>
+{% else %}
+<p class="mu">{{ s.estado }} es un estado final: no admite cambios de estado ni se reabre. Solo puede corregirse dejando constancia.</p>
+{% endif %}
 
 
 <h2>Observaciones</h2>

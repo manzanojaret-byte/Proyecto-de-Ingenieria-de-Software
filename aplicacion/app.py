@@ -365,7 +365,8 @@ def siguiente_folio(con):
 @app.route("/")
 @requiere_sesion
 def inicio():
-    return redirect(url_for("registrar"))
+    return redirect(url_for("pendientes"))
+
 
 
 @app.route("/registrar", methods=["GET", "POST"])
@@ -514,6 +515,78 @@ def buscar():
     return render_template("buscar.html", errores=errores, resultados=resultados, total=total,
                            pagina=pagina, paginas=paginas, areas=areas(), a=a,
                            sin_criterios=not (folio or f1 or f2 or area_id or estado))
+
+
+# ---------- Cambiar estado (RF-004, RN-007) y pendientes (RF-007, RN-009) ----------
+
+TRANSICIONES = {  # RN-007: cualquier transición no listada está prohibida (ERR-004)
+    "Registrada": ["En proceso", "Cancelada"],
+    "En proceso": ["Entregada", "Cancelada"],
+    "Entregada": [],
+    "Cancelada": [],
+}
+app.jinja_env.globals.update(TRANSICIONES=TRANSICIONES)
+
+
+class Conflicto(Exception):
+    """ERR-009: la solicitud cambió desde que se mostró."""
+
+
+def actualizar(con, s, campos, valores):
+    """Cambia la solicitud solo si sigue en la versión mostrada (evita pisar un cambio ajeno)."""
+    asignar = ", ".join(f"{c} = ?" for c in campos)
+    cur = con.execute(f"UPDATE solicitudes SET {asignar}, version = version + 1 "
+                      "WHERE id = ? AND version = ?", (*valores, s["id"], s["version"]))
+    if cur.rowcount != 1:
+        raise Conflicto()
+
+
+def version_mostrada(s):
+    return request.form.get("version", "") == str(s["version"])
+
+
+ERR_CONFLICTO = ErrorRegla("ERR-009", "La solicitud cambió desde que la abrió; vuelva a abrirla.")
+
+
+@app.route("/solicitud/<folio>/estado", methods=["POST"])
+@requiere_sesion
+def cambiar_estado(folio):
+    s = solicitud(folio) or abort(404)
+    if not usar_token():
+        return redirect(url_for("detalle", folio=folio))
+    destino, motivo = request.form.get("destino", ""), (request.form.get("motivo") or "").strip()
+    error = None
+    if not destino:
+        error = ErrorRegla("ERR-001", "Elija el estado destino.")
+    elif not motivo:
+        error = ErrorRegla("ERR-005", "Indique el motivo del cambio.")
+    elif destino not in TRANSICIONES[s["estado"]]:
+        error = ErrorRegla("ERR-004", f"No se puede pasar de {s['estado']} a {destino}. "
+                           "El estado y el historial quedan sin cambios.")
+    elif not version_mostrada(s):
+        error = ERR_CONFLICTO
+    if error is None:
+        try:
+            with transaccion() as con:
+                actualizar(con, s, ["estado"], [destino])
+                anotar(con, s["id"], "Estado", s["estado"], destino, motivo)
+        except Conflicto:
+            error = ERR_CONFLICTO
+    if error:
+        return mostrar_detalle(folio, [error], request.form, "estado")
+    flash(f"Estado actualizado a {destino} y registrado en el historial.", "ok")
+    return redirect(url_for("detalle", folio=folio))
+
+
+@app.route("/pendientes")
+@requiere_sesion
+def pendientes():
+    """RN-009: Registradas y En proceso, de la fecha de solicitud más antigua a la más reciente;
+    si coinciden, por orden de captura. Solo en pantalla (RES-003)."""
+    filas = bd().execute(CONSULTA + " WHERE s.estado IN (?, ?) ORDER BY s.fecha_solicitud, s.id",
+                         PENDIENTES).fetchall()
+    dias = {f["id"]: (hoy() - date.fromisoformat(f["fecha_solicitud"])).days for f in filas}
+    return render_template("pendientes.html", filas=filas, dias=dias)
 
 
 # ---------- Línea de comandos ----------

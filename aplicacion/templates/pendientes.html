@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Pendientes · Solicitudes en Orden{% endblock %}
+{% block contenido %}
+<h1>Lista de pendientes</h1>
+<p class="mu">Registradas y En proceso, de la fecha de solicitud más antigua a la más reciente; si coinciden, por orden de captura. No incluye entregadas ni canceladas.</p>
+{% if not filas %}
+<p class="mu">No hay solicitudes pendientes.</p>
+{% else %}
+<div class="tw"><table>
+  <thead><tr><th>Folio</th><th>Fecha de solicitud</th><th>Área</th><th>Material</th><th class="num">Cantidad</th><th>Estado</th><th class="num">Días abierta</th></tr></thead>
+  <tbody>
+  {% for s in filas %}
+  <tr class="fila" onclick="location.href='{{ url_for('detalle', folio=s.folio) }}'">
+    <td><a href="{{ url_for('detalle', folio=s.folio) }}"><b>{{ s.folio }}</b></a></td><td>{{ s.fecha_solicitud }}</td><td>{{ s.area }}</td><td>{{ s.material }}</td>
+    <td class="num">{{ fmt_cantidad(s.cantidad_c, s) }} {{ s.unidad }}</td>
+    <td><span class="b b-{{ s.estado.split()[0] }}">{{ s.estado }}</span></td><td class="num">{{ dias[s.id] }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+{% endblock %}
