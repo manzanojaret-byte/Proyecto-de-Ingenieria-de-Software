@@ -200,7 +200,7 @@ def leer_cantidad(texto, material, maximo_c=None, campo="cantidad"):
         raise ErrorRegla("ERR-003", "La cantidad debe ser un número mayor que cero.", campo)
     entero, _, dec = texto.partition(".")
     if dec and material["decimales"] == 0:
-        raise ErrorRegla("ERR-003", f"{material['nombre']} se pide por {material['unidad']}: "
+        raise ErrorRegla("ERR-003", f"Este material se pide por {material['unidad']}: "
                          "solo admite números enteros.", campo)
     if len(dec) > material["decimales"]:
         raise ErrorRegla("ERR-003", "La cantidad admite hasta 2 decimales.", campo)
@@ -212,7 +212,7 @@ def validar_centesimas(cent, material, maximo_c=None, campo="cantidad"):
     if cent <= 0:
         raise ErrorRegla("ERR-003", "La cantidad debe ser un número mayor que cero.", campo)
     if material["decimales"] == 0 and cent % 100:
-        raise ErrorRegla("ERR-003", f"{material['nombre']} se pide por {material['unidad']}: "
+        raise ErrorRegla("ERR-003", f"Este material se pide por {material['unidad']}: "
                          "solo admite números enteros.", campo)
     tope = material["maximo_c"] if maximo_c is None else maximo_c
     if cent > tope:

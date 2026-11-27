@@ -14,6 +14,7 @@ def corregir(c, campo, valor, motivo="Corrección de captura", folio="SOL-2026-0
 def test_ca010_correccion_conserva_lo_anterior(cliente):
     registrar(cliente, cantidad="10")
     assert "ERR-005" in corregir(cliente, "cantidad", "8", motivo="")
+    assert "ERR-003" in corregir(cliente, "cantidad", "2.5")       # P-04: antes fallaba con error 500
     assert filas("SELECT cantidad_c FROM solicitudes")[0][0] == 1000
     corregir(cliente, "cantidad", "8", motivo="Faltaron hojas para el cierre")
     h = filas("SELECT * FROM historial WHERE campo = 'Cantidad'")[0]
