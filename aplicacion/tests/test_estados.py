@@ -1,5 +1,12 @@
-"""RF-004 y RF-007: CA-003 (folio de cancelada), CA-008, CA-009, CA-012 y ERR-009."""
+"""RF-004 y RF-007 con CAM-001: CA-003, CA-008, CA-009, CA-012 y ERR-009.
+Con entregas parciales, Entregada se alcanza al completar la cantidad (RN-018)."""
 from conftest import filas, registrar, token
+
+
+def entregar_todo(c, folio):
+    from test_entregas import entregar
+    s = filas("SELECT cantidad_c FROM solicitudes WHERE folio = ?", folio)[0][0]
+    return entregar(c, str(s // 100), folio=folio)
 
 
 def estado(c, folio, destino, motivo="Motivo de prueba", version=None):
@@ -18,7 +25,7 @@ def test_ca008_recorrido_completo_con_historial(cliente):
     registrar(cliente)
     registrar(cliente)
     estado(cliente, "SOL-2026-0001", "En proceso", "Material disponible")
-    estado(cliente, "SOL-2026-0001", "Entregada", "Entregado completo")
+    entregar_todo(cliente, "SOL-2026-0001")
     estado(cliente, "SOL-2026-0002", "En proceso")
     estado(cliente, "SOL-2026-0002", "Cancelada", "Duplicada")
     assert estado_de("SOL-2026-0001") == "Entregada" and estado_de("SOL-2026-0002") == "Cancelada"
@@ -26,7 +33,7 @@ def test_ca008_recorrido_completo_con_historial(cliente):
               "ON s.id = h.solicitud_id WHERE s.folio = 'SOL-2026-0001' AND campo = 'Estado' ORDER BY h.id")
     assert [(x["anterior"], x["nuevo"], x["motivo"]) for x in h] == [
         ("Registrada", "En proceso", "Material disponible"),
-        ("En proceso", "Entregada", "Entregado completo")]
+        ("En proceso", "Entregada", "Entrega completa")]
     assert h[0]["responsable"] == "Laura Méndez"
 
 
@@ -35,11 +42,12 @@ def test_ca009_transiciones_no_permitidas(cliente):
     registrar(cliente)
     assert "ERR-004" in estado(cliente, "SOL-2026-0001", "Entregada")        # salto
     estado(cliente, "SOL-2026-0002", "En proceso")
-    estado(cliente, "SOL-2026-0002", "Entregada")
+    assert "ERR-004" in estado(cliente, "SOL-2026-0002", "Entregada")        # ya no se marca a mano
+    entregar_todo(cliente, "SOL-2026-0002")
     assert "ERR-004" in estado(cliente, "SOL-2026-0002", "En proceso")       # reabrir
     assert "ERR-005" in estado(cliente, "SOL-2026-0001", "Cancelada", motivo="  ")
     assert estado_de("SOL-2026-0001") == "Registrada" and estado_de("SOL-2026-0002") == "Entregada"
-    assert filas("SELECT COUNT(*) FROM historial WHERE campo = 'Estado'")[0][0] == 2
+    assert filas("SELECT COUNT(*) FROM historial WHERE campo = 'Estado'")[0][0] == 2   # proceso y entrega
 
 
 def test_ca003_folio_de_cancelada_no_se_reutiliza(cliente):
@@ -64,7 +72,7 @@ def test_ca012_pendientes_en_orden_sin_finales(cliente):
     registrar(cliente, fecha="2026-10-26")   # 0005 -> Cancelada
     estado(cliente, "SOL-2026-0001", "En proceso")
     estado(cliente, "SOL-2026-0004", "En proceso")
-    estado(cliente, "SOL-2026-0004", "Entregada")
+    entregar_todo(cliente, "SOL-2026-0004")
     estado(cliente, "SOL-2026-0005", "Cancelada")
     html = cliente.get("/pendientes").get_data(as_text=True)
     orden = [f for f in ("SOL-2026-0002", "SOL-2026-0001", "SOL-2026-0003") if f in html]

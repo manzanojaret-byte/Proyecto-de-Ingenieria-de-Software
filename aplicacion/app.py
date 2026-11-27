@@ -168,6 +168,7 @@ def transaccion():
 
 def inicializar_bd(con):
     con.executescript(ESQUEMA)
+    con.executescript(ESQUEMA_ENTREGAS)
     for nombre in AREAS:
         con.execute("INSERT OR IGNORE INTO areas(nombre) VALUES (?)", (nombre,))
     for nombre, unidad, pres, dec, maximo in MATERIALES:
@@ -435,7 +436,12 @@ def mostrar_detalle(folio, errores=(), valores=None, seccion=None):
                        (s["id"],)).fetchall()
     hist = bd().execute("SELECT * FROM historial WHERE solicitud_id = ? ORDER BY id DESC",
                         (s["id"],)).fetchall()  # SUP-010: el más reciente primero
+    ents = bd().execute("SELECT * FROM entregas WHERE solicitud_id = ? ORDER BY id",
+                        (s["id"],)).fetchall()
+    ya = sum(e["cantidad_c"] for e in ents)
     return render_template("detalle.html", s=s, observaciones=obs, historial=hist,
+                           entregas=ents, entregado=ya, falta=s["cantidad_c"] - ya,
+                           hoy=hoy().isoformat(),
                            errores=errores, valores=valores or {}, seccion=seccion,
                            areas=areas(), materiales=materiales()), (400 if errores else 200)
 
@@ -528,9 +534,9 @@ def buscar():
 
 # ---------- Cambiar estado (RF-004, RN-007) y pendientes (RF-007, RN-009) ----------
 
-TRANSICIONES = {  # RN-007: cualquier transición no listada está prohibida (ERR-004)
+TRANSICIONES = {  # RN-007; con CAM-001 se llega a Entregada solo al completar las entregas (RN-018)
     "Registrada": ["En proceso", "Cancelada"],
-    "En proceso": ["Entregada", "Cancelada"],
+    "En proceso": ["Cancelada"],
     "Entregada": [],
     "Cancelada": [],
 }
@@ -592,8 +598,12 @@ def cambiar_estado(folio):
 def pendientes():
     """RN-009: Registradas y En proceso, de la fecha de solicitud más antigua a la más reciente;
     si coinciden, por orden de captura. Solo en pantalla (RES-003)."""
-    filas = bd().execute(CONSULTA + " WHERE s.estado IN (?, ?) ORDER BY s.fecha_solicitud, s.id",
-                         PENDIENTES).fetchall()
+    filas = bd().execute(
+        "SELECT q.*, q.cantidad_c - q.entregado_c AS falta_c FROM ("
+        "SELECT s.*, a.nombre AS area, m.nombre AS material, m.unidad, m.decimales,"
+        " (SELECT COALESCE(SUM(e.cantidad_c), 0) FROM entregas e WHERE e.solicitud_id = s.id) AS entregado_c"
+        " FROM solicitudes s JOIN areas a ON a.id = s.area_id JOIN materiales m ON m.id = s.material_id"
+        " WHERE s.estado IN (?, ?)) q ORDER BY q.fecha_solicitud, q.id", PENDIENTES).fetchall()
     dias = {f["id"]: (hoy() - date.fromisoformat(f["fecha_solicitud"])).days for f in filas}
     return render_template("pendientes.html", filas=filas, dias=dias)
 
@@ -623,6 +633,9 @@ def nuevo_valor(s, campo, texto):
         m = bd().execute("SELECT * FROM materiales WHERE nombre = ? COLLATE NOCASE", (texto,)).fetchone()
         if not m:
             raise ErrorRegla("ERR-001", "Escriba un material del catálogo.")
+        if entregado(s["id"]):
+            raise ErrorRegla("ERR-003", "No se cambia el material de una solicitud con entregas "
+                             "registradas.")
         # La cantidad se revalida con la unidad y el máximo vigente del material nuevo.
         cant = validar_centesimas(s["cantidad_c"], m, campo="valor")
         return (["material_id", "cantidad_c", "maximo_aplicado_c"], [m["id"], cant, m["maximo_c"]],
@@ -630,6 +643,13 @@ def nuevo_valor(s, campo, texto):
     if campo == "cantidad":
         # RN-011: una solicitud anterior se revisa con la regla con la que se registró.
         cant = leer_cantidad(texto, s, maximo_c=s["maximo_aplicado_c"], campo="valor")
+        ya = entregado(s["id"])
+        if cant < ya:  # CAM-001: no por debajo de lo ya entregado
+            raise ErrorRegla("ERR-003", f"La cantidad no puede ser menor que lo ya entregado "
+                             f"({fmt_cantidad(ya, s)} {s['unidad']}).")
+        if s["estado"] == "Entregada" and cant > ya:  # RN-008: una Entregada no se reabre
+            raise ErrorRegla("ERR-003", "Una solicitud Entregada no se reabre: la cantidad no puede "
+                             "quedar mayor que lo entregado.")
         return (["cantidad_c"], [cant], f"{fmt_cantidad(s['cantidad_c'], s)} {s['unidad']}",
                 f"{fmt_cantidad(cant, s)} {s['unidad']}")
     raise ErrorRegla("ERR-001", "Elija el campo que desea corregir.")
@@ -653,6 +673,12 @@ def corregir(folio):
         with transaccion() as con:
             actualizar(con, s, columnas, valores)
             anotar(con, s["id"], CAMPOS_CORREGIBLES[campo], antes, despues, motivo)
+            if (campo == "cantidad" and s["estado"] == "En proceso"
+                    and valores[0] == entregado(s["id"], con)):  # RN-018: ya no falta nada
+                con.execute("UPDATE solicitudes SET estado = 'Entregada' WHERE id = ?", (s["id"],))
+                anotar(con, s["id"], "Estado", "En proceso", "Entregada",
+                       "La cantidad corregida ya está entregada")
+
     except ErrorRegla as e:
         return mostrar_detalle(folio, [e], request.form, "correccion")
     except Conflicto:
@@ -741,6 +767,75 @@ def respaldos_vista():
     lista = [(n, os.path.getsize(os.path.join(ruta_respaldos(), n))) for n in respaldos()]
     return render_template("respaldos.html", lista=lista, carpeta=ruta_respaldos(),
                            base=ruta_bd(), conservar=RESPALDOS_A_CONSERVAR)
+
+
+# ---------- CAM-001: entregas parciales (RF-008, RN-016 a RN-018) ----------
+# Pendiente de autorización de la cliente. Propuestas de la sección 7 del análisis de impacto.
+
+ESQUEMA_ENTREGAS = """
+CREATE TABLE IF NOT EXISTS entregas (
+  id INTEGER PRIMARY KEY, solicitud_id INTEGER NOT NULL REFERENCES solicitudes(id),
+  cantidad_c INTEGER NOT NULL CHECK (cantidad_c > 0), fecha_entrega TEXT NOT NULL,
+  registrada TEXT NOT NULL, responsable TEXT NOT NULL);
+CREATE TRIGGER IF NOT EXISTS entregas_sin_editar BEFORE UPDATE ON entregas
+  BEGIN SELECT RAISE(ABORT, 'Las entregas no se editan'); END;
+CREATE TRIGGER IF NOT EXISTS entregas_sin_borrar BEFORE DELETE ON entregas
+  BEGIN SELECT RAISE(ABORT, 'Las entregas no se borran'); END;
+"""
+
+
+def entregado(sol_id, con=None):
+    return (con or bd()).execute("SELECT COALESCE(SUM(cantidad_c), 0) FROM entregas "
+                                 "WHERE solicitud_id = ?", (sol_id,)).fetchone()[0]
+
+
+@app.route("/solicitud/<folio>/entrega", methods=["POST"])
+@requiere_sesion
+def registrar_entrega(folio):
+    s = solicitud(folio) or abort(404)
+    if not usar_token():
+        return redirect(url_for("detalle", folio=folio))
+    try:
+        if s["estado"] not in PENDIENTES:
+            raise ErrorRegla("ERR-004", f"No se registran entregas en una solicitud {s['estado']}.")
+        ya = entregado(s["id"])
+        falta = s["cantidad_c"] - ya
+        cant = leer_cantidad(request.form.get("cantidad"), s, maximo_c=10 ** 12, campo="entrega")
+        if cant > falta:  # RN-016
+            raise ErrorRegla("ERR-011", f"La entrega ({fmt_cantidad(cant, s)}) supera lo pendiente "
+                             f"({fmt_cantidad(falta, s)} {s['unidad']}). No se guardó nada.")
+        f = leer_fecha(request.form.get("fecha_entrega"), "Fecha de entrega", "fecha_entrega")
+        if f > hoy() or f.isoformat() < s["fecha_solicitud"]:  # RN-017
+            raise ErrorRegla("ERR-012", "La fecha de entrega debe ser de hoy o anterior, y no "
+                             "anterior a la fecha de solicitud.")
+        if not version_mostrada(s):
+            raise Conflicto()
+        nuevo_falta = falta - cant
+        destino = "Entregada" if nuevo_falta == 0 else "En proceso"  # RN-018
+        with transaccion() as con:
+            con.execute("INSERT INTO entregas(solicitud_id, cantidad_c, fecha_entrega, registrada,"
+                        " responsable) VALUES (?,?,?,?,?)",
+                        (s["id"], cant, f.isoformat(), marca(), usuario_actual()))
+            actualizar(con, s, ["estado"], [destino])
+            u = s["unidad"]
+            anotar(con, s["id"], "Entrega", f"Entregado {fmt_cantidad(ya, s)} de "
+                   f"{fmt_cantidad(s['cantidad_c'], s)} {u}",
+                   f"Entregado {fmt_cantidad(ya + cant, s)} {u}; falta {fmt_cantidad(nuevo_falta, s)} {u}",
+                   f"Entrega del {f.isoformat()}")
+            if destino != s["estado"]:
+                anotar(con, s["id"], "Estado", s["estado"], destino,
+                       "Entrega completa" if destino == "Entregada" else "Primera entrega")
+    except ErrorRegla as e:
+        return mostrar_detalle(folio, [e], request.form, "entrega")
+    except Conflicto:
+        return mostrar_detalle(folio, [ERR_CONFLICTO], request.form, "entrega")
+    if destino == "Entregada":
+        flash("Entrega registrada. Se completó la cantidad: la solicitud pasó a Entregada y salió "
+              "de pendientes.", "ok")
+    else:
+        flash(f"Entrega registrada. Faltan {fmt_cantidad(nuevo_falta, s)} {s['unidad']} bajo el "
+              f"mismo folio.", "ok")
+    return redirect(url_for("detalle", folio=folio))
 
 
 # ---------- Línea de comandos ----------
