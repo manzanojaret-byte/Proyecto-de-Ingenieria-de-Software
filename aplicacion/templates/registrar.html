@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar · Solicitudes en Orden{% endblock %}
+{% block contenido %}
+<h1>Registrar solicitud</h1>
+<p class="mu">Un material por solicitud. Se guarda completa o no se guarda. El folio y la fecha y hora de captura los genera el sistema.</p>
+{% include "_errores.html" %}
+{% if nuevo %}<p><a class="boton" href="/solicitud/{{ nuevo }}">Ver {{ nuevo }}</a></p>{% endif %}
+<form method="post" novalidate>
+  <input type="hidden" name="token" value="{{ nuevo_token() }}">
+  <div class="g">
+    <div><label for="fecha_solicitud">Fecha de solicitud *</label>
+      <input type="date" id="fecha_solicitud" name="fecha_solicitud" value="{{ valores.fecha_solicitud or '' }}" class="{{ 'mal' if 'fecha_solicitud' in con_error }}"></div>
+    <div><label for="area_id">Área *</label>
+      <select id="area_id" name="area_id" class="{{ 'mal' if 'area_id' in con_error }}">
+        <option value="">Elija un área…</option>
+        {% for a in areas %}<option value="{{ a.id }}" {{ 'selected' if valores.area_id == a.id|string }}>{{ a.nombre }}</option>{% endfor %}
+      </select></div>
+    <div><label for="material_id">Material *</label>
+      <select id="material_id" name="material_id" class="{{ 'mal' if 'material_id' in con_error }}">
+        <option value="">Elija un material…</option>
+        {% for m in materiales %}<option value="{{ m.id }}" {{ 'selected' if valores.material_id == m.id|string }}>{{ m.nombre }} — {{ m.unidad }} ({{ m.presentacion }}), máx. {{ fmt_cantidad(m.maximo_c, m) }}</option>{% endfor %}
+      </select></div>
+    <div><label for="cantidad">Cantidad *</label>
+      <input id="cantidad" name="cantidad" inputmode="decimal" autocomplete="off" value="{{ valores.cantidad or '' }}" class="{{ 'mal' if 'cantidad' in con_error }}"></div>
+  </div>
+  <label for="observacion">Observación inicial (opcional, hasta 1 000 caracteres)</label>
+  <textarea id="observacion" name="observacion" class="{{ 'mal' if 'observacion' in con_error }}">{{ valores.observacion or '' }}</textarea>
+  <p><button class="p" type="submit">Guardar solicitud</button></p>
+</form>
+{% endblock %}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}Solicitudes en Orden{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body><div class="w">
+<header>
+  <a class="marca" href="{{ url_for('inicio') if usuario_actual() else url_for('entrar') }}">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#fff"/><path d="M9 11h12M9 17h9M9 23h7" stroke="#0F4C5C" stroke-width="3" stroke-linecap="round"/><path d="M20 22l3 3 6-7" fill="none" stroke="#E09F3E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Solicitudes en Orden</a>
+  {% if usuario_actual() %}
+  <form class="sesion" method="post" action="{{ url_for('salir') }}">
+    <span>Sesión: <b>{{ usuario_actual() }}</b> · auxiliar</span>
+    <button type="submit">Salir</button>
+  </form>
+  {% endif %}
+</header>
+{% if usuario_actual() %}
+<nav>
+  <a href="{{ url_for('registrar') }}" class="{{ 'on' if request.endpoint == 'registrar' }}">Registrar</a>
+</nav>
+{% endif %}
+<main class="{{ 'solo' if not usuario_actual() else '' }}">
+  {% for categoria, texto in get_flashed_messages(with_categories=true) %}
+  <div class="msj {{ categoria }}" role="status">{{ texto }}</div>
+  {% endfor %}
+  {% block contenido %}{% endblock %}
+</main>
+<footer>Equipo I · 502-B · Ingeniería de Software · UTM</footer>
+</div></body>
+</html>

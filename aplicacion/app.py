@@ -1,0 +1,439 @@
+"""Solicitudes en Orden: control de solicitudes de material de una oficina.
+
+Aplicación web de un solo módulo (Flask + SQLite). Cada regla cita su ID del SRS
+(RF, RN, ERR, PER, CAL) para mantener la trazabilidad con la especificación.
+"""
+import os
+import re
+import secrets
+import shutil
+import sqlite3
+import sys
+from contextlib import contextmanager
+from datetime import date, datetime
+from functools import wraps
+
+from flask import (Flask, abort, flash, g, redirect, render_template, request,
+                   session, url_for)
+from werkzeug.security import check_password_hash, generate_password_hash
+
+ESTADOS = ["Registrada", "En proceso", "Entregada", "Cancelada"]
+PENDIENTES = ("Registrada", "En proceso")  # RN-009
+LIMITE_OBSERVACION = 1000                  # FUE-007
+POR_PAGINA = 10                            # RN-015
+RESPALDOS_A_CONSERVAR = 30                 # CAL-004 (propuesta, PEN-015)
+
+# Catálogos aprobados por la cliente el 2026-11-03 (FUE-007).
+# (nombre, unidad, presentación, decimales permitidos, máximo inclusivo)
+AREAS = ["Administración", "Contabilidad", "Recursos Humanos", "Sistemas",
+         "Dirección", "Archivo", "Almacén"]
+MATERIALES = [
+    ("Carpetas", "pieza", "1 carpeta", 0, 50),
+    ("Papel bond tamaño carta", "paquete", "500 hojas", 0, 20),
+    ("Folders tamaño carta", "paquete", "25 folders", 0, 10),
+    ("Bolígrafos", "pieza", "1 bolígrafo", 0, 100),
+    ("Lápices", "pieza", "1 lápiz", 0, 100),
+    ("Marcadores", "pieza", "1 marcador", 0, 30),
+    ("Grapas", "caja", "5 000 grapas 26/6", 0, 20),
+    ("Engrapadoras", "pieza", "1 engrapadora", 0, 5),
+    ("Cinta adhesiva", "rollo", "18 mm × 33 m", 0, 20),
+    ("Pegamento líquido", "litro", "1 litro", 2, 5),
+]
+
+ESQUEMA = """
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INTEGER PRIMARY KEY, usuario TEXT UNIQUE NOT NULL,
+  nombre TEXT NOT NULL, hash TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS areas (
+  id INTEGER PRIMARY KEY, nombre TEXT UNIQUE NOT NULL);
+CREATE TABLE IF NOT EXISTS materiales (
+  id INTEGER PRIMARY KEY, nombre TEXT UNIQUE NOT NULL, unidad TEXT NOT NULL,
+  presentacion TEXT NOT NULL, decimales INTEGER NOT NULL,
+  maximo_c INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS folios (
+  anio INTEGER PRIMARY KEY, ultimo INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS solicitudes (
+  id INTEGER PRIMARY KEY, folio TEXT UNIQUE NOT NULL,
+  fecha_solicitud TEXT NOT NULL, captura TEXT NOT NULL,
+  area_id INTEGER NOT NULL REFERENCES areas(id),
+  material_id INTEGER NOT NULL REFERENCES materiales(id),
+  cantidad_c INTEGER NOT NULL CHECK (cantidad_c > 0),
+  maximo_aplicado_c INTEGER NOT NULL,
+  estado TEXT NOT NULL DEFAULT 'Registrada',
+  version INTEGER NOT NULL DEFAULT 1,
+  registro_usuario_id INTEGER NOT NULL REFERENCES usuarios(id));
+CREATE TABLE IF NOT EXISTS observaciones (
+  id INTEGER PRIMARY KEY, solicitud_id INTEGER NOT NULL REFERENCES solicitudes(id),
+  texto TEXT NOT NULL, responsable TEXT NOT NULL, fecha_hora TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS historial (
+  id INTEGER PRIMARY KEY, solicitud_id INTEGER NOT NULL REFERENCES solicitudes(id),
+  campo TEXT NOT NULL, anterior TEXT, nuevo TEXT NOT NULL,
+  responsable TEXT NOT NULL, fecha_hora TEXT NOT NULL, motivo TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_sol_fecha ON solicitudes(fecha_solicitud);
+CREATE INDEX IF NOT EXISTS ix_sol_estado ON solicitudes(estado);
+-- RES-004: el historial y las observaciones solo se agregan.
+CREATE TRIGGER IF NOT EXISTS historial_sin_editar BEFORE UPDATE ON historial
+  BEGIN SELECT RAISE(ABORT, 'El historial no se edita'); END;
+CREATE TRIGGER IF NOT EXISTS historial_sin_borrar BEFORE DELETE ON historial
+  BEGIN SELECT RAISE(ABORT, 'El historial no se borra'); END;
+CREATE TRIGGER IF NOT EXISTS obs_sin_editar BEFORE UPDATE ON observaciones
+  BEGIN SELECT RAISE(ABORT, 'Las observaciones no se editan'); END;
+CREATE TRIGGER IF NOT EXISTS obs_sin_borrar BEFORE DELETE ON observaciones
+  BEGIN SELECT RAISE(ABORT, 'Las observaciones no se borran'); END;
+"""
+
+
+def carpeta_datos():
+    """Ubicación de datos y respaldos (CAL-004). Propuesta pendiente de confirmar (PEN-015)."""
+    if os.environ.get("SEO_DATOS"):
+        return os.environ["SEO_DATOS"]
+    if os.name == "nt":
+        return r"C:\SolicitudesEnOrden"
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos")
+
+
+def clave_secreta(carpeta):
+    """Clave de las sesiones; se crea una vez y se guarda junto a los datos."""
+    ruta = os.path.join(carpeta, "clave.txt")
+    if not os.path.exists(ruta):
+        os.makedirs(carpeta, exist_ok=True)
+        with open(ruta, "w") as f:
+            f.write(secrets.token_hex(32))
+    with open(ruta) as f:
+        return f.read().strip()
+
+
+app = Flask(__name__)
+app.config.update(
+    SECRET_KEY=os.environ.get("SEO_CLAVE") or clave_secreta(carpeta_datos()),
+    DATOS=carpeta_datos(),
+    RELOJ=datetime.now,  # se reemplaza en las pruebas (reloj inyectable, R08)
+)
+
+
+def ruta_bd():
+    return os.path.join(app.config["DATOS"], "datos", "solicitudes.db")
+
+
+def ruta_respaldos():
+    return os.path.join(app.config["DATOS"], "respaldos")
+
+
+def ahora():
+    return app.config["RELOJ"]()
+
+
+def hoy():
+    return ahora().date()
+
+
+def marca():
+    return ahora().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def conectar(ruta=None):
+    ruta = ruta or ruta_bd()
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    con = sqlite3.connect(ruta, isolation_level=None)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA foreign_keys = ON")
+    return con
+
+
+def bd():
+    if "bd" not in g:
+        g.bd = conectar()
+    return g.bd
+
+
+@app.teardown_appcontext
+def cerrar_bd(_):
+    con = g.pop("bd", None)
+    if con is not None:
+        con.close()
+
+
+@contextmanager
+def transaccion():
+    """RN-012: cada operación se confirma completa o no se confirma."""
+    con = bd()
+    con.execute("BEGIN IMMEDIATE")
+    try:
+        yield con
+        con.execute("COMMIT")
+    except Exception:
+        con.execute("ROLLBACK")
+        raise
+
+
+def inicializar_bd(con):
+    con.executescript(ESQUEMA)
+    for nombre in AREAS:
+        con.execute("INSERT OR IGNORE INTO areas(nombre) VALUES (?)", (nombre,))
+    for nombre, unidad, pres, dec, maximo in MATERIALES:
+        con.execute(
+            "INSERT OR IGNORE INTO materiales(nombre, unidad, presentacion, decimales, maximo_c)"
+            " VALUES (?,?,?,?,?)", (nombre, unidad, pres, dec, maximo * 100))
+
+
+def crear_usuario(con, usuario, nombre, clave):
+    con.execute("INSERT INTO usuarios(usuario, nombre, hash) VALUES (?,?,?)",
+                (usuario, nombre, generate_password_hash(clave)))
+
+
+# ---------- Cantidades: se guardan en centésimas para no perder precisión ----------
+
+class ErrorRegla(Exception):
+    """Error de validación con su código del SRS (ERR-xxx)."""
+
+    def __init__(self, codigo, mensaje, campo=None):
+        super().__init__(mensaje)
+        self.codigo, self.mensaje, self.campo = codigo, mensaje, campo
+
+
+def leer_cantidad(texto, material, maximo_c=None, campo="cantidad"):
+    """RN-003: mayor que cero; entera salvo litros (hasta 2 decimales); máximo inclusivo."""
+    texto = (texto or "").strip()
+    if not texto:
+        raise ErrorRegla("ERR-001", "Complete «Cantidad».", campo)
+    if not re.fullmatch(r"\d+(\.\d+)?", texto):
+        raise ErrorRegla("ERR-003", "La cantidad debe ser un número mayor que cero.", campo)
+    entero, _, dec = texto.partition(".")
+    if dec and material["decimales"] == 0:
+        raise ErrorRegla("ERR-003", f"{material['nombre']} se pide por {material['unidad']}: "
+                         "solo admite números enteros.", campo)
+    if len(dec) > material["decimales"]:
+        raise ErrorRegla("ERR-003", "La cantidad admite hasta 2 decimales.", campo)
+    cent = int(entero) * 100 + int((dec + "00")[:2])
+    if cent <= 0:
+        raise ErrorRegla("ERR-003", "La cantidad debe ser un número mayor que cero.", campo)
+    tope = material["maximo_c"] if maximo_c is None else maximo_c
+    if cent > tope:
+        raise ErrorRegla("ERR-003", f"La cantidad excede el máximo permitido de "
+                         f"{fmt_cantidad(tope, material)} {material['unidad']} (el máximo es inclusivo).",
+                         campo)
+    return cent
+
+
+def fmt_cantidad(cent, material):
+    return f"{cent / 100:.2f}" if material["decimales"] else str(cent // 100)
+
+
+def leer_fecha(texto, etiqueta, campo):
+    texto = (texto or "").strip()
+    if not texto:
+        raise ErrorRegla("ERR-001", f"Complete «{etiqueta}».", campo)
+    try:
+        return date.fromisoformat(texto)
+    except ValueError:
+        raise ErrorRegla("ERR-002", f"«{etiqueta}» no es una fecha válida (AAAA-MM-DD).", campo)
+
+
+app.jinja_env.globals.update(fmt_cantidad=fmt_cantidad, ESTADOS=ESTADOS)
+
+
+# ---------- Cuenta de la auxiliar (PER-004) y protección de formularios ----------
+
+def usuario_actual():
+    return session.get("nombre")
+
+
+def requiere_sesion(vista):
+    @wraps(vista)
+    def envoltura(*args, **kwargs):
+        if not session.get("usuario_id"):
+            flash("ERR-010 Inicie sesión para continuar.", "error")
+            return redirect(url_for("entrar", siguiente=request.path))
+        return vista(*args, **kwargs)
+    return envoltura
+
+
+def nuevo_token():
+    """Cada formulario lleva un token de un solo uso: evita envíos dobles (RN-012) y CSRF."""
+    token = secrets.token_urlsafe(16)
+    tokens = session.get("tokens", [])[-40:]
+    tokens.append(token)
+    session["tokens"] = tokens
+    return token
+
+
+def usar_token():
+    token = request.form.get("token", "")
+    tokens = session.get("tokens", [])
+    if token not in tokens:
+        return False
+    tokens.remove(token)
+    session["tokens"] = tokens
+    return True
+
+
+app.jinja_env.globals.update(nuevo_token=nuevo_token, usuario_actual=usuario_actual)
+
+
+@app.route("/entrar", methods=["GET", "POST"])
+def entrar():
+    if request.method == "POST":
+        fila = bd().execute("SELECT * FROM usuarios WHERE usuario = ?",
+                            (request.form.get("usuario", "").strip(),)).fetchone()
+        if fila and check_password_hash(fila["hash"], request.form.get("clave", "")):
+            session.clear()
+            session.update(usuario_id=fila["id"], nombre=fila["nombre"])
+            al_iniciar_sesion()
+            destino = request.args.get("siguiente") or ""
+            return redirect(destino if destino.startswith("/") else url_for("inicio"))
+        flash("Usuario o contraseña incorrectos.", "error")
+    return render_template("entrar.html")
+
+
+@app.route("/salir", methods=["POST"])
+def salir():
+    session.clear()
+    flash("Sesión cerrada.", "ok")
+    return redirect(url_for("entrar"))
+
+
+def al_iniciar_sesion():
+    """Se amplía con el respaldo diario (CAL-004)."""
+
+
+
+# ---------- Registrar solicitud (RF-001) ----------
+
+def areas():
+    return bd().execute("SELECT * FROM areas ORDER BY id").fetchall()
+
+
+def materiales():
+    return bd().execute("SELECT * FROM materiales ORDER BY id").fetchall()
+
+
+def material_por_id(mid):
+    return bd().execute("SELECT * FROM materiales WHERE id = ?", (mid,)).fetchone()
+
+
+def anotar(con, sol_id, campo, anterior, nuevo, motivo):
+    """RN-006: toda línea de historial guarda responsable (de la sesión), fecha y hora y motivo."""
+    con.execute("INSERT INTO historial(solicitud_id, campo, anterior, nuevo, responsable, fecha_hora,"
+                " motivo) VALUES (?,?,?,?,?,?,?)",
+                (sol_id, campo, anterior, nuevo, usuario_actual(), marca(), motivo))
+
+
+def validar_registro(form):
+    """RN-001 a RN-004 y RN-013. Devuelve los datos limpios o lanza la primera ErrorRegla por campo."""
+    errores, datos = [], {}
+    try:
+        f = leer_fecha(form.get("fecha_solicitud"), "Fecha de solicitud", "fecha_solicitud")
+        if f > hoy():
+            raise ErrorRegla("ERR-002", "La fecha de solicitud no puede ser posterior a hoy.",
+                             "fecha_solicitud")
+        datos["fecha_solicitud"] = f.isoformat()
+    except ErrorRegla as e:
+        errores.append(e)
+    area = bd().execute("SELECT id FROM areas WHERE id = ?", (form.get("area_id") or 0,)).fetchone()
+    if not area:
+        errores.append(ErrorRegla("ERR-001", "Complete «Área».", "area_id"))
+    else:
+        datos["area_id"] = area["id"]
+    mat = material_por_id(form.get("material_id") or 0)
+    if not mat:
+        errores.append(ErrorRegla("ERR-001", "Complete «Material».", "material_id"))
+    else:
+        datos["material_id"] = mat["id"]
+        try:
+            datos["cantidad_c"] = leer_cantidad(form.get("cantidad"), mat)
+            datos["maximo_aplicado_c"] = mat["maximo_c"]  # RN-011: la regla vigente al registrar
+        except ErrorRegla as e:
+            errores.append(e)
+    obs = (form.get("observacion") or "").strip()
+    if len(obs) > LIMITE_OBSERVACION:
+        errores.append(ErrorRegla("ERR-003", f"La observación admite hasta {LIMITE_OBSERVACION} "
+                                  f"caracteres (tiene {len(obs)}).", "observacion"))
+    datos["observacion"] = obs
+    return datos, errores
+
+
+def siguiente_folio(con):
+    """RN-005: SOL-AAAA-NNNN con el año de captura; consecutivo anual que nunca se reutiliza."""
+    anio = ahora().year
+    fila = con.execute("SELECT ultimo FROM folios WHERE anio = ?", (anio,)).fetchone()
+    numero = (fila["ultimo"] if fila else 0) + 1
+    con.execute("INSERT INTO folios(anio, ultimo) VALUES (?, ?) "
+                "ON CONFLICT(anio) DO UPDATE SET ultimo = excluded.ultimo", (anio, numero))
+    return f"SOL-{anio}-{numero:04d}"
+
+
+@app.route("/")
+@requiere_sesion
+def inicio():
+    return redirect(url_for("registrar"))
+
+
+@app.route("/registrar", methods=["GET", "POST"])
+@requiere_sesion
+def registrar():
+    errores, valores = [], {"fecha_solicitud": hoy().isoformat()}
+    if request.method == "POST":
+        valores = request.form.to_dict()
+        if not usar_token():
+            flash("Este formulario ya se había enviado; no se registró dos veces.", "aviso")
+            return redirect(url_for("registrar"))
+        datos, errores = validar_registro(request.form)
+        if not errores:
+            try:
+                with transaccion() as con:
+                    folio = siguiente_folio(con)
+                    cur = con.execute(
+                        "INSERT INTO solicitudes(folio, fecha_solicitud, captura, area_id, material_id,"
+                        " cantidad_c, maximo_aplicado_c, registro_usuario_id)"
+                        " VALUES (?,?,?,?,?,?,?,?)",
+                        (folio, datos["fecha_solicitud"], marca(), datos["area_id"],
+                         datos["material_id"], datos["cantidad_c"], datos["maximo_aplicado_c"],
+                         session["usuario_id"]))
+                    anotar(con, cur.lastrowid, "Registro", None, "Registrada", "Alta de la solicitud")
+                    if datos["observacion"]:
+                        con.execute("INSERT INTO observaciones(solicitud_id, texto, responsable,"
+                                    " fecha_hora) VALUES (?,?,?,?)",
+                                    (cur.lastrowid, datos["observacion"], usuario_actual(), marca()))
+            except sqlite3.Error:
+                errores = [ErrorRegla("ERR-008", "No se pudo completar la operación. No se guardó "
+                                      "ningún cambio. Intente de nuevo.")]
+            else:
+                flash(f"Solicitud guardada: {folio} · Registrada.", "ok")
+                return redirect(url_for("registrar", nuevo=folio))
+    return render_template("registrar.html", areas=areas(), materiales=materiales(),
+                           errores=errores, valores=valores,
+                           con_error={e.campo for e in errores}, nuevo=request.args.get("nuevo"))
+
+
+# ---------- Línea de comandos ----------
+
+USO = """Uso:
+  python app.py inicializar         Crea la base de datos, los catálogos y la cuenta de la auxiliar
+  python app.py                     Inicia el sistema en http://127.0.0.1:5000"""
+
+
+def main(argv):
+    if argv[:1] == ["inicializar"]:
+        import getpass
+        con = conectar()
+        inicializar_bd(con)
+        if con.execute("SELECT COUNT(*) FROM usuarios").fetchone()[0]:
+            print("La base ya tiene la cuenta de la auxiliar.")
+        else:
+            usuario = input("Usuario de la auxiliar: ").strip()
+            nombre = input("Nombre completo: ").strip()
+            clave = getpass.getpass("Contraseña: ")
+            crear_usuario(con, usuario, nombre, clave)
+            print("Cuenta creada.")
+        print("Datos en:", ruta_bd())
+    elif not argv:
+        import webbrowser
+        inicializar_bd(conectar())
+        webbrowser.open("http://127.0.0.1:5000")
+        app.run(host="127.0.0.1", port=5000)
+    else:
+        print(USO)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
