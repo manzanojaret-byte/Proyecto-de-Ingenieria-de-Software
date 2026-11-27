@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOL-2026-0003 · Solicitudes en Orden</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body><div class="w">
+<header>
+  <a class="marca" href="02-pendientes.html">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#fff"></rect><path d="M9 11h12M9 17h9M9 23h7" stroke="#0F4C5C" stroke-width="3" stroke-linecap="round"></path><path d="M20 22l3 3 6-7" fill="none" stroke="#E09F3E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    Solicitudes en Orden</a>
+  
+  <form class="sesion" method="get" action="01-entrar.html">
+    <span>Sesión: <b>Laura Méndez</b> · auxiliar</span>
+    <button type="submit">Salir</button>
+  </form>
+  
+</header>
+
+<nav>
+  <a href="02-pendientes.html" class="">Pendientes</a>
+  <a href="03-registrar.html" class="">Registrar</a>
+  <a href="12-buscar.html" class="on">Buscar</a>
+  <a href="13-respaldos.html" class="">Respaldos</a>
+</nav>
+
+<main class="">
+  
+  
+<a href="12-buscar.html">← Volver a buscar</a>
+<h1>SOL-2026-0003 <span class="b b-Registrada">Registrada</span></h1>
+
+<dl>
+  <dt>Fecha de solicitud</dt><dd>2026-11-24</dd>
+  <dt>Fecha y hora de captura</dt><dd>2026-11-26 09:15:00 (la genera el sistema)</dd>
+  <dt>Área</dt><dd>Administración</dd>
+  <dt>Material</dt><dd>Carpetas · pieza (1 carpeta)</dd>
+  <dt>Cantidad solicitada</dt><dd>10 pieza</dd>
+</dl>
+<h2>Entregas</h2>
+<dl>
+  <dt>Entregado</dt><dd>0 pieza</dd>
+  <dt>Falta</dt><dd><b>10 pieza</b></dd>
+</dl>
+<p class="mu">Sin entregas registradas.</p>
+
+<form method="get" action="08-entrega-parcial.html" class="fila-form" style="margin-top:10px">
+  <div><label for="entrega">Cantidad entregada (máx. 10)</label><input id="entrega" name="cantidad" inputmode="decimal" value="" autocomplete="off"></div>
+  <div><label for="fecha_entrega">Fecha de entrega</label><input type="date" id="fecha_entrega" name="fecha_entrega" value="2026-11-26"></div>
+  <button class="p" type="submit">Registrar entrega</button>
+</form>
+<p class="mu">Se conserva el folio. Al completar la cantidad, la solicitud pasa sola a Entregada y sale de pendientes.</p>
+
+
+<h2>Cambiar estado</h2>
+
+
+<form method="get" action="07-en-proceso.html" class="fila-form">
+  <div><label for="destino">Estado destino</label><select id="destino" name="destino"><option value="">Elija…</option>
+    <option>En proceso</option><option>Cancelada</option></select></div>
+  <div><label for="motivo_estado">Motivo *</label><input id="motivo_estado" name="motivo" value="" autocomplete="off"></div>
+  <button class="p" type="submit">Cambiar estado</button>
+</form>
+
+
+<h2>Corregir un dato (el estado se conserva)</h2>
+<form method="get" action="#" class="fila-form">
+  <div><label for="campo">Campo</label><select id="campo" name="campo">
+    <option value="fecha_solicitud">Fecha de solicitud</option><option value="area">Área</option><option value="material">Material</option><option value="cantidad">Cantidad</option></select></div>
+  <div><label for="valor">Valor nuevo</label><input id="valor" name="valor" value="" placeholder="Fecha AAAA-MM-DD, cantidad o nombre exacto" autocomplete="off" list="opciones"></div>
+  <div><label for="motivo_corr">Motivo *</label><input id="motivo_corr" name="motivo" value="" autocomplete="off"></div>
+  <button class="p" type="submit">Corregir</button>
+</form>
+<datalist id="opciones"><option value="Administración"></option><option value="Contabilidad"></option><option value="Recursos Humanos"></option><option value="Sistemas"></option><option value="Dirección"></option><option value="Archivo"></option><option value="Almacén"></option><option value="Carpetas"></option><option value="Papel bond tamaño carta"></option><option value="Folders tamaño carta"></option><option value="Bolígrafos"></option><option value="Lápices"></option><option value="Marcadores"></option><option value="Grapas"></option><option value="Engrapadoras"></option><option value="Cinta adhesiva"></option><option value="Pegamento líquido"></option></datalist>
+<p class="mu">No se corrigen el folio, la fecha y hora de captura ni la autoría. La corrección no reabre una solicitud Entregada o Cancelada.</p>
+
+<h2>Observaciones</h2>
+<ul><li>2026-11-26 09:15 · Laura Méndez · Para el archivo de expedientes 2026</li></ul>
+
+<form method="get" action="#" class="fila-form">
+  <div><label for="texto">Agregar observación (hasta 1 000 caracteres; se acumulan, no se editan)</label><input id="texto" name="texto" value="" autocomplete="off"></div>
+  <button type="submit">Agregar</button>
+</form>
+
+<h2>Historial de cambios</h2>
+<div class="tw"><table>
+  <thead><tr><th>Fecha y hora</th><th>Campo</th><th>Anterior</th><th>Nuevo</th><th>Responsable</th><th>Motivo</th></tr></thead>
+  <tbody><tr><td>2026-11-26 09:15</td><td>Registro</td><td>—</td><td>Registrada</td><td>Laura Méndez</td><td>Alta de la solicitud</td></tr></tbody>
+</table></div>
+<p class="mu">El más reciente primero. El historial solo se agrega: no puede editarse ni borrarse. El responsable lo toma el sistema de la sesión.</p>
+
+</main>
+<footer>Equipo I · 502-B · Ingeniería de Software · UTM</footer>
+</div>
+</body></html>

@@ -26,6 +26,10 @@ Registra los cambios del **alcance** (lo acordado con la cliente) y del **produc
 - La corrección respeta lo ya entregado; una Entregada no queda con faltante.
 - La recuperación del respaldo conserva folio, lo entregado y lo pendiente.
 
+### [0.4.3] 2026-11-26
+- Prototipo navegable de 14 pantallas en `docs/prototipo/`, para GitHub Pages y Figma, con guía en `docs/FIGMA.md`.
+- Rama CAM-001: la prueba de aceptación en navegador queda en el repositorio (`aplicacion/recorrido_navegador.py`).
+
 ### [0.4.2] 2026-11-26
 - Corregido P-05: el folio y las cantidades ya no se parten en dos líneas en las tablas.
 - Documentación: informe de pruebas con línea base de métricas, registro de cambios, registro del uso de IA, análisis CAM-001 y capturas del proceso principal.

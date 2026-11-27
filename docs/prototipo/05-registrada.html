@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registrar · Solicitudes en Orden</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body><div class="w">
+<header>
+  <a class="marca" href="02-pendientes.html">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#fff"></rect><path d="M9 11h12M9 17h9M9 23h7" stroke="#0F4C5C" stroke-width="3" stroke-linecap="round"></path><path d="M20 22l3 3 6-7" fill="none" stroke="#E09F3E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    Solicitudes en Orden</a>
+  
+  <form class="sesion" method="get" action="01-entrar.html">
+    <span>Sesión: <b>Laura Méndez</b> · auxiliar</span>
+    <button type="submit">Salir</button>
+  </form>
+  
+</header>
+
+<nav>
+  <a href="02-pendientes.html" class="">Pendientes</a>
+  <a href="03-registrar.html" class="on">Registrar</a>
+  <a href="12-buscar.html" class="">Buscar</a>
+  <a href="13-respaldos.html" class="">Respaldos</a>
+</nav>
+
+<main class="">
+  
+  <div class="msj ok" role="status">Solicitud guardada: SOL-2026-0003 · Registrada.</div>
+  
+  
+<h1>Registrar solicitud</h1>
+<p class="mu">Un material por solicitud. Se guarda completa o no se guarda. El folio y la fecha y hora de captura los genera el sistema.</p>
+
+<p><a class="boton" href="06-detalle.html">Ver SOL-2026-0003</a></p>
+<form method="get" novalidate="" action="05-registrada.html">
+  <div class="g">
+    <div><label for="fecha_solicitud">Fecha de solicitud *</label>
+      <input type="date" id="fecha_solicitud" name="fecha_solicitud" value="2026-11-26" class=""></div>
+    <div><label for="area_id">Área *</label>
+      <select id="area_id" name="area_id" class="">
+        <option value="">Elija un área…</option>
+        <option value="1">Administración</option><option value="2">Contabilidad</option><option value="3">Recursos Humanos</option><option value="4">Sistemas</option><option value="5">Dirección</option><option value="6">Archivo</option><option value="7">Almacén</option>
+      </select></div>
+    <div><label for="material_id">Material *</label>
+      <select id="material_id" name="material_id" class="">
+        <option value="">Elija un material…</option>
+        <option value="1">Carpetas — pieza (1 carpeta), máx. 50</option><option value="2">Papel bond tamaño carta — paquete (500 hojas), máx. 20</option><option value="3">Folders tamaño carta — paquete (25 folders), máx. 10</option><option value="4">Bolígrafos — pieza (1 bolígrafo), máx. 100</option><option value="5">Lápices — pieza (1 lápiz), máx. 100</option><option value="6">Marcadores — pieza (1 marcador), máx. 30</option><option value="7">Grapas — caja (5 000 grapas 26/6), máx. 20</option><option value="8">Engrapadoras — pieza (1 engrapadora), máx. 5</option><option value="9">Cinta adhesiva — rollo (18 mm × 33 m), máx. 20</option><option value="10">Pegamento líquido — litro (1 litro), máx. 5.00</option>
+      </select></div>
+    <div><label for="cantidad">Cantidad *</label>
+      <input id="cantidad" name="cantidad" inputmode="decimal" autocomplete="off" value="" class=""></div>
+  </div>
+  <label for="observacion">Observación inicial (opcional, hasta 1 000 caracteres)</label>
+  <textarea id="observacion" name="observacion" class=""></textarea>
+  <p><button class="p" type="submit">Guardar solicitud</button></p>
+</form>
+
+</main>
+<footer>Equipo I · 502-B · Ingeniería de Software · UTM</footer>
+</div>
+</body></html>
