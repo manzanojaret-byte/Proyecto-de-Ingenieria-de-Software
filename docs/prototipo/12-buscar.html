@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscar · Solicitudes en Orden</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body><div class="w">
+<header>
+  <a class="marca" href="14-pendientes-final.html">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#fff"></rect><path d="M9 11h12M9 17h9M9 23h7" stroke="#0F4C5C" stroke-width="3" stroke-linecap="round"></path><path d="M20 22l3 3 6-7" fill="none" stroke="#E09F3E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    Solicitudes en Orden</a>
+  
+  <form class="sesion" method="get" action="01-entrar.html">
+    <span>Sesión: <b>Laura Méndez</b> · auxiliar</span>
+    <button type="submit">Salir</button>
+  </form>
+  
+</header>
+
+<nav>
+  <a href="14-pendientes-final.html" class="">Pendientes</a>
+  <a href="03-registrar.html" class="">Registrar</a>
+  <a href="12-buscar.html" class="on">Buscar</a>
+  <a href="13-respaldos.html" class="">Respaldos</a>
+</nav>
+
+<main class="">
+  
+  
+<h1>Buscar solicitudes</h1>
+<p class="mu">Los filtros se combinan: cada resultado cumple todos. El folio exacto abre la solicitud. La fecha es la <b>fecha de solicitud</b>, no la de captura. Sin criterios se listan todas, la captura más reciente primero.</p>
+
+<form method="get" action="12-buscar.html">
+  <input type="hidden" name="buscar" value="1">
+  <div class="g">
+    <div><label for="folio">Folio</label><input id="folio" name="folio" placeholder="SOL-2026-0001" value="" autocomplete="off"></div>
+    <div><label for="modo">Fecha de solicitud</label>
+      <select id="modo" name="modo">
+        <option value="dia" selected="">Día exacto</option>
+        <option value="rango">Rango (extremos incluidos)</option>
+      </select></div>
+    <div><label for="f1">Fecha (o inicial)</label><input type="date" id="f1" name="f1" value=""></div>
+    <div><label for="f2">Fecha final (solo rango)</label><input type="date" id="f2" name="f2" value=""></div>
+    <div><label for="area_id">Área</label>
+      <select id="area_id" name="area_id"><option value="">Todas</option>
+        <option value="1" selected="">Administración</option><option value="2">Contabilidad</option><option value="3">Recursos Humanos</option><option value="4">Sistemas</option><option value="5">Dirección</option><option value="6">Archivo</option><option value="7">Almacén</option>
+      </select></div>
+    <div><label for="estado">Estado</label>
+      <select id="estado" name="estado"><option value="">Todos</option>
+        <option>Registrada</option><option>En proceso</option><option selected="">Entregada</option><option>Cancelada</option>
+      </select></div>
+  </div>
+  <button class="p" type="submit">Buscar</button> <a class="boton" href="12-buscar.html">Limpiar</a>
+</form>
+
+  
+  <p class="mu">1 solicitud(es), por fecha de solicitud y orden de captura. Página 1 de 1.</p>
+  <div class="tw"><table>
+  <thead><tr><th>Folio</th><th>Fecha de solicitud</th><th>Fecha de captura</th><th>Área</th><th>Material</th><th class="num">Cantidad</th><th>Estado</th></tr></thead>
+  <tbody>
+  
+  <tr class="fila" onclick="location.href='11-entregada.html'">
+    <td><a href="11-entregada.html"><b>SOL-2026-0003</b></a></td><td>2026-11-24</td><td>2026-11-26 09:15</td>
+    <td>Administración</td><td>Carpetas</td><td class="num">10 pieza</td>
+    <td><span class="b b-Entregada">Entregada</span></td>
+  </tr>
+  
+  </tbody>
+</table></div>
+  <div class="paginas">
+    
+    
+    
+  </div>
+  
+
+
+</main>
+<footer>Equipo I · 502-B · Ingeniería de Software · UTM</footer>
+</div>
+</body></html>

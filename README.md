@@ -50,6 +50,19 @@ python -m pytest -v
 
 Cada prueba lleva el ID del criterio de aceptación del SRS (CA-001 a CA-022). Resultados y problemas encontrados: [docs/PRUEBAS.md](docs/PRUEBAS.md).
 
+Prueba de aceptación en navegador (rama `cam-001-entregas-parciales`), que recorre el proceso principal y guarda las capturas en `docs/capturas/`:
+
+```bat
+cd aplicacion
+pip install playwright
+python -m playwright install chromium
+python recorrido_navegador.py
+```
+
+## Prototipo
+
+Las 14 pantallas del proceso principal están en `docs/prototipo/` como páginas navegables; se publican con GitHub Pages y se importan a Figma. Pasos: [docs/FIGMA.md](docs/FIGMA.md).
+
 ## Ramas
 
 | Rama | Contenido |
@@ -63,6 +76,7 @@ Cada prueba lleva el ID del criterio de aceptación del SRS (CA-001 a CA-022). R
 - [CHANGELOG.md](CHANGELOG.md): registro de cambios del producto y del alcance.
 - [docs/PRUEBAS.md](docs/PRUEBAS.md): resultados de pruebas, problemas y línea base de métricas.
 - [docs/USO_DE_IA.md](docs/USO_DE_IA.md): registro del uso de inteligencia artificial.
+- [docs/FIGMA.md](docs/FIGMA.md): cómo publicar el prototipo e importarlo a Figma.
 - [docs/CAM-001_Entregas_Parciales.pdf](docs/CAM-001_Entregas_Parciales.pdf): análisis de impacto del cambio.
 - `502_B_1.pdf`: entrega del segundo parcial (SRS v1.0 y minuta 1.1).
 
@@ -74,5 +88,5 @@ aplicacion/
   templates/        Pantallas (registrar, buscar, detalle, pendientes, respaldos, entrar)
   static/estilo.css Identidad visual del proyecto
   tests/            Pruebas automáticas por criterio de aceptación
-docs/               Pruebas, uso de IA, CAM-001 y capturas
+docs/               Pruebas, uso de IA, CAM-001, capturas y prototipo
 ```
