@@ -31,11 +31,12 @@ button:disabled{opacity:.45;cursor:default}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
 th{background:var(--sel);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+td a b{white-space:nowrap}
 tr.fila{cursor:pointer}tr.fila:hover{background:var(--sel)}
 .b{border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700;border:1px solid currentColor;white-space:nowrap}
 .b-Registrada{color:var(--av)}.b-En{color:#0F6C8C}.b-Entregada{color:var(--ok)}.b-Cancelada{color:var(--er)}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:8px 0}dt{color:var(--mu)}dd{margin:0}
 .fila-form{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.fila-form>div{flex:1 1 180px}
 .paginas{display:flex;gap:8px;align-items:center;margin-top:10px}
-.num{text-align:right;font-variant-numeric:tabular-nums}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 footer{color:var(--mu);font-size:12px;margin:14px 2px}

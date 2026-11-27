@@ -12,7 +12,8 @@
   {% for s in filas %}
   <tr class="fila" onclick="location.href='{{ url_for('detalle', folio=s.folio) }}'">
     <td><a href="{{ url_for('detalle', folio=s.folio) }}"><b>{{ s.folio }}</b></a></td><td>{{ s.fecha_solicitud }}</td><td>{{ s.area }}</td><td>{{ s.material }}</td>
-        <td class="num">{{ fmt_cantidad(s.cantidad_c, s) }}</td><td class="num">{{ fmt_cantidad(s.entregado_c, s) }}</td><td class="num"><b>{{ fmt_cantidad(s.falta_c, s) }} {{ s.unidad }}</b></td>    <td><span class="b b-{{ s.estado.split()[0] }}">{{ s.estado }}</span></td><td class="num">{{ dias[s.id] }}</td>
+    <td class="num">{{ fmt_cantidad(s.cantidad_c, s) }}</td><td class="num">{{ fmt_cantidad(s.entregado_c, s) }}</td><td class="num"><b>{{ fmt_cantidad(s.falta_c, s) }} {{ s.unidad }}</b></td>
+    <td><span class="b b-{{ s.estado.split()[0] }}">{{ s.estado }}</span></td><td class="num">{{ dias[s.id] }}</td>
   </tr>
   {% endfor %}
   </tbody>
