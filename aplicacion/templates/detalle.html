@@ -26,6 +26,17 @@
 <p class="mu">{{ s.estado }} es un estado final: no admite cambios de estado ni se reabre. Solo puede corregirse dejando constancia.</p>
 {% endif %}
 
+<h2>Corregir un dato (el estado se conserva)</h2>
+<form method="post" action="{{ url_for('corregir', folio=s.folio) }}" class="fila-form">
+  <input type="hidden" name="token" value="{{ nuevo_token() }}"><input type="hidden" name="version" value="{{ s.version }}">
+  <div><label for="campo">Campo</label><select id="campo" name="campo">
+    {% for c, etq in CAMPOS_CORREGIBLES.items() %}<option value="{{ c }}" {{ 'selected' if valores.campo == c }}>{{ etq }}</option>{% endfor %}</select></div>
+  <div><label for="valor">Valor nuevo</label><input id="valor" name="valor" value="{{ valores.valor if seccion == 'correccion' else '' }}" placeholder="Fecha AAAA-MM-DD, cantidad o nombre exacto" autocomplete="off" list="opciones"></div>
+  <div><label for="motivo_corr">Motivo *</label><input id="motivo_corr" name="motivo" value="{{ valores.motivo if seccion == 'correccion' else '' }}" autocomplete="off"></div>
+  <button class="p" type="submit">Corregir</button>
+</form>
+<datalist id="opciones">{% for ar in areas %}<option value="{{ ar.nombre }}">{% endfor %}{% for m in materiales %}<option value="{{ m.nombre }}">{% endfor %}</datalist>
+<p class="mu">No se corrigen el folio, la fecha y hora de captura ni la autoría. La corrección no reabre una solicitud Entregada o Cancelada.</p>
 
 <h2>Observaciones</h2>
 {% if observaciones %}<ul>{% for o in observaciones %}<li>{{ o.fecha_hora[:16] }} · {{ o.responsable }} · {{ o.texto }}</li>{% endfor %}</ul>

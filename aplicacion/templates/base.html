@@ -23,6 +23,7 @@
   <a href="{{ url_for('pendientes') }}" class="{{ 'on' if request.endpoint == 'pendientes' }}">Pendientes</a>
   <a href="{{ url_for('registrar') }}" class="{{ 'on' if request.endpoint == 'registrar' }}">Registrar</a>
   <a href="{{ url_for('buscar') }}" class="{{ 'on' if request.endpoint in ('buscar', 'detalle') }}">Buscar</a>
+  <a href="{{ url_for('respaldos_vista') }}" class="{{ 'on' if request.endpoint == 'respaldos_vista' }}">Respaldos</a>
 </nav>
 {% endif %}
 <main class="{{ 'solo' if not usuario_actual() else '' }}">

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Respaldos · Solicitudes en Orden{% endblock %}
+{% block contenido %}
+<h1>Respaldos</h1>
+<p class="mu">El sistema crea un respaldo en el primer inicio de sesión de cada día y conserva los últimos {{ conservar }}. Entre respaldos podría perderse lo registrado después del último (hasta un día); no se promete una recuperación sin pérdida que no se haya comprobado.</p>
+<dl>
+  <dt>Base de datos</dt><dd><code>{{ base }}</code></dd>
+  <dt>Carpeta de respaldos</dt><dd><code>{{ carpeta }}</code></dd>
+</dl>
+<form method="post"><input type="hidden" name="token" value="{{ nuevo_token() }}"><button class="p" type="submit">Crear respaldo ahora</button></form>
+<h2>Respaldos disponibles</h2>
+{% if lista %}
+<div class="tw"><table><thead><tr><th>Archivo</th><th class="num">Tamaño</th></tr></thead><tbody>
+{% for n, t in lista %}<tr><td><code>{{ n }}</code></td><td class="num">{{ (t / 1024)|round(1) }} KB</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="mu">Todavía no hay respaldos.</p>{% endif %}
+<h2>Cómo restaurar</h2>
+<p class="mu">Para evitar restauraciones por accidente, se hace desde la línea de comandos con el sistema cerrado:<br>
+<code>python app.py restaurar "{{ carpeta }}\ARCHIVO.db"</code><br>
+Antes de restaurar, el sistema guarda una copia de la base actual con el nombre <code>antes_de_restaurar_…</code>. La ubicación definitiva y la copia externa (USB o carpeta compartida) están pendientes de confirmar con la cliente (PEN-015).</p>
+{% endblock %}

@@ -204,9 +204,16 @@ def leer_cantidad(texto, material, maximo_c=None, campo="cantidad"):
                          "solo admite números enteros.", campo)
     if len(dec) > material["decimales"]:
         raise ErrorRegla("ERR-003", "La cantidad admite hasta 2 decimales.", campo)
-    cent = int(entero) * 100 + int((dec + "00")[:2])
+    return validar_centesimas(int(entero) * 100 + int((dec + "00")[:2]), material, maximo_c, campo)
+
+
+def validar_centesimas(cent, material, maximo_c=None, campo="cantidad"):
+    """Aplica RN-003 a una cantidad ya convertida (también al cambiar de material)."""
     if cent <= 0:
         raise ErrorRegla("ERR-003", "La cantidad debe ser un número mayor que cero.", campo)
+    if material["decimales"] == 0 and cent % 100:
+        raise ErrorRegla("ERR-003", f"{material['nombre']} se pide por {material['unidad']}: "
+                         "solo admite números enteros.", campo)
     tope = material["maximo_c"] if maximo_c is None else maximo_c
     if cent > tope:
         raise ErrorRegla("ERR-003", f"La cantidad excede el máximo permitido de "
@@ -293,7 +300,9 @@ def salir():
 
 
 def al_iniciar_sesion():
-    """Se amplía con el respaldo diario (CAL-004)."""
+    """CAL-004: el primer inicio de sesión del día crea el respaldo diario."""
+    if not respaldo_de_hoy():
+        respaldar()
 
 
 
@@ -589,10 +598,157 @@ def pendientes():
     return render_template("pendientes.html", filas=filas, dias=dias)
 
 
+# ---------- Corregir datos con constancia (RF-005, RN-006, RN-008, RN-011) ----------
+
+CAMPOS_CORREGIBLES = {"fecha_solicitud": "Fecha de solicitud", "area": "Área",
+                      "material": "Material", "cantidad": "Cantidad"}
+app.jinja_env.globals.update(CAMPOS_CORREGIBLES=CAMPOS_CORREGIBLES)
+
+
+def nuevo_valor(s, campo, texto):
+    """Devuelve (columnas, valores, anterior legible, nuevo legible) o lanza ErrorRegla.
+    No se corrigen folio, captura ni autoría; el estado no cambia (FUE-007)."""
+    texto = (texto or "").strip()
+    if campo == "fecha_solicitud":
+        f = leer_fecha(texto, "Fecha de solicitud", "valor")
+        if f > hoy():
+            raise ErrorRegla("ERR-002", "La fecha de solicitud no puede ser posterior a hoy.")
+        return ["fecha_solicitud"], [f.isoformat()], s["fecha_solicitud"], f.isoformat()
+    if campo == "area":
+        a = bd().execute("SELECT * FROM areas WHERE nombre = ? COLLATE NOCASE", (texto,)).fetchone()
+        if not a:
+            raise ErrorRegla("ERR-001", "Escriba un área del catálogo.")
+        return ["area_id"], [a["id"]], s["area"], a["nombre"]
+    if campo == "material":
+        m = bd().execute("SELECT * FROM materiales WHERE nombre = ? COLLATE NOCASE", (texto,)).fetchone()
+        if not m:
+            raise ErrorRegla("ERR-001", "Escriba un material del catálogo.")
+        # La cantidad se revalida con la unidad y el máximo vigente del material nuevo.
+        cant = validar_centesimas(s["cantidad_c"], m, campo="valor")
+        return (["material_id", "cantidad_c", "maximo_aplicado_c"], [m["id"], cant, m["maximo_c"]],
+                s["material"], m["nombre"])
+    if campo == "cantidad":
+        # RN-011: una solicitud anterior se revisa con la regla con la que se registró.
+        cant = leer_cantidad(texto, s, maximo_c=s["maximo_aplicado_c"], campo="valor")
+        return (["cantidad_c"], [cant], f"{fmt_cantidad(s['cantidad_c'], s)} {s['unidad']}",
+                f"{fmt_cantidad(cant, s)} {s['unidad']}")
+    raise ErrorRegla("ERR-001", "Elija el campo que desea corregir.")
+
+
+@app.route("/solicitud/<folio>/corregir", methods=["POST"])
+@requiere_sesion
+def corregir(folio):
+    s = solicitud(folio) or abort(404)
+    if not usar_token():
+        return redirect(url_for("detalle", folio=folio))
+    campo, motivo = request.form.get("campo", ""), (request.form.get("motivo") or "").strip()
+    try:
+        columnas, valores, antes, despues = nuevo_valor(s, campo, request.form.get("valor"))
+        if antes == despues:
+            raise ErrorRegla("ERR-001", "El valor nuevo es igual al actual.")
+        if not motivo:
+            raise ErrorRegla("ERR-005", "Indique el motivo del cambio.")
+        if not version_mostrada(s):
+            raise Conflicto()
+        with transaccion() as con:
+            actualizar(con, s, columnas, valores)
+            anotar(con, s["id"], CAMPOS_CORREGIBLES[campo], antes, despues, motivo)
+    except ErrorRegla as e:
+        return mostrar_detalle(folio, [e], request.form, "correccion")
+    except Conflicto:
+        return mostrar_detalle(folio, [ERR_CONFLICTO], request.form, "correccion")
+    flash(f"{CAMPOS_CORREGIBLES[campo]} corregida; el valor anterior quedó en el historial y el "
+          f"estado sigue siendo {s['estado']}.", "ok")
+    return redirect(url_for("detalle", folio=folio))
+
+
+# ---------- Respaldo diario y recuperación (CAL-004, CAL-005) ----------
+
+def respaldos():
+    carpeta = ruta_respaldos()
+    if not os.path.isdir(carpeta):
+        return []
+    return sorted((n for n in os.listdir(carpeta) if n.startswith("solicitudes_") and n.endswith(".db")),
+                  reverse=True)
+
+
+def archivo_nuevo(prefijo):
+    base = os.path.join(ruta_respaldos(), ahora().strftime(f"{prefijo}_%Y-%m-%d_%H%M%S"))
+    ruta, n = base + ".db", 1
+    while os.path.exists(ruta):
+        ruta, n = f"{base}_{n}.db", n + 1
+    return ruta
+
+
+def copiar_base(destino):
+    """Copia consistente con la API de respaldo de SQLite (no copia un archivo a medio escribir)."""
+    origen, copia = conectar(), sqlite3.connect(destino)
+    try:
+        origen.backup(copia)
+    finally:
+        copia.close()
+        origen.close()
+
+
+def respaldar():
+    """Crea un respaldo y conserva solo los últimos 30."""
+    os.makedirs(ruta_respaldos(), exist_ok=True)
+    destino = archivo_nuevo("solicitudes")
+    copiar_base(destino)
+    for viejo in respaldos()[RESPALDOS_A_CONSERVAR:]:
+        os.remove(os.path.join(ruta_respaldos(), viejo))
+    return destino
+
+
+def respaldo_de_hoy():
+    return any(n.startswith(f"solicitudes_{hoy().isoformat()}") for n in respaldos())
+
+
+def restaurar(archivo):
+    """Restaura un respaldo. Antes guarda una copia de la base actual. El consecutivo de folios
+    conserva el mayor valor entre la base actual y el respaldo, para no reutilizar un folio (RN-005)."""
+    prueba = sqlite3.connect(archivo)
+    try:
+        if prueba.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+            raise ValueError("El respaldo está dañado.")
+        prueba.execute("SELECT COUNT(*) FROM solicitudes")
+    finally:
+        prueba.close()
+    actual = conectar()
+    folios = actual.execute("SELECT anio, ultimo FROM folios").fetchall()
+    actual.close()
+    os.makedirs(ruta_respaldos(), exist_ok=True)
+    seguridad = archivo_nuevo("antes_de_restaurar")
+    copiar_base(seguridad)
+    origen, destino = sqlite3.connect(archivo), conectar()
+    try:
+        origen.backup(destino)
+        for f in folios:
+            destino.execute("INSERT INTO folios(anio, ultimo) VALUES (?, ?) ON CONFLICT(anio) "
+                            "DO UPDATE SET ultimo = MAX(ultimo, excluded.ultimo)", (f["anio"], f["ultimo"]))
+    finally:
+        origen.close()
+        destino.close()
+    return seguridad
+
+
+@app.route("/respaldos", methods=["GET", "POST"])
+@requiere_sesion
+def respaldos_vista():
+    if request.method == "POST" and usar_token():
+        flash(f"Respaldo creado: {os.path.basename(respaldar())}.", "ok")
+        return redirect(url_for("respaldos_vista"))
+    lista = [(n, os.path.getsize(os.path.join(ruta_respaldos(), n))) for n in respaldos()]
+    return render_template("respaldos.html", lista=lista, carpeta=ruta_respaldos(),
+                           base=ruta_bd(), conservar=RESPALDOS_A_CONSERVAR)
+
+
 # ---------- Línea de comandos ----------
 
 USO = """Uso:
   python app.py inicializar         Crea la base de datos, los catálogos y la cuenta de la auxiliar
+  python app.py respaldar           Crea un respaldo ahora
+  python app.py restaurar ARCHIVO   Restaura un respaldo (antes guarda una copia de la base actual)
   python app.py                     Inicia el sistema en http://127.0.0.1:5000"""
 
 
@@ -610,7 +766,13 @@ def main(argv):
             crear_usuario(con, usuario, nombre, clave)
             print("Cuenta creada.")
         print("Datos en:", ruta_bd())
+    elif argv[:1] == ["respaldar"]:
+        print("Respaldo creado:", respaldar())
+    elif argv[:1] == ["restaurar"] and len(argv) == 2:
+        print("Copia de la base anterior:", restaurar(argv[1]))
+        print("Respaldo restaurado:", argv[1])
     elif not argv:
+
         import webbrowser
         inicializar_bd(conectar())
         webbrowser.open("http://127.0.0.1:5000")
