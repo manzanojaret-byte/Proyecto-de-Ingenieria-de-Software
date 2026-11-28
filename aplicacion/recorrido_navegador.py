@@ -91,6 +91,17 @@ with sync_playwright() as p:
     pg.goto(U + "/buscar?buscar=1&area_id=1&estado=Entregada")
     captura("09_busqueda_combinada")
     verifica("SOL-2026-0003" in pg.content(), "Buscar: área Administración + estado Entregada la encuentra")
+    pg.goto(U + "/solicitud/SOL-2026-0001")    # I4: corregir una entrega mal capturada
+    pg.fill("#entrega", "5"); pg.fill("#fecha_entrega", "2026-11-26"); pg.click('form[action$="/entrega"] button')
+    pg.select_option("#entrega_n", "1"); pg.fill("#entrega_cant", "3")
+    pg.fill("#motivo_entrega", "Se entregaron 3 paquetes, no 5"); pg.click('form[action$="/entrega/corregir"] button')
+    verifica("Entrega 1 corregida" in pg.content() and "falta 5 paquete" in pg.content(),
+             "I4 Corregir entrega: 5 → 3 con motivo; falta 5 y el valor anterior queda en el historial")
+    captura("11_correccion_entrega")
+    pg.select_option("#entrega_n", "1"); pg.fill("#entrega_cant", "9"); pg.fill("#motivo_entrega", "Prueba")
+    pg.click('form[action$="/entrega/corregir"] button')
+    verifica("ERR-011" in pg.content(), "I4 Corregir entrega: 9 de 8 supera lo solicitado y se rechaza (ERR-011)")
+
     pg.goto(U + "/respaldos")
     captura("10_respaldos")
     verifica(len(seo.respaldos()) == 1, "Respaldo diario creado al iniciar sesión")

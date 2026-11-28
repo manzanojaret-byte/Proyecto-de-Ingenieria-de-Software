@@ -1,4 +1,4 @@
-"""CAM-001 entregas parciales: CA-018 a CA-022 y reglas propuestas (pendientes de autorización)."""
+"""CAM-001 entregas parciales (autorizado el 27 nov): CA-018 a CA-023, RN-016 a RN-019."""
 import sqlite3
 
 import pytest
@@ -82,13 +82,73 @@ def test_cancelar_con_entrega_parcial(cliente):
     assert estado_de("SOL-2026-0001") == "Cancelada"
     assert filas("SELECT SUM(cantidad_c) FROM entregas")[0][0] == 600     # lo entregado se conserva
     assert "SOL-2026-0001" not in cliente.get("/pendientes").get_data(as_text=True)
+    h = filas("SELECT nuevo, motivo FROM historial WHERE campo = 'Entrega' ORDER BY id DESC")[0]
+    assert tuple(h) == ("Se conserva lo entregado; se cancela lo que faltaba (4 pieza)",
+                        "Ya no se necesita el resto")
 
 
-def test_entregas_no_se_editan_ni_borran(cliente):
+def corregir_entrega(c, n, cantidad, motivo="Se capturó mal la cantidad", folio="SOL-2026-0001"):
+    url = f"/solicitud/{folio}"
+    datos = {"entrega": str(n), "cantidad": cantidad, "motivo": motivo, "token": token(c, url),
+             "version": str(filas("SELECT version FROM solicitudes WHERE folio = ?", folio)[0][0])}
+    return c.post(url + "/entrega/corregir", data=datos, follow_redirects=True).get_data(as_text=True)
+
+
+def test_ca023_corregir_entrega_con_motivo_e_historial(cliente):
+    registrar(cliente, cantidad="10")
+    entregar(cliente, "6", "2026-11-01")
+    html = corregir_entrega(cliente, 1, "5", "Se entregaron 5, no 6")
+    assert "Entrega 1 corregida" in html
+    assert falta() == 500 and estado_de("SOL-2026-0001") == "En proceso"
+    h = filas("SELECT anterior, nuevo, responsable, motivo FROM historial WHERE campo = 'Entrega 1'")
+    assert [tuple(x) for x in h] == [("6 pieza del 2026-11-01",
+                                      "5 pieza; entregado 5 pieza, falta 5 pieza",
+                                      "Laura Méndez", "Se entregaron 5, no 6")]
+    assert "<b>5 pieza</b>" in cliente.get("/pendientes").get_data(as_text=True)
+
+
+def test_ca023_correccion_no_supera_lo_solicitado(cliente):
+    registrar(cliente, cantidad="10")
+    entregar(cliente, "6")
+    assert "ERR-011" in corregir_entrega(cliente, 1, "11")
+    assert "ERR-005" in corregir_entrega(cliente, 1, "5", motivo="")
+    assert "ERR-001" in corregir_entrega(cliente, 1, "6")                # igual a la registrada
+    assert "ERR-003" in corregir_entrega(cliente, 1, "5.5")              # pieza: solo enteros
+    assert falta() == 400 and filas("SELECT COUNT(*) FROM historial WHERE campo = 'Entrega 1'")[0][0] == 0
+
+
+def test_ca023_entregada_no_se_reabre_al_corregir(cliente):
+    registrar(cliente, cantidad="10")
+    entregar(cliente, "6")
+    entregar(cliente, "4")
+    assert "ERR-003" in corregir_entrega(cliente, 2, "3")                # dejaría 1 de faltante
+    assert estado_de("SOL-2026-0001") == "Entregada" and falta() == 0
+    assert "SOL-2026-0001" not in cliente.get("/pendientes").get_data(as_text=True)
+
+
+def test_correccion_que_completa_pasa_a_entregada(cliente):
+    registrar(cliente, cantidad="10")
+    entregar(cliente, "6")
+    html = corregir_entrega(cliente, 1, "10", "Se entregó todo en una sola vez")
+    assert "pasó a Entregada" in html and estado_de("SOL-2026-0001") == "Entregada"
+    assert "SOL-2026-0001" not in cliente.get("/pendientes").get_data(as_text=True)
+
+
+def test_correccion_de_entrega_detecta_conflicto(cliente):
+    registrar(cliente, cantidad="10")
+    entregar(cliente, "6")
+    url = "/solicitud/SOL-2026-0001"
+    datos = {"entrega": "1", "cantidad": "5", "motivo": "x", "token": token(cliente, url), "version": "0"}
+    assert "ERR-009" in cliente.post(url + "/entrega/corregir", data=datos).get_data(as_text=True)
+    assert falta() == 400
+
+
+def test_de_una_entrega_solo_se_corrige_la_cantidad(cliente):
     registrar(cliente)
     entregar(cliente, "3")
     con = seo.conectar()
-    for sql in ("UPDATE entregas SET cantidad_c = 1", "DELETE FROM entregas"):
+    for sql in ("UPDATE entregas SET fecha_entrega = '2026-11-01'", "UPDATE entregas SET responsable = 'Otra'",
+                "UPDATE entregas SET solicitud_id = 99", "DELETE FROM entregas"):
         with pytest.raises(sqlite3.DatabaseError):
             con.execute(sql)
     con.close()

@@ -14,8 +14,17 @@
 {% for n, t in lista %}<tr><td><code>{{ n }}</code></td><td class="num">{{ (t / 1024)|round(1) }} KB</td></tr>{% endfor %}
 </tbody></table></div>
 {% else %}<p class="mu">Todavía no hay respaldos.</p>{% endif %}
-<h2>Cómo restaurar</h2>
-<p class="mu">Para evitar restauraciones por accidente, se hace desde la línea de comandos con el sistema cerrado:<br>
-<code>python app.py restaurar "{{ carpeta }}\ARCHIVO.db"</code><br>
-Antes de restaurar, el sistema guarda una copia de la base actual con el nombre <code>antes_de_restaurar_…</code>. La ubicación definitiva y la copia externa (USB o carpeta compartida) están pendientes de confirmar con la cliente (PEN-015).</p>
+<h2>Copia en la memoria USB (al cierre del día)</h2>
+<ol class="mu">
+  <li>Pulse <b>Crear respaldo ahora</b>, para que la copia incluya lo registrado hoy.</li>
+  <li>Copie a la USB el primer archivo de la lista (el más reciente), desde la carpeta <code>{{ carpeta }}</code>.</li>
+</ol>
+<p class="mu">La copia refleja el momento del respaldo: lo que se registre después no está en ella.</p>
+<h2>Cómo restaurar (desde esta carpeta o desde la USB)</h2>
+<ol class="mu">
+  <li>Cierre el sistema (la ventana negra de <code>iniciar.bat</code>).</li>
+  <li>Arrastre el archivo del respaldo sobre <code>restaurar.bat</code>, en la carpeta del sistema.</li>
+  <li>Vuelva a abrir el sistema con <code>iniciar.bat</code>.</li>
+</ol>
+<p class="mu">Antes de restaurar, el sistema guarda una copia de la base actual con el nombre <code>antes_de_restaurar_…</code>, y el consecutivo de folios no retrocede.</p>
 {% endblock %}

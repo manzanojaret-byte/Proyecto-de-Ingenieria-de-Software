@@ -30,6 +30,17 @@
 </form>
 <p class="mu">Se conserva el folio. Al completar la cantidad, la solicitud pasa sola a Entregada y sale de pendientes.</p>
 {% endif %}
+{% if entregas %}
+<form method="post" action="{{ url_for('corregir_entrega', folio=s.folio) }}" class="fila-form" style="margin-top:10px">
+  <input type="hidden" name="token" value="{{ nuevo_token() }}"><input type="hidden" name="version" value="{{ s.version }}">
+  <div><label for="entrega_n">Corregir la entrega</label><select id="entrega_n" name="entrega">
+    {% for e in entregas %}<option value="{{ loop.index }}" {{ 'selected' if seccion == 'corregir_entrega' and valores.entrega == loop.index|string }}>#{{ loop.index }} · {{ e.fecha_entrega }} · {{ fmt_cantidad(e.cantidad_c, s) }} {{ s.unidad }}</option>{% endfor %}</select></div>
+  <div><label for="entrega_cant">Cantidad correcta</label><input id="entrega_cant" name="cantidad" inputmode="decimal" value="{{ valores.cantidad if seccion == 'corregir_entrega' else '' }}" autocomplete="off"></div>
+  <div><label for="motivo_entrega">Motivo *</label><input id="motivo_entrega" name="motivo" value="{{ valores.motivo if seccion == 'corregir_entrega' else '' }}" autocomplete="off"></div>
+  <button type="submit">Corregir entrega</button>
+</form>
+<p class="mu">El total entregado nunca supera lo solicitado. Una solicitud Entregada no se reabre: no se acepta una corrección que deje faltante.</p>
+{% endif %}
 
 <h2>Cambiar estado</h2>
 {% set destinos = TRANSICIONES[s.estado] %}

@@ -1,5 +1,8 @@
 """CAL-004: CA-017 respaldo y recuperación; respaldo diario y consecutivo de folios."""
 import os
+import shutil
+
+import pytest
 
 import app as seo
 from conftest import filas, registrar, token
@@ -27,14 +30,17 @@ def test_conserva_los_ultimos_30(cliente, reloj):
     assert len(seo.respaldos()) == 30
 
 
-def test_ca017_restaurar_respaldo(cliente):
+def test_ca017_restaurar_respaldo_desde_la_usb(cliente, tmp_path):
     from test_entregas import entregar, falta
     registrar(cliente, cantidad="10")
     registrar(cliente, cantidad="5")
     estado(cliente, "SOL-2026-0002", "En proceso", "Material disponible")
     entregar(cliente, "6")                    # CAM-001: una solicitud con entrega parcial
     cliente.post("/respaldos", data={"token": token(cliente, "/respaldos")})
-    archivo = os.path.join(seo.ruta_respaldos(), seo.respaldos()[0])
+    usb = tmp_path / "USB"                    # al cierre, la auxiliar copia el respaldo a la USB
+    usb.mkdir()
+    archivo = str(usb / seo.respaldos()[0])
+    shutil.copy(os.path.join(seo.ruta_respaldos(), seo.respaldos()[0]), archivo)
     registrar(cliente, cantidad="7")          # se registra después del respaldo
     seguridad = seo.restaurar(archivo)
     assert os.path.exists(seguridad) and "antes_de_restaurar_" in seguridad
@@ -52,3 +58,14 @@ def test_restaurar_no_reutiliza_folios(cliente):
     seo.restaurar(archivo)
     registrar(cliente)
     assert filas("SELECT MAX(folio) FROM solicitudes")[0][0] == "SOL-2026-0003"
+
+
+def test_restaurar_un_archivo_que_no_es_respaldo(cliente, tmp_path):
+    registrar(cliente)
+    falso = tmp_path / "notas.db"
+    falso.write_text("no es una base de datos")
+    for archivo in (str(falso), str(tmp_path / "no_existe.db")):
+        with pytest.raises((ValueError, seo.sqlite3.DatabaseError)):
+            seo.restaurar(archivo)
+    assert not os.path.exists(tmp_path / "no_existe.db")      # no deja un archivo vacío en la USB
+    assert filas("SELECT COUNT(*) FROM solicitudes")[0][0] == 1

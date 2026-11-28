@@ -585,6 +585,13 @@ def cambiar_estado(folio):
             with transaccion() as con:
                 actualizar(con, s, ["estado"], [destino])
                 anotar(con, s["id"], "Estado", s["estado"], destino, motivo)
+                ya = entregado(s["id"], con)
+                if destino == "Cancelada" and ya:  # CAM-001, respuesta 4: lo entregado se conserva
+                    u = s["unidad"]
+                    anotar(con, s["id"], "Entrega",
+                           f"Entregado {fmt_cantidad(ya, s)} de {fmt_cantidad(s['cantidad_c'], s)} {u}",
+                           f"Se conserva lo entregado; se cancela lo que faltaba "
+                           f"({fmt_cantidad(s['cantidad_c'] - ya, s)} {u})", motivo)
         except Conflicto:
             error = ERR_CONFLICTO
     if error:
@@ -678,7 +685,6 @@ def corregir(folio):
                 con.execute("UPDATE solicitudes SET estado = 'Entregada' WHERE id = ?", (s["id"],))
                 anotar(con, s["id"], "Estado", "En proceso", "Entregada",
                        "La cantidad corregida ya está entregada")
-
     except ErrorRegla as e:
         return mostrar_detalle(folio, [e], request.form, "correccion")
     except Conflicto:
@@ -733,11 +739,15 @@ def respaldo_de_hoy():
 def restaurar(archivo):
     """Restaura un respaldo. Antes guarda una copia de la base actual. El consecutivo de folios
     conserva el mayor valor entre la base actual y el respaldo, para no reutilizar un folio (RN-005)."""
+    if not os.path.isfile(archivo):
+        raise ValueError(f"No existe el archivo {archivo}.")
     prueba = sqlite3.connect(archivo)
     try:
         if prueba.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
             raise ValueError("El respaldo está dañado.")
         prueba.execute("SELECT COUNT(*) FROM solicitudes")
+    except sqlite3.DatabaseError:
+        raise ValueError("El archivo no es un respaldo de Solicitudes en Orden.") from None
     finally:
         prueba.close()
     actual = conectar()
@@ -769,16 +779,21 @@ def respaldos_vista():
                            base=ruta_bd(), conservar=RESPALDOS_A_CONSERVAR)
 
 
-# ---------- CAM-001: entregas parciales (RF-008, RN-016 a RN-018) ----------
-# Pendiente de autorización de la cliente. Propuestas de la sección 7 del análisis de impacto.
+# ---------- CAM-001: entregas parciales (RF-008, RN-016 a RN-019) ----------
+# Autorizado por la cliente el 27 de noviembre de 2026 (Slack, 17:32), con las propuestas de la
+# sección 7 del análisis de impacto. La copia externa del respaldo va a una memoria USB.
 
 ESQUEMA_ENTREGAS = """
 CREATE TABLE IF NOT EXISTS entregas (
   id INTEGER PRIMARY KEY, solicitud_id INTEGER NOT NULL REFERENCES solicitudes(id),
   cantidad_c INTEGER NOT NULL CHECK (cantidad_c > 0), fecha_entrega TEXT NOT NULL,
   registrada TEXT NOT NULL, responsable TEXT NOT NULL);
-CREATE TRIGGER IF NOT EXISTS entregas_sin_editar BEFORE UPDATE ON entregas
-  BEGIN SELECT RAISE(ABORT, 'Las entregas no se editan'); END;
+DROP TRIGGER IF EXISTS entregas_sin_editar;
+CREATE TRIGGER entregas_sin_editar BEFORE UPDATE ON entregas
+  WHEN NEW.id IS NOT OLD.id OR NEW.solicitud_id IS NOT OLD.solicitud_id
+    OR NEW.fecha_entrega IS NOT OLD.fecha_entrega OR NEW.registrada IS NOT OLD.registrada
+    OR NEW.responsable IS NOT OLD.responsable
+  BEGIN SELECT RAISE(ABORT, 'De una entrega solo se corrige la cantidad (RN-019)'); END;
 CREATE TRIGGER IF NOT EXISTS entregas_sin_borrar BEFORE DELETE ON entregas
   BEGIN SELECT RAISE(ABORT, 'Las entregas no se borran'); END;
 """
@@ -838,6 +853,59 @@ def registrar_entrega(folio):
     return redirect(url_for("detalle", folio=folio))
 
 
+@app.route("/solicitud/<folio>/entrega/corregir", methods=["POST"])
+@requiere_sesion
+def corregir_entrega(folio):
+    """RN-019: corregir la cantidad de una entrega con motivo e historial. El total entregado no
+    supera lo solicitado y una solicitud Entregada no vuelve a tener faltante (no se reabre)."""
+    s = solicitud(folio) or abort(404)
+    if not usar_token():
+        return redirect(url_for("detalle", folio=folio))
+    u, motivo = s["unidad"], (request.form.get("motivo") or "").strip()
+    try:
+        ents = bd().execute("SELECT * FROM entregas WHERE solicitud_id = ? ORDER BY id",
+                            (s["id"],)).fetchall()
+        n = request.form.get("entrega", "")
+        if not n.isdigit() or not 1 <= int(n) <= len(ents):
+            raise ErrorRegla("ERR-001", "Elija la entrega que desea corregir.")
+        e = ents[int(n) - 1]
+        cant = leer_cantidad(request.form.get("cantidad"), s, maximo_c=10 ** 12, campo="entrega_cant")
+        if cant == e["cantidad_c"]:
+            raise ErrorRegla("ERR-001", "La cantidad nueva es igual a la registrada.")
+        total = sum(x["cantidad_c"] for x in ents) - e["cantidad_c"] + cant
+        if total > s["cantidad_c"]:
+            raise ErrorRegla("ERR-011", f"Con la corrección se habrían entregado {fmt_cantidad(total, s)}"
+                             f" de {fmt_cantidad(s['cantidad_c'], s)} {u}: el total no puede superar "
+                             "lo solicitado. No se guardó nada.")
+        if s["estado"] == "Entregada" and total < s["cantidad_c"]:
+            raise ErrorRegla("ERR-003", "Una solicitud Entregada no se reabre: la corrección dejaría "
+                             f"un faltante de {fmt_cantidad(s['cantidad_c'] - total, s)} {u}. Si falta "
+                             "material, registre una solicitud nueva.")
+        if not motivo:
+            raise ErrorRegla("ERR-005", "Indique el motivo del cambio.")
+        if not version_mostrada(s):
+            raise Conflicto()
+        completa = s["estado"] == "En proceso" and total == s["cantidad_c"]  # RN-018
+        destino = "Entregada" if completa else s["estado"]
+        with transaccion() as con:
+            con.execute("UPDATE entregas SET cantidad_c = ? WHERE id = ?", (cant, e["id"]))
+            actualizar(con, s, ["estado"], [destino])  # también sube la versión (ERR-009)
+            anotar(con, s["id"], f"Entrega {n}",
+                   f"{fmt_cantidad(e['cantidad_c'], s)} {u} del {e['fecha_entrega']}",
+                   f"{fmt_cantidad(cant, s)} {u}; entregado {fmt_cantidad(total, s)} {u}, "
+                   f"falta {fmt_cantidad(s['cantidad_c'] - total, s)} {u}", motivo)
+            if completa:
+                anotar(con, s["id"], "Estado", s["estado"], destino,
+                       "La entrega corregida completa la cantidad")
+    except ErrorRegla as err:
+        return mostrar_detalle(folio, [err], request.form, "corregir_entrega")
+    except Conflicto:
+        return mostrar_detalle(folio, [ERR_CONFLICTO], request.form, "corregir_entrega")
+    flash(f"Entrega {n} corregida; el valor anterior quedó en el historial."
+          + (" Se completó la cantidad: la solicitud pasó a Entregada." if completa else ""), "ok")
+    return redirect(url_for("detalle", folio=folio))
+
+
 # ---------- Línea de comandos ----------
 
 USO = """Uso:
@@ -864,7 +932,12 @@ def main(argv):
     elif argv[:1] == ["respaldar"]:
         print("Respaldo creado:", respaldar())
     elif argv[:1] == ["restaurar"] and len(argv) == 2:
-        print("Copia de la base anterior:", restaurar(argv[1]))
+        try:
+            seguridad = restaurar(argv[1])
+        except (ValueError, sqlite3.DatabaseError) as e:
+            print("No se restauró nada:", e)
+            return 1
+        print("Copia de la base anterior:", seguridad)
         print("Respaldo restaurado:", argv[1])
     elif not argv:
 
