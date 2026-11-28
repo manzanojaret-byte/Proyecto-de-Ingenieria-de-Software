@@ -84,7 +84,7 @@ CREATE TRIGGER IF NOT EXISTS obs_sin_borrar BEFORE DELETE ON observaciones
 
 
 def carpeta_datos():
-    """Ubicación de datos y respaldos (CAL-004). Propuesta pendiente de confirmar (PEN-015)."""
+    """Ubicación de datos y respaldos (CAL-004), acordada con la cliente (PEN-015, 27 nov)."""
     if os.environ.get("SEO_DATOS"):
         return os.environ["SEO_DATOS"]
     if os.name == "nt":

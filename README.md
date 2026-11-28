@@ -17,10 +17,10 @@ Cliente: Adriana Torres, encargada administrativa (personaje simulado por el doc
 1. **Iniciar sesión** con la cuenta de la auxiliar. El sistema toma de la sesión quién hace cada cambio.
 2. **Registrar** una solicitud: fecha de solicitud, área, material y cantidad. Se guarda completa o no se guarda, con folio `SOL-AAAA-NNNN`.
 3. **Atender**: cambiar el estado a *En proceso* con motivo.
-4. **Entregar**: registrar entregas parciales o totales sobre el mismo folio; al completar pasa sola a *Entregada* (rama `cam-001-entregas-parciales`, pendiente de autorización de la cliente).
+4. **Entregar**: registrar entregas parciales o totales sobre el mismo folio; al completar pasa sola a *Entregada* y sale de pendientes (CAM-001, autorizado por la cliente el 27 de noviembre).
 5. **Revisar pendientes** y consultar el historial; buscar por folio, fecha de solicitud, área y estado.
 
-Además: correcciones con motivo, observaciones de hasta 1 000 caracteres, y respaldo diario con recuperación.
+Además: correcciones de datos y de entregas con motivo, observaciones de hasta 1 000 caracteres, y respaldo diario con copia a USB y recuperación.
 
 ## Instalar y usar en Windows
 
@@ -37,9 +37,10 @@ También se puede abrir con doble clic en `aplicacion\iniciar.bat`.
 
 - Datos: `C:\SolicitudesEnOrden\datos\solicitudes.db`
 - Respaldos: `C:\SolicitudesEnOrden\respaldos\` (uno por día, se conservan 30)
-- Restaurar: `python app.py restaurar C:\SolicitudesEnOrden\respaldos\ARCHIVO.db`
+- Copia externa: al cierre del día, «Crear respaldo ahora» y copiar el archivo más reciente a la memoria USB (acordado con la cliente, PEN-015).
+- Restaurar (con el sistema cerrado): arrastrar el respaldo, de la carpeta o de la USB, sobre `aplicacion\restaurar.bat`; o `python app.py restaurar E:\ARCHIVO.db`.
 
-La ubicación del respaldo y la copia externa están pendientes de confirmar con la cliente (PEN-015). Para usar otra carpeta, defina la variable de entorno `SEO_DATOS`.
+Para usar otra carpeta de datos, defina la variable de entorno `SEO_DATOS`.
 
 ## Pruebas
 
@@ -48,9 +49,9 @@ cd aplicacion
 python -m pytest -v
 ```
 
-Cada prueba lleva el ID del criterio de aceptación del SRS (CA-001 a CA-022). Resultados y problemas encontrados: [docs/PRUEBAS.md](docs/PRUEBAS.md).
+Cada prueba lleva el ID del criterio de aceptación del SRS 1.2 (CA-001 a CA-023). Resultados y problemas encontrados: [docs/PRUEBAS.md](docs/PRUEBAS.md).
 
-Prueba de aceptación en navegador (rama `cam-001-entregas-parciales`), que recorre el proceso principal y guarda las capturas en `docs/capturas/`:
+Prueba de aceptación en navegador, que recorre el proceso principal (incluido el caso de las diez carpetas) y guarda las capturas en `docs/capturas/`:
 
 ```bat
 cd aplicacion
@@ -68,8 +69,8 @@ Las 14 pantallas del proceso principal están en `docs/prototipo/` como páginas
 | Rama | Contenido |
 |---|---|
 | `main` | Entregas aprobadas |
-| `desarrollo` | Versión 1.1 del alcance autorizado (RF-001 a RF-007), incrementos I1 a I4 |
-| `cam-001-entregas-parciales` | Cambio de alcance CAM-001 (RF-008); se integra a `desarrollo` cuando la cliente lo autorice |
+| `desarrollo` | Versión 1.2 del alcance autorizado (RF-001 a RF-008): incrementos I1 a I4 y CAM-001 |
+| `cam-001-entregas-parciales` | Donde se desarrolló CAM-001 mientras la cliente decidía; integrada a `desarrollo` el 27 de noviembre |
 
 ## Documentos
 
@@ -77,7 +78,8 @@ Las 14 pantallas del proceso principal están en `docs/prototipo/` como páginas
 - [docs/PRUEBAS.md](docs/PRUEBAS.md): resultados de pruebas, problemas y línea base de métricas.
 - [docs/USO_DE_IA.md](docs/USO_DE_IA.md): registro del uso de inteligencia artificial.
 - [docs/FIGMA.md](docs/FIGMA.md): cómo publicar el prototipo e importarlo a Figma.
-- [docs/CAM-001_Entregas_Parciales.pdf](docs/CAM-001_Entregas_Parciales.pdf): análisis de impacto del cambio.
+- [docs/CAM-001_Entregas_Parciales.pdf](docs/CAM-001_Entregas_Parciales.pdf): análisis de impacto del cambio (autorizado).
+- [docs/SRS_Solicitudes_en_Orden_v1.2.pdf](docs/SRS_Solicitudes_en_Orden_v1.2.pdf) y [docs/Minuta_1.2.pdf](docs/Minuta_1.2.pdf): requisitos y minuta vigentes.
 - `502_B_1.pdf`: entrega del segundo parcial (SRS v1.0 y minuta 1.1).
 
 ## Estructura

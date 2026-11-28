@@ -32,7 +32,7 @@ Esa página muestra las 14 pantallas agrupadas por tarea. Si abre, ya se pueden 
 | 05 | `05-registrada.html` | T2 Registrar | Solicitud registrada |
 | 06 | `06-detalle.html` | T3 Atender | Detalle de la solicitud |
 | 07 | `07-en-proceso.html` | T3 Atender | En proceso |
-| 08 | `08-entrega-parcial.html` | T4 Entregar | Entrega parcial (CAM-001) |
+| 08 | `08-entrega-parcial.html` | T4 Entregar | Entrega parcial |
 | 09 | `09-entrega-rechazada.html` | T4 Entregar | Entrega rechazada (ERR-011) |
 | 10 | `10-pendientes-faltante.html` | T5 Pendientes | Pendientes con faltante |
 | 11 | `11-entregada.html` | T4 Entregar | Entregada, con historial |
@@ -73,4 +73,4 @@ Después, seleccione el frame 01, en el panel derecho agregue un **Flow starting
 3. Guarde una captura del lienzo con los 14 frames y otra del modo Prototype con las flechas.
 4. Envíe el enlace a Jaret para incluirlo en el documento de entrega y en la revisión con la cliente.
 
-Las pantallas 08 a 11 muestran el cambio CAM-001 (entregas parciales), que sigue pendiente de autorización. Si Adriana lo rechaza o cambia algo, se regeneran las pantallas y se vuelven a importar solo las afectadas.
+Las pantallas 08 a 11 muestran el cambio CAM-001 (entregas parciales), autorizado por la cliente el 27 de noviembre. Si en las demostraciones pide ajustes, se regeneran las pantallas y se vuelven a importar solo las afectadas.

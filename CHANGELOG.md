@@ -9,26 +9,37 @@ Registra los cambios del **alcance** (lo acordado con la cliente) y del **produc
 | Minuta 1.0 | 2026-11-03 15:38 | Equipo | Alcance inicial: RF-001 a RF-007, exclusiones y catálogos propuestos | Autorizada con precisiones (17:13) |
 | Minuta 1.1 / SRS 1.0 | 2026-11-03 | Cliente (FUE-007) | Precisiones: catálogos y máximos aprobados, enteros para pieza, paquete y caja, máximos inclusivos, cuenta identificada, campos corregibles, búsqueda combinada y paginada, observaciones de 1 000 caracteres, Windows y navegador, respaldo diario | Autorizada |
 | Plan | 2026-11-26 | Equipo | El plan v0.1 (entregas del 3 al 19 de noviembre) se reprogramó en cinco incrementos, I1 a I5, del 27 de noviembre al 2 de diciembre | Informado a la cliente en CAM-001 §6 |
-| CAM-001 | 2026-11-26 00:04 | Cliente | Entregas parciales con el mismo folio, cantidad que falta en pendientes, historial de entregas y recuperación con entrega parcial. Era una exclusión de la minuta 1.1 | **Análisis de impacto enviado; pendiente de autorización** |
+| CAM-001 | 2026-11-26 00:04 | Cliente | Entregas parciales con el mismo folio, cantidad que falta en pendientes, historial de entregas y recuperación con entrega parcial. Era una exclusión de la minuta 1.1 | **Autorizado el 2026-11-27 17:32** con las propuestas de la sección 7 |
+| PEN-015 | 2026-11-27 17:32 | Cliente | Respaldo: base en `C:\SolicitudesEnOrden\datos`, respaldo diario en `C:\SolicitudesEnOrden\respaldos` (últimos 30) y copia a una memoria USB al cierre | Cerrado |
+| Plan 1.2 | 2026-11-27 17:32 | Cliente | I3 incluye las entregas parciales; las correcciones pasan a I4; revisión final el 2 de diciembre | Autorizado |
+| Minuta 1.2 / SRS 1.2 | 2026-11-27 | Equipo | Incorporan CAM-001, las respuestas de la cliente y el cierre de PEN-015 | Enviados a la cliente para autorizar |
 
 ### CAM-001 · Entregas parciales
 
-- **Requisitos:** nuevo RF-008; nuevas RN-016 a RN-018, DAT-007, ERR-011 y ERR-012; modificados EST-002, EST-003, RN-007, RF-002, RF-004, RF-005, RF-007, INT-003, INT-004 y CAL-004.
-- **Pruebas:** 5 nuevas (CA-018 a CA-022) y 5 actualizadas (CA-008, 009, 011, 012 y 017).
-- **Esfuerzo:** 14 horas-persona. **Entrega afectada:** I3; las correcciones (RF-005) pasan a I4.
-- **Implementación:** rama `cam-001-entregas-parciales`, con las propuestas de la sección 7 del análisis. No se integra a `desarrollo` hasta recibir la autorización.
+- **Requisitos:** nuevo RF-008; nuevas RN-016 a RN-019, DAT-007, ERR-011 y ERR-012; modificados EST-002, EST-003, RN-007, RN-009, RF-002, RF-004, RF-005, RF-007, INT-003, INT-004 y CAL-004.
+- **Pruebas:** 6 nuevas (CA-018 a CA-023) y 5 actualizadas (CA-008, 009, 011, 012 y 017).
+- **Esfuerzo:** 14 horas-persona estimadas. **Entrega afectada:** I3; las correcciones (RF-005) pasan a I4.
+- **Respuestas de la cliente (27 nov):** un material por solicitud; sin estado nuevo; la primera entrega puede registrarse desde Registrada; se puede cancelar con entrega parcial, con motivo, y el historial conserva lo entregado; una entrega se corrige con motivo e historial, sin superar lo solicitado y sin dejar faltante en una Entregada (RN-019, CA-023); fechas de entrega desde el día de la solicitud hasta el día del registro; pendientes con folio, área, material, solicitado, entregado y falta, las más antiguas primero; copia del respaldo a una USB al cierre y demostración de la restauración desde la USB en I4.
+- **Implementación:** desarrollada en la rama `cam-001-entregas-parciales` e integrada a `desarrollo` el 27 de noviembre, después de la autorización.
 
 ## Cambios del producto
 
-### [Rama cam-001-entregas-parciales] 2026-11-26
+### [0.6.0] 2026-11-27 · I4
+- Corrección de una entrega con motivo e historial (RN-019, CA-023): el total no supera lo solicitado, una Entregada no queda con faltante y, si la corrección completa la cantidad, pasa a Entregada.
+- Al cancelar con entrega parcial, el historial deja constancia de lo entregado y de lo que faltaba.
+- Restauración desde la USB: `restaurar.bat` (arrastrar el respaldo), con rechazo de archivos inexistentes o que no son respaldo (P-07). La pantalla de respaldos explica la copia a la USB al cierre.
+- 47 pruebas automáticas; la prueba en navegador incluye la corrección de una entrega.
+
+### [0.5.0] 2026-11-27 · CAM-001 integrado (I3 con entregas)
 - Entregas parciales sobre el folio original, con paso automático a Entregada (RF-008, RN-016 a RN-018).
 - Pendientes muestra solicitado, entregado y falta; el detalle muestra cada entrega.
-- La corrección respeta lo ya entregado; una Entregada no queda con faltante.
+- La corrección de la cantidad respeta lo ya entregado; una Entregada no queda con faltante.
 - La recuperación del respaldo conserva folio, lo entregado y lo pendiente.
+- Desarrollado en la rama `cam-001-entregas-parciales` desde el 26 de noviembre; integrado a `desarrollo` tras la autorización de la cliente.
 
 ### [0.4.3] 2026-11-26
 - Prototipo navegable de 14 pantallas en `docs/prototipo/`, para GitHub Pages y Figma, con guía en `docs/FIGMA.md`.
-- Rama CAM-001: la prueba de aceptación en navegador queda en el repositorio (`aplicacion/recorrido_navegador.py`).
+- La prueba de aceptación en navegador queda en el repositorio (`aplicacion/recorrido_navegador.py`, en la rama del cambio).
 
 ### [0.4.2] 2026-11-26
 - Corregido P-05: el folio y las cantidades ya no se parten en dos líneas en las tablas.

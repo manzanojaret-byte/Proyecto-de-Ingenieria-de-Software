@@ -58,6 +58,16 @@
 <p class="mu">Se conserva el folio. Al completar la cantidad, la solicitud pasa sola a Entregada y sale de pendientes.</p>
 
 
+<form method="get" action="#" class="fila-form" style="margin-top:10px">
+  <div><label for="entrega_n">Corregir la entrega</label><select id="entrega_n" name="entrega">
+    <option value="1">#1 · 2026-11-25 · 6 pieza</option></select></div>
+  <div><label for="entrega_cant">Cantidad correcta</label><input id="entrega_cant" name="cantidad" inputmode="decimal" value="" autocomplete="off"></div>
+  <div><label for="motivo_entrega">Motivo *</label><input id="motivo_entrega" name="motivo" value="" autocomplete="off"></div>
+  <button type="submit">Corregir entrega</button>
+</form>
+<p class="mu">El total entregado nunca supera lo solicitado. Una solicitud Entregada no se reabre: no se acepta una corrección que deje faltante.</p>
+
+
 <h2>Cambiar estado</h2>
 
 
