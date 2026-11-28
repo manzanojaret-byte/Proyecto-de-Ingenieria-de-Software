@@ -41,10 +41,11 @@ def test_ca010_otros_campos_y_validaciones(cliente):
 
 
 def test_ca011_entregada_se_corrige_sin_reabrir(cliente):
-    registrar(cliente)
-    estado(cliente, "SOL-2026-0001", "En proceso")
-    estado(cliente, "SOL-2026-0001", "Entregada")
-    corregir(cliente, "cantidad", "9", motivo="Error de captura")
+    from test_entregas import entregar
+    registrar(cliente, cantidad="10")
+    entregar(cliente, "10")
+    assert "ERR-003" in corregir(cliente, "cantidad", "12")          # dejaría faltante: no se reabre
+    corregir(cliente, "fecha_solicitud", "2026-10-29", motivo="Error de captura")
     assert estado_de("SOL-2026-0001") == "Entregada"
     assert "admite cambios de estado ni se reabre" in cliente.get("/solicitud/SOL-2026-0001").get_data(as_text=True)
 
@@ -59,3 +60,15 @@ def test_ca014_regla_nueva_no_cambia_lo_anterior(cliente):
     corregir(cliente, "cantidad", "45")                             # se revisa con la regla previa
     assert filas("SELECT cantidad_c FROM solicitudes WHERE folio = 'SOL-2026-0001'")[0][0] == 4500
     assert "ERR-003" in corregir(cliente, "cantidad", "51")
+
+
+def test_cam001_cantidad_no_menor_que_lo_entregado(cliente):
+    from test_entregas import entregar, falta
+    registrar(cliente, cantidad="10")
+    entregar(cliente, "6")
+    assert "ERR-003" in corregir(cliente, "cantidad", "5")
+    assert "ERR-003" in corregir(cliente, "material", "Lápices")     # con entregas no cambia el material
+    corregir(cliente, "cantidad", "8")
+    assert falta() == 200 and estado_de("SOL-2026-0001") == "En proceso"
+    corregir(cliente, "cantidad", "6", motivo="Solo se necesitaban 6")
+    assert estado_de("SOL-2026-0001") == "Entregada"                 # ya no falta nada (RN-018)

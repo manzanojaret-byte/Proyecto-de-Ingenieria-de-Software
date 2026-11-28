@@ -9,8 +9,27 @@
   <dt>Fecha y hora de captura</dt><dd>{{ s.captura }} (la genera el sistema)</dd>
   <dt>Área</dt><dd>{{ s.area }}</dd>
   <dt>Material</dt><dd>{{ s.material }} · {{ s.unidad }} ({{ s.presentacion }})</dd>
-  <dt>Cantidad</dt><dd>{{ fmt_cantidad(s.cantidad_c, s) }} {{ s.unidad }}</dd>
+  <dt>Cantidad solicitada</dt><dd>{{ fmt_cantidad(s.cantidad_c, s) }} {{ s.unidad }}</dd>
 </dl>
+<h2>Entregas</h2>
+<dl>
+  <dt>Entregado</dt><dd>{{ fmt_cantidad(entregado, s) }} {{ s.unidad }}</dd>
+  <dt>Falta</dt><dd><b>{{ fmt_cantidad(falta, s) }} {{ s.unidad }}</b></dd>
+</dl>
+{% if entregas %}
+<div class="tw"><table><thead><tr><th>#</th><th>Fecha de entrega</th><th class="num">Cantidad</th><th>Registrada</th><th>Responsable</th></tr></thead><tbody>
+{% for e in entregas %}<tr><td>{{ loop.index }}</td><td>{{ e.fecha_entrega }}</td><td class="num">{{ fmt_cantidad(e.cantidad_c, s) }} {{ s.unidad }}</td><td>{{ e.registrada[:16] }}</td><td>{{ e.responsable }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="mu">Sin entregas registradas.</p>{% endif %}
+{% if s.estado in ('Registrada', 'En proceso') %}
+<form method="post" action="{{ url_for('registrar_entrega', folio=s.folio) }}" class="fila-form" style="margin-top:10px">
+  <input type="hidden" name="token" value="{{ nuevo_token() }}"><input type="hidden" name="version" value="{{ s.version }}">
+  <div><label for="entrega">Cantidad entregada (máx. {{ fmt_cantidad(falta, s) }})</label><input id="entrega" name="cantidad" inputmode="decimal" value="{{ valores.cantidad if seccion == 'entrega' else '' }}" autocomplete="off"></div>
+  <div><label for="fecha_entrega">Fecha de entrega</label><input type="date" id="fecha_entrega" name="fecha_entrega" value="{{ valores.fecha_entrega if seccion == 'entrega' else hoy }}"></div>
+  <button class="p" type="submit">Registrar entrega</button>
+</form>
+<p class="mu">Se conserva el folio. Al completar la cantidad, la solicitud pasa sola a Entregada y sale de pendientes.</p>
+{% endif %}
 
 <h2>Cambiar estado</h2>
 {% set destinos = TRANSICIONES[s.estado] %}
