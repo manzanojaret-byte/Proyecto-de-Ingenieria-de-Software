@@ -12,7 +12,9 @@ Registra los cambios del **alcance** (lo acordado con la cliente) y del **produc
 | CAM-001 | 2026-11-26 00:04 | Cliente | Entregas parciales con el mismo folio, cantidad que falta en pendientes, historial de entregas y recuperación con entrega parcial. Era una exclusión de la minuta 1.1 | **Autorizado el 2026-11-27 17:32** con las propuestas de la sección 7 |
 | PEN-015 | 2026-11-27 17:32 | Cliente | Respaldo: base en `C:\SolicitudesEnOrden\datos`, respaldo diario en `C:\SolicitudesEnOrden\respaldos` (últimos 30) y copia a una memoria USB al cierre | Cerrado |
 | Plan 1.2 | 2026-11-27 17:32 | Cliente | I3 incluye las entregas parciales; las correcciones pasan a I4; revisión final el 2 de diciembre | Autorizado |
-| Minuta 1.2 / SRS 1.2 | 2026-11-27 | Equipo | Incorporan CAM-001, las respuestas de la cliente y el cierre de PEN-015 | Enviados a la cliente para autorizar |
+| Minuta 1.2 / SRS 1.2 | 2026-11-27 | Equipo | Incorporan CAM-001, las respuestas de la cliente y el cierre de PEN-015 | **Autorizados el 2026-11-29 01:24** como base de trabajo |
+| PEN-008, 009, 010, 014 | 2026-11-29 01:24 | Cliente | Presentaciones aprobadas (25 folders, 5 000 grapas, cinta de 18 mm × 33 m); responde en un día hábil con las preguntas agrupadas en un mensaje; orden: entregas parciales, luego correcciones y respaldo; al cierre recibe la base y el último respaldo, y ningún borrado sin su autorización expresa | Cerrados |
+| Revisión I3 a I5 | 2026-11-29 01:24 | Cliente | Se mantienen I3 (30 nov), I4 (1 dic) e I5 (2 dic); revisión por el hilo de Slack con evidencia, sin sesiones en vivo. Para I4 pide registrar en la minuta y el SRS el paso «Crear respaldo ahora» antes de copiar a la USB | Autorizado; el paso se registra en la versión 1.3 |
 
 ### CAM-001 · Entregas parciales
 
