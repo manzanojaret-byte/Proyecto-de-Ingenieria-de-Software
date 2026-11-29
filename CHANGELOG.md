@@ -15,6 +15,7 @@ Registra los cambios del **alcance** (lo acordado con la cliente) y del **produc
 | Minuta 1.2 / SRS 1.2 | 2026-11-27 | Equipo | Incorporan CAM-001, las respuestas de la cliente y el cierre de PEN-015 | **Autorizados el 2026-11-29 01:24** como base de trabajo |
 | PEN-008, 009, 010, 014 | 2026-11-29 01:24 | Cliente | Presentaciones aprobadas (25 folders, 5 000 grapas, cinta de 18 mm × 33 m); responde en un día hábil con las preguntas agrupadas en un mensaje; orden: entregas parciales, luego correcciones y respaldo; al cierre recibe la base y el último respaldo, y ningún borrado sin su autorización expresa | Cerrados |
 | Revisión I3 a I5 | 2026-11-29 01:24 | Cliente | Se mantienen I3 (30 nov), I4 (1 dic) e I5 (2 dic); revisión por el hilo de Slack con evidencia, sin sesiones en vivo. Para I4 pide registrar en la minuta y el SRS el paso «Crear respaldo ahora» antes de copiar a la USB | Autorizado; el paso se registra en la versión 1.3 |
+| Minuta 1.3 / SRS 1.3 | 2026-11-29 | Equipo | Registran el paso «Crear respaldo ahora» antes de copiar a la USB (CAL-004), el cierre de PEN-008, 009, 010 y 014 y la revisión por el hilo | Enviados a la cliente |
 
 ### CAM-001 · Entregas parciales
 

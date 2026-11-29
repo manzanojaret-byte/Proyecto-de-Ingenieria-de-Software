@@ -37,7 +37,7 @@ También se puede abrir con doble clic en `aplicacion\iniciar.bat`.
 
 - Datos: `C:\SolicitudesEnOrden\datos\solicitudes.db`
 - Respaldos: `C:\SolicitudesEnOrden\respaldos\` (uno por día, se conservan 30)
-- Copia externa: al cierre del día, «Crear respaldo ahora» y copiar el archivo más reciente a la memoria USB (acordado con la cliente, PEN-015).
+- Copia externa: al cierre del día, pulsar «Crear respaldo ahora» y copiar el archivo más reciente a la memoria USB (acordado con la cliente: PEN-015 y FUE-010).
 - Restaurar (con el sistema cerrado): arrastrar el respaldo, de la carpeta o de la USB, sobre `aplicacion\restaurar.bat`; o `python app.py restaurar E:\ARCHIVO.db`.
 
 Para usar otra carpeta de datos, defina la variable de entorno `SEO_DATOS`.
@@ -79,7 +79,7 @@ Las 14 pantallas del proceso principal están en `docs/prototipo/` como páginas
 - [docs/USO_DE_IA.md](docs/USO_DE_IA.md): registro del uso de inteligencia artificial.
 - [docs/FIGMA.md](docs/FIGMA.md): cómo publicar el prototipo e importarlo a Figma.
 - [docs/CAM-001_Entregas_Parciales.pdf](docs/CAM-001_Entregas_Parciales.pdf): análisis de impacto del cambio (autorizado).
-- [docs/SRS_Solicitudes_en_Orden_v1.2.pdf](docs/SRS_Solicitudes_en_Orden_v1.2.pdf) y [docs/Minuta_1.2.pdf](docs/Minuta_1.2.pdf): requisitos y minuta vigentes.
+- [docs/SRS_Solicitudes_en_Orden_v1.3.pdf](docs/SRS_Solicitudes_en_Orden_v1.3.pdf) y [docs/Minuta_1.3.pdf](docs/Minuta_1.3.pdf): requisitos y minuta vigentes (la 1.2 la autorizó la cliente el 29 de noviembre y se conserva en `docs/`).
 - `502_B_1.pdf`: entrega del segundo parcial (SRS v1.0 y minuta 1.1).
 
 ## Estructura
