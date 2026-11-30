@@ -20,6 +20,7 @@ Registra los cambios del **alcance** (lo acordado con la cliente) y del **produc
 | CAL-004 / CA-017 | 2026-11-29 19:03 | Equipo | Restauración desde la memoria USB física (D:) en Windows: el folio SOL-2026-0001 vuelve con 6 entregadas y 4 por entregar; las 47 pruebas también pasan en Windows (Python 3.12.6). Capturas en `docs/capturas/windows/` | Hecho; resultado compartido con la cliente |
 | Métrica 2 | 2026-11-29 19:08 | Equipo | Tiempo de captura cronometrado en 20 solicitudes y repetido con el mismo resultado: ≈ 20 s por solicitud; en las 20, el folio aparece menos de 1 s después de pulsar Guardar (meta: mediana ≤ 60 s). Se actualizan `docs/PRUEBAS.md`, el SRS 1.3 y la minuta 1.3 | Cumple; Cumple |
 | REN-002 | 2026-11-29 19:25 | Equipo | Rendimiento con 10 000 solicitudes en la computadora con Windows 11 del equipo (`aplicacion/medir_rendimiento.py`): folio 10 ms, rango de un mes 9 ms, sin criterios 7 ms, pendientes 516 ms (meta ≤ 2 s). Captura en `docs/capturas/windows/win_rendimiento.png` | Cumple; ningún pendiente abierto |
+| Respuesta a los resultados | 2026-11-29 22:36 | Cliente (FUE-012) | Cierra CAL-004 / CA-017 con la USB física para a718c88; da REN-002 por comprobado en el entorno de prueba (no en la computadora de la oficina); considera preliminar la métrica 2 (promedios por paso, no mediana) y pide aclarar 3 s frente a «menos de 1 s»; confirma la aceptación de T1 a T5 | Registrado en el SRS 1.4 y la minuta 1.3; PEN-016 abierto (mediana de captura) y `aplicacion/cronometrar_captura.py` para medirla |
 
 ### CAM-001 · Entregas parciales
 

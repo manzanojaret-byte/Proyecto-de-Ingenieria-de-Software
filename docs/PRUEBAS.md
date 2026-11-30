@@ -81,10 +81,12 @@ La evaluación del segundo parcial pidió una línea base medida, no solo la met
 | Métrica | Línea base | Meta | Observación |
 |---|---|---|---|
 | 1 Satisfacción de la cliente | 23 de 25 (92 %): a) 5, b) 4, c) 5, d) 5, e) 4, el 29 nov | ≥ 85 % | Cumple; la cliente quiere valorarlo también en la captura habitual y con la USB física |
-| 2 Tiempo de creación de una solicitud | Cronometrado por el equipo en 20 capturas el 29 nov, repetido con el mismo resultado: ≈ 20 s por solicitud (abrir 2, fecha 3, área 3, material 4, cantidad 2, observación 3, guardar 3 s); en las 20, el folio apareció menos de 1 s después de pulsar Guardar | Mediana ≤ 60 s | Cumple. Se anotaron el tiempo de cada paso y el de guardar, no los 20 tiempos uno por uno |
-| 3 Tiempo de respuesta de consultas | Con 10 000 solicitudes, en Windows: folio 10 ms; rango 9 ms; pendientes 516 ms (en Linux: 2, 2 y 147 ms) | Mediana ≤ 2 s | Cumple en Windows y en Linux |
+| 2 Tiempo de creación de una solicitud | Preliminar (FUE-012): promedio de 20 capturas cronometradas por el equipo el 29 nov ≈ 20 s por solicitud, suma de los promedios por paso (abrir 2, fecha 3, área 3, material 4, cantidad 2, observación 3, guardar y ver el folio 3 s) | Mediana ≤ 60 s | Mediana pendiente de documentar (PEN-016): no se conservaron los 20 tiempos individuales |
+| 3 Tiempo de respuesta de consultas | Con 10 000 solicitudes, en Windows: folio 10 ms; rango 9 ms; pendientes 516 ms (en Linux: 2, 2 y 147 ms) | Mediana ≤ 2 s | Cumple; la cliente lo dio por comprobado en el entorno de prueba (FUE-012). No se midió en la computadora de la oficina |
 | 4 Defectos detectados | 3 defectos del producto en 47 pruebas (6.4 %); 0 críticos o altos abiertos | 0 críticos o altos abiertos | Cumple |
 | 5 Avance funcional | 8 de 8 RF implementados y probados; T1 a T5 aceptadas por la cliente el 29 nov 18:03 (versión a718c88) | 100 % aceptados | Cumple; CAL-004 / CA-017 también se comprobó con la USB física en Windows el 29 nov |
+
+**Qué midió cada cifra de la métrica 2 (aclaración que pidió la cliente en FUE-012).** Los valores por paso son promedios de las 20 capturas; su suma (≈ 20 s) es el promedio de la captura completa, no la mediana. «Guardar y ver el folio» (3 s) es el paso completo de la auxiliar: llevar el cursor al botón, pulsarlo y leer el folio. El «menos de 1 s» es solo lo que tarda el sistema en mostrar el folio después del clic, y forma parte de esos 3 s. Como los tiempos no pueden ser negativos, un promedio de 20 s implica que la mediana no pasa de 40 s; aun así, la mediana se documentará midiendo de nuevo 20 capturas con `aplicacion/cronometrar_captura.py`, que guarda cada tiempo en un CSV y calcula la mediana.
 
 ## Detalle por prueba
 

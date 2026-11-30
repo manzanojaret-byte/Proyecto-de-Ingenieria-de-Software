@@ -79,7 +79,7 @@ Las 14 pantallas del proceso principal están en `docs/prototipo/` como páginas
 - [docs/USO_DE_IA.md](docs/USO_DE_IA.md): registro del uso de inteligencia artificial.
 - [docs/FIGMA.md](docs/FIGMA.md): cómo publicar el prototipo e importarlo a Figma.
 - [docs/CAM-001_Entregas_Parciales.pdf](docs/CAM-001_Entregas_Parciales.pdf): análisis de impacto del cambio (autorizado).
-- [docs/SRS_Solicitudes_en_Orden_v1.3.pdf](docs/SRS_Solicitudes_en_Orden_v1.3.pdf) y [docs/Minuta_1.3.pdf](docs/Minuta_1.3.pdf): requisitos y minuta vigentes (la 1.2 la autorizó la cliente el 29 de noviembre y se conserva en `docs/`).
+- [docs/SRS_Solicitudes_en_Orden_v1.4.pdf](docs/SRS_Solicitudes_en_Orden_v1.4.pdf) y [docs/Minuta_1.3.pdf](docs/Minuta_1.3.pdf): requisitos y minuta vigentes (el SRS 1.4 registra la respuesta de la cliente del 29 nov a las 22:36; las versiones 1.2, autorizada por la cliente, y 1.3 se conservan en `docs/`).
 - [docs/Evidencia_I3_I4_I5_Solicitudes_en_Orden.pdf](docs/Evidencia_I3_I4_I5_Solicitudes_en_Orden.pdf): evidencia con la que la cliente aceptó T1 a T5 (29 nov, 18:03).
 - `502_B_1.pdf`: entrega del segundo parcial (SRS v1.0 y minuta 1.1).
 
