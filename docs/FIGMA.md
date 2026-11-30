@@ -2,7 +2,7 @@
 
 El prototipo se construye con las pantallas de la aplicación funcional, para que lo que la cliente revise en Figma sea exactamente lo que hace el sistema. Las 14 pantallas del proceso principal están en `docs/prototipo/` como páginas estáticas y navegables (cada botón lleva a la pantalla siguiente).
 
-**Responsable:** Ángel Andrés García Barela (prototipo). **Revisa:** Jaret Ramírez Manzano.
+**Responsable:** Kiran Isaac Hernández Flores (prototipo). **Revisa:** Jaret Ramírez Manzano.
 
 ## 1. Publicar las pantallas en GitHub Pages (una sola vez)
 
@@ -71,6 +71,6 @@ Después, seleccione el frame 01, en el panel derecho agregue un **Flow starting
 1. Pulse **Present** (▶) y recorra el flujo de 01 a 14 para confirmar que no hay enlaces rotos.
 2. **Share** → *Anyone with the link* → *can view* → **Copy link** del prototipo.
 3. Guarde una captura del lienzo con los 14 frames y otra del modo Prototype con las flechas.
-4. Envíe el enlace a Jaret para incluirlo en el documento de entrega y en la revisión con la cliente.
+4. Envíe el enlace a Jaret, que es quien habla con la cliente, para incluirlo en el documento de entrega y en la revisión.
 
 Las pantallas 08 a 11 muestran el cambio CAM-001 (entregas parciales), autorizado por la cliente el 27 de noviembre. Si en las demostraciones pide ajustes, se regeneran las pantallas y se vuelven a importar solo las afectadas.

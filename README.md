@@ -5,12 +5,12 @@ Sistema para controlar las solicitudes de material de una oficina: una auxiliar 
 Proyecto del **Equipo I · Grupo 502-B** · Ingeniería de Software · Universidad Tecnológica de la Mixteca.
 Cliente: Adriana Torres, encargada administrativa (personaje simulado por el docente, Dr. Mario Alberto Moreno Rocha).
 
-| Integrante | Responsabilidad |
+| Integrante | Responsabilidad (tercer parcial) |
 |---|---|
-| Jaret Ramírez Manzano (líder) | SRS, evidencia con la cliente, integración y código |
-| Kiran Isaac Hernández Flores | Método y métricas de calidad, pruebas |
-| Miguel Ángel Soriano Martínez | Plan de desarrollo y tablero Kanban |
-| Ángel Andrés García Barela | Minuta, prototipo y objeciones de la cliente |
+| Jaret Ramírez Manzano (líder) | Comunicación con la cliente (único contacto); revisión con la cliente y SRS; registro de cambios y uso de IA |
+| Kiran Isaac Hernández Flores | Prototipo en Figma |
+| Miguel Ángel Soriano Martínez | Aplicación parcial con el proceso principal |
+| Ángel Andrés García Barela | Código e historial en GitHub; pruebas, resultados y problemas |
 
 ## Proceso principal
 
