@@ -54,7 +54,7 @@ Se encontraron tres defectos del producto (P-02, P-04 y P-07), un riesgo de dise
 
 ## Rendimiento con 10 000 solicitudes (REN-002)
 
-Medido el 26 de noviembre; las consultas no cambiaron después. Base sintética de 10 000 solicitudes; mediana y peor caso de 20 consultas, medidos en el servidor sin el dibujo del navegador. Equipo de prueba: Linux x86_64 con 2 CPU. Debe repetirse en la computadora con Windows de la oficina.
+Medido el 26 de noviembre; las consultas no cambiaron después. Base sintética de 10 000 solicitudes; mediana y peor caso de 20 consultas, medidos en el servidor sin el dibujo del navegador. Equipo de prueba: Linux x86_64 con 2 CPU. Se repetirá en la computadora con Windows del equipo con `aplicacion/medir_rendimiento.py`, que crea las 10 000 solicitudes en una carpeta temporal y no toca los datos del sistema.
 
 | Consulta | Mediana | Peor caso | Meta |
 |---|---|---|---|
