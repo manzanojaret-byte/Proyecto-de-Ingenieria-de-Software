@@ -1,6 +1,6 @@
 # Pruebas: resultados y problemas identificados
 
-Última ejecución: 27 de noviembre de 2026, con apoyo de Claude, sobre la rama `desarrollo` (versión 1.2: RF-001 a RF-008, con CAM-001 autorizado). Debe repetirse en la computadora del equipo con `python -m pytest -v`.
+Última ejecución: 27 de noviembre de 2026, con apoyo de Claude, sobre la rama `desarrollo` (versión 1.2: RF-001 a RF-008, con CAM-001 autorizado). Se repitió en la computadora con Windows del equipo el 29 de noviembre (sección siguiente).
 
 ## Resumen
 
@@ -14,7 +14,7 @@ Las pruebas usan una base temporal y un reloj fijo (2026-11-02 10:00), así que 
 
 ## Prueba en Windows (29 de noviembre)
 
-El equipo repitió las pruebas en su computadora con Windows y Python 3.12.6: **47 de 47 aprobadas** en 86.5 s. También restauró desde la memoria USB física (D:) un respaldo con una entrega parcial: el folio SOL-2026-0001 volvió con 6 entregadas y 4 por entregar, y regresó a pendientes (CAL-004 / CA-017). Capturas en `docs/capturas/windows/`.
+El equipo repitió las pruebas en su computadora con Windows y Python 3.12.6: **47 de 47 aprobadas** en 86.5 s. También restauró desde la memoria USB física (D:) un respaldo con una entrega parcial: el folio SOL-2026-0001 volvió con 6 entregadas y 4 por entregar, y regresó a pendientes (CAL-004 / CA-017). En la misma computadora se midió REN-002 con 10 000 solicitudes: folio 10 ms y pendientes 516 ms (cumple). Capturas en `docs/capturas/windows/`.
 
 ## Prueba de aceptación del proceso principal (navegador)
 
@@ -54,7 +54,7 @@ Se encontraron tres defectos del producto (P-02, P-04 y P-07), un riesgo de dise
 
 ## Rendimiento con 10 000 solicitudes (REN-002)
 
-Medido el 26 de noviembre; las consultas no cambiaron después. Base sintética de 10 000 solicitudes; mediana y peor caso de 20 consultas, medidos en el servidor sin el dibujo del navegador. Equipo de prueba: Linux x86_64 con 2 CPU. Se repetirá en la computadora con Windows del equipo con `aplicacion/medir_rendimiento.py`, que crea las 10 000 solicitudes en una carpeta temporal y no toca los datos del sistema.
+Medido el 26 de noviembre; las consultas no cambiaron después. Base sintética de 10 000 solicitudes; mediana y peor caso de 20 consultas, medidos en el servidor sin el dibujo del navegador. Equipo de prueba: Linux x86_64 con 2 CPU. El 29 de noviembre se repitió en la computadora con Windows del equipo (tabla siguiente) con `aplicacion/medir_rendimiento.py`, que crea las 10 000 solicitudes en una carpeta temporal y no toca los datos del sistema.
 
 | Consulta | Mediana | Peor caso | Meta |
 |---|---|---|---|
@@ -62,6 +62,17 @@ Medido el 26 de noviembre; las consultas no cambiaron después. Base sintética 
 | Rango de un mes + área | 2 ms | 12 ms | ≤ 2 s |
 | Sin criterios, página 1 | 1 ms | 2 ms | ≤ 2 s |
 | Lista de pendientes completa (≈5 000 pendientes) | 147 ms | 184 ms | ≤ 2 s |
+
+**Windows (29 nov, 19:25):** Windows 11, Python 3.12.6, 8 CPU; misma base y 20 repeticiones. Captura en `docs/capturas/windows/win_rendimiento.png`.
+
+| Consulta | Mediana | Peor caso | Meta |
+|---|---|---|---|
+| Folio exacto (SOL-2026-7341) | 10 ms | 76 ms | ≤ 2 s |
+| Rango de un mes + área | 9 ms | 95 ms | ≤ 2 s |
+| Sin criterios, página 1 | 7 ms | 9 ms | ≤ 2 s |
+| Lista de pendientes completa (5 077 pendientes) | 516 ms | 771 ms | ≤ 2 s |
+
+Cumple en los dos equipos.
 
 ## Línea base de las métricas de calidad
 
@@ -71,7 +82,7 @@ La evaluación del segundo parcial pidió una línea base medida, no solo la met
 |---|---|---|---|
 | 1 Satisfacción de la cliente | 23 de 25 (92 %): a) 5, b) 4, c) 5, d) 5, e) 4, el 29 nov | ≥ 85 % | Cumple; la cliente quiere valorarlo también en la captura habitual y con la USB física |
 | 2 Tiempo de creación de una solicitud | Cronometrado por el equipo en 20 capturas el 29 nov, repetido con el mismo resultado: ≈ 20 s por solicitud (abrir 2, fecha 3, área 3, material 4, cantidad 2, observación 3, guardar 3 s); en las 20, el folio apareció menos de 1 s después de pulsar Guardar | Mediana ≤ 60 s | Cumple. Se anotaron el tiempo de cada paso y el de guardar, no los 20 tiempos uno por uno |
-| 3 Tiempo de respuesta de consultas | Folio 2 ms; rango 2 ms; pendientes 147 ms (servidor, 10 000 solicitudes) | Mediana ≤ 2 s | Cumple en el equipo de prueba |
+| 3 Tiempo de respuesta de consultas | Con 10 000 solicitudes, en Windows: folio 10 ms; rango 9 ms; pendientes 516 ms (en Linux: 2, 2 y 147 ms) | Mediana ≤ 2 s | Cumple en Windows y en Linux |
 | 4 Defectos detectados | 3 defectos del producto en 47 pruebas (6.4 %); 0 críticos o altos abiertos | 0 críticos o altos abiertos | Cumple |
 | 5 Avance funcional | 8 de 8 RF implementados y probados; T1 a T5 aceptadas por la cliente el 29 nov 18:03 (versión a718c88) | 100 % aceptados | Cumple; CAL-004 / CA-017 también se comprobó con la USB física en Windows el 29 nov |
 
