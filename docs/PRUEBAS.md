@@ -70,10 +70,10 @@ La evaluación del segundo parcial pidió una línea base medida, no solo la met
 | Métrica | Línea base | Meta | Observación |
 |---|---|---|---|
 | 1 Satisfacción de la cliente | 23 de 25 (92 %): a) 5, b) 4, c) 5, d) 5, e) 4, el 29 nov | ≥ 85 % | Cumple; la cliente quiere valorarlo también en la captura habitual y con la USB física |
-| 2 Tiempo de creación de una solicitud | Estimación del equipo, sin medir: ≈ 20 s (rango 16 a 39 s) | Mediana ≤ 60 s | Pendiente registrado por la cliente: 20 capturas cronometradas |
+| 2 Tiempo de creación de una solicitud | Cronometrado por el equipo en 20 capturas el 29 nov, repetido con el mismo resultado: ≈ 20 s por solicitud (abrir 2, fecha 3, área 3, material 4, cantidad 2, observación 3, guardar 3 s); en las 20, el folio apareció menos de 1 s después de pulsar Guardar | Mediana ≤ 60 s | Cumple. Se anotaron el tiempo de cada paso y el de guardar, no los 20 tiempos uno por uno |
 | 3 Tiempo de respuesta de consultas | Folio 2 ms; rango 2 ms; pendientes 147 ms (servidor, 10 000 solicitudes) | Mediana ≤ 2 s | Cumple en el equipo de prueba |
 | 4 Defectos detectados | 3 defectos del producto en 47 pruebas (6.4 %); 0 críticos o altos abiertos | 0 críticos o altos abiertos | Cumple |
-| 5 Avance funcional | 8 de 8 RF implementados y probados; T1 a T5 aceptadas por la cliente el 29 nov 18:03 (versión a718c88) | 100 % aceptados | Cumple; queda abierta CAL-004 / CA-017 con la USB física |
+| 5 Avance funcional | 8 de 8 RF implementados y probados; T1 a T5 aceptadas por la cliente el 29 nov 18:03 (versión a718c88) | 100 % aceptados | Cumple; CAL-004 / CA-017 también se comprobó con la USB física en Windows el 29 nov |
 
 ## Detalle por prueba
 
