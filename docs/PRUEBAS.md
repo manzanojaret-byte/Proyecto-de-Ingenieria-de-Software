@@ -12,6 +12,10 @@
 
 Las pruebas usan una base temporal y un reloj fijo (2026-11-02 10:00), así que sus resultados se repiten. Cubren los criterios de aceptación CA-001 a CA-023 del SRS 1.2.
 
+## Prueba en Windows (29 de noviembre)
+
+El equipo repitió las pruebas en su computadora con Windows y Python 3.12.6: **47 de 47 aprobadas** en 86.5 s. También restauró desde la memoria USB física (D:) un respaldo con una entrega parcial: el folio SOL-2026-0001 volvió con 6 entregadas y 4 por entregar, y regresó a pendientes (CAL-004 / CA-017). Capturas en `docs/capturas/windows/`.
+
 ## Prueba de aceptación del proceso principal (navegador)
 
 Recorrido completo en Chromium con `aplicacion/recorrido_navegador.py`, que incluye el caso que pidió la cliente para la demostración: de diez carpetas se entregan seis, se rechaza entregar cinco y, al entregar las cuatro restantes, el folio sale de pendientes con las dos entregas en el historial. Capturas en `docs/capturas/`.

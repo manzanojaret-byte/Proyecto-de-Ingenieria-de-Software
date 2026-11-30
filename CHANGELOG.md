@@ -17,6 +17,7 @@ Registra los cambios del **alcance** (lo acordado con la cliente) y del **produc
 | Revisión I3 a I5 | 2026-11-29 01:24 | Cliente | Se mantienen I3 (30 nov), I4 (1 dic) e I5 (2 dic); revisión por el hilo de Slack con evidencia, sin sesiones en vivo. Para I4 pide registrar en la minuta y el SRS el paso «Crear respaldo ahora» antes de copiar a la USB | Autorizado; el paso se registra en la versión 1.3 |
 | Minuta 1.3 / SRS 1.3 | 2026-11-29 | Equipo | Registran el paso «Crear respaldo ahora» antes de copiar a la USB (CAL-004), el cierre de PEN-008, 009, 010 y 014 y la revisión por el hilo | Enviados a la cliente |
 | **Aceptación T1 a T5** | 2026-11-29 18:03 | Cliente | Acepta las cinco tareas del flujo de oficina en la versión `a718c88`; valoración 5, 4, 5, 5, 4 (23 de 25). Queda abierta CAL-004 / CA-017 hasta restaurar con la memoria USB física en Windows; pendientes la medición de captura con 20 solicitudes y el rendimiento en la computadora de la oficina | **Aceptado**; registrado en la minuta y el SRS 1.3 |
+| CAL-004 / CA-017 | 2026-11-29 19:03 | Equipo | Restauración desde la memoria USB física (D:) en Windows: el folio SOL-2026-0001 vuelve con 6 entregadas y 4 por entregar; las 47 pruebas también pasan en Windows (Python 3.12.6). Capturas en `docs/capturas/windows/` | Hecho; resultado compartido con la cliente |
 
 ### CAM-001 · Entregas parciales
 
