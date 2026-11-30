@@ -22,6 +22,7 @@ Registra los cambios del **alcance** (lo acordado con la cliente) y del **produc
 | REN-002 | 2026-11-29 19:25 | Equipo | Rendimiento con 10 000 solicitudes en la computadora con Windows 11 del equipo (`aplicacion/medir_rendimiento.py`): folio 10 ms, rango de un mes 9 ms, sin criterios 7 ms, pendientes 516 ms (meta ≤ 2 s). Captura en `docs/capturas/windows/win_rendimiento.png` | Cumple; ningún pendiente abierto |
 | Respuesta a los resultados | 2026-11-29 22:36 | Cliente (FUE-012) | Cierra CAL-004 / CA-017 con la USB física para a718c88; da REN-002 por comprobado en el entorno de prueba (no en la computadora de la oficina); considera preliminar la métrica 2 (promedios por paso, no mediana) y pide aclarar 3 s frente a «menos de 1 s»; confirma la aceptación de T1 a T5 | Registrado en el SRS 1.4 y la minuta 1.3; PEN-016 abierto (mediana de captura) y `aplicacion/cronometrar_captura.py` para medirla |
 | Corrección métrica 2 | 2026-11-30 | Equipo | El paso de guardar se había anotado como 3 s por error; en las 20 capturas fue menos de 1 s. El promedio de la captura completa queda en ≈ 18 s (17 s de llenado y menos de 1 s para guardar). La mediana sigue pendiente (PEN-016) | Registrado en el SRS 1.4, la minuta 1.3 y `docs/PRUEBAS.md` |
+| Métrica 2 cumple | 2026-11-30 | Equipo | Con un promedio de 18 s y tiempos no negativos, la mediana de las 20 capturas no puede pasar de 36 s, por debajo de la meta de 60 s. El valor exacto de la mediana sigue pendiente (PEN-016) | Cumple la meta; valor exacto pendiente |
 
 ### CAM-001 · Entregas parciales
 
