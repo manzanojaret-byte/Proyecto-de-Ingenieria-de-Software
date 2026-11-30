@@ -61,15 +61,15 @@ Medido el 26 de noviembre; las consultas no cambiaron después. Base sintética 
 
 ## Línea base de las métricas de calidad
 
-La evaluación del segundo parcial pidió una línea base medida, no solo la meta. Valores al 27 de noviembre de 2026:
+La evaluación del segundo parcial pidió una línea base medida, no solo la meta. Valores al 29 de noviembre de 2026:
 
 | Métrica | Línea base | Meta | Observación |
 |---|---|---|---|
-| 1 Satisfacción de la cliente | Sin medir | ≥ 85 % | Se aplica el cuestionario en la revisión final (I5, 2 de diciembre) |
-| 2 Tiempo de creación de una solicitud | Sin medir con usuario | Mediana ≤ 60 s | Requiere a una persona: un integrante captura 20 solicitudes seguidas con cronómetro |
+| 1 Satisfacción de la cliente | 23 de 25 (92 %): a) 5, b) 4, c) 5, d) 5, e) 4, el 29 nov | ≥ 85 % | Cumple; la cliente quiere valorarlo también en la captura habitual y con la USB física |
+| 2 Tiempo de creación de una solicitud | Estimación del equipo, sin medir: ≈ 20 s (rango 16 a 39 s) | Mediana ≤ 60 s | Pendiente registrado por la cliente: 20 capturas cronometradas |
 | 3 Tiempo de respuesta de consultas | Folio 2 ms; rango 2 ms; pendientes 147 ms (servidor, 10 000 solicitudes) | Mediana ≤ 2 s | Cumple en el equipo de prueba |
 | 4 Defectos detectados | 3 defectos del producto en 47 pruebas (6.4 %); 0 críticos o altos abiertos | 0 críticos o altos abiertos | Cumple |
-| 5 Avance funcional | 8 de 8 RF de la versión 1.2 implementados y probados; 0 aceptados por la cliente | 100 % aceptados | La aceptación se pide en las demostraciones del 30 de noviembre al 2 de diciembre |
+| 5 Avance funcional | 8 de 8 RF implementados y probados; T1 a T5 aceptadas por la cliente el 29 nov 18:03 (versión a718c88) | 100 % aceptados | Cumple; queda abierta CAL-004 / CA-017 con la USB física |
 
 ## Detalle por prueba
 
