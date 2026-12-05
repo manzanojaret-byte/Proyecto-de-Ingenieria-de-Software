@@ -25,6 +25,7 @@
 | 2026-11-30 | Métrica 2 | `cronometrar_captura.py` y la cota de la mediana (con un promedio de 18 s no puede pasar de 36 s) | Los tiempos los midió el equipo; la IA no generó mediciones |
 | 2026-12-04 | PEN-016 | `cronometrar_captura.py` mide aparte el tiempo del sistema al guardar | El equipo hace las 20 capturas; el script solo registra y calcula |
 | 2026-12-05 | Repositorio | README con estado y mapa de evidencias, índice de documentos, versiones de referencia y orden de `docs/` | Revisar que los enlaces abran |
+| 2026-12-05 | PEN-016 | Revisión de que las horas del CSV correspondan a capturas reales, cálculo de la mediana y su registro en la documentación | Los 20 tiempos los cronometró el equipo en el sistema; el script guardó la hora de cada uno |
 
 ## Criterios del equipo
 

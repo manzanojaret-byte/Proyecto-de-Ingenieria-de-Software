@@ -21,7 +21,7 @@ Cliente: Adriana Torres, encargada administrativa (personaje simulado por el doc
 | Restauración desde la memoria USB física (CAL-004 / CA-017) | Cerrada por la cliente | FUE-012 |
 | Rendimiento con 10 000 solicitudes (REN-002) | Comprobado en el entorno de prueba: folio 10 ms, pendientes 516 ms | FUE-012 |
 | Pruebas automáticas | 47 de 47 en Linux y en Windows | [docs/PRUEBAS.md](docs/PRUEBAS.md) |
-| **PEN-016**: mediana de 20 capturas completas (meta: 60 s o menos), separada del tiempo del sistema al guardar | **Pendiente**: se mide con `aplicacion/cronometrar_captura.py` para la revisión final | Slack, 30 nov 07:43 |
+| **PEN-016**: mediana de 20 capturas completas (meta: 60 s o menos), separada del tiempo del sistema al guardar | **Medido el 5 dic: mediana de 14.9 s; el sistema responde en 40 ms.** Enviado a la cliente para que revise el cierre | [docs/PRUEBAS.md](docs/PRUEBAS.md#tiempo-de-captura-de-una-solicitud-métrica-2-pen-016) · [CSV](docs/mediciones/tiempos_captura_2026-12-05_0156.csv) |
 
 Requisitos vigentes: [SRS 1.4](docs/SRS_Solicitudes_en_Orden_v1.4.pdf) · Minuta vigente: [Minuta 1.3](docs/Minuta_1.3.pdf) · Historial: [CHANGELOG.md](CHANGELOG.md).
 
@@ -130,5 +130,6 @@ docs/
   PRUEBAS.md, USO_DE_IA.md, FIGMA.md   Pruebas, uso de IA y guía del prototipo
   capturas/              Capturas del proceso principal; windows/ con las pruebas en la computadora del equipo
   prototipo/             14 pantallas navegables (GitHub Pages)
+  mediciones/            Datos de las mediciones (CSV de las 20 capturas de PEN-016)
   entregas/              Presentaciones entregadas en cada parcial
 ```

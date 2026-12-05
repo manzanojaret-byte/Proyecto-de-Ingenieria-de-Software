@@ -76,6 +76,42 @@ Medido el 26 de noviembre; las consultas no cambiaron después. Base sintética 
 
 Cumple en los dos equipos.
 
+## Tiempo de captura de una solicitud (métrica 2, PEN-016)
+
+Lo pidió la cliente para la revisión final (30 nov, 07:43): la mediana de 20 capturas completas comparada con la meta de 60 s o menos, separada de lo que tarda el sistema en mostrar el folio después de pulsar Guardar.
+
+**Cómo se midió (5 de diciembre de 2026, computadora del equipo con Windows):** una persona del equipo hizo 20 capturas completas en el sistema, variando área, material y cantidad. Cada tiempo va desde que aparece el formulario vacío hasta que se ve el mensaje con el folio, cronometrado con el celular y escrito en `aplicacion/cronometrar_captura.py`, que guarda la hora de cada registro. Después, el mismo script midió el sistema con otros 20 registros en una carpeta temporal. Datos: [docs/mediciones/tiempos_captura_2026-12-05_0156.csv](mediciones/tiempos_captura_2026-12-05_0156.csv) · captura: [win_cronometrar_captura.png](capturas/windows/win_cronometrar_captura.png).
+
+| Medición | Mediana | Mínimo | Máximo | Promedio | Meta | Resultado |
+|---|---|---|---|---|---|---|
+| Captura completa (20 capturas) | **14.9 s** | 13.8 s | 16.4 s | 15.0 s | Mediana ≤ 60 s | **Cumple** |
+| Sistema: de pulsar Guardar a responder con el folio (20 registros) | **40 ms** | 27 ms | 61 ms | — | — | Menos de 1 s, como se había reportado |
+
+La hora de cada registro del CSV queda entre 18 y 37 s después de la anterior: la duración de una captura más el tiempo de escribirla.
+
+| Captura | Hora | Segundos |
+|---|---|---|
+| 1 | 01:48:14 | 14.4 |
+| 2 | 01:48:34 | 15.3 |
+| 3 | 01:48:59 | 16.2 |
+| 4 | 01:49:17 | 16.2 |
+| 5 | 01:49:41 | 14.6 |
+| 6 | 01:50:18 | 15.2 |
+| 7 | 01:50:42 | 15.1 |
+| 8 | 01:51:15 | 16.2 |
+| 9 | 01:51:39 | 14.6 |
+| 10 | 01:52:00 | 15.2 |
+| 11 | 01:52:26 | 14.6 |
+| 12 | 01:52:50 | 16.4 |
+| 13 | 01:53:21 | 13.9 |
+| 14 | 01:53:45 | 14.3 |
+| 15 | 01:54:14 | 15.2 |
+| 16 | 01:54:41 | 14.5 |
+| 17 | 01:55:13 | 13.8 |
+| 18 | 01:55:46 | 14.7 |
+| 19 | 01:56:19 | 15.2 |
+| 20 | 01:56:44 | 14.5 |
+
 ## Línea base de las métricas de calidad
 
 La evaluación del segundo parcial pidió una línea base medida, no solo la meta. Valores al 29 de noviembre de 2026:
@@ -83,12 +119,12 @@ La evaluación del segundo parcial pidió una línea base medida, no solo la met
 | Métrica | Línea base | Meta | Observación |
 |---|---|---|---|
 | 1 Satisfacción de la cliente | 23 de 25 (92 %): a) 5, b) 4, c) 5, d) 5, e) 4, el 29 nov | ≥ 85 % | Cumple; la cliente quiere valorarlo también en la captura habitual y con la USB física |
-| 2 Tiempo de creación de una solicitud | Preliminar (FUE-012): promedio de 20 capturas cronometradas por el equipo el 29 nov ≈ 18 s por solicitud: llenar el formulario 17 s (abrir 2, fecha 3, área 3, material 4, cantidad 2, observación 3) y guardar menos de 1 s | Mediana ≤ 60 s | Cumple: con un promedio de 18 s la mediana no puede pasar de 36 s. Valor exacto pendiente (PEN-016): no se conservaron los 20 tiempos individuales |
+| 2 Tiempo de creación de una solicitud | Mediana de 20 capturas completas cronometradas el 5 dic: **14.9 s** (13.8 a 16.4 s); el sistema responde con el folio en 40 ms de mediana. Antes (29 nov) solo había promedios por paso: ≈ 18 s | Mediana ≤ 60 s | Cumple. PEN-016 enviado a la cliente para que revise su cierre |
 | 3 Tiempo de respuesta de consultas | Con 10 000 solicitudes, en Windows: folio 10 ms; rango 9 ms; pendientes 516 ms (en Linux: 2, 2 y 147 ms) | Mediana ≤ 2 s | Cumple; la cliente lo dio por comprobado en el entorno de prueba (FUE-012). No se midió en la computadora de la oficina |
 | 4 Defectos detectados | 3 defectos del producto en 47 pruebas (6.4 %); 0 críticos o altos abiertos | 0 críticos o altos abiertos | Cumple |
 | 5 Avance funcional | 8 de 8 RF implementados y probados; T1 a T5 aceptadas por la cliente el 29 nov 18:03 (versión a718c88) | 100 % aceptados | Cumple; CAL-004 / CA-017 también se comprobó con la USB física en Windows el 29 nov |
 
-**Qué midió cada cifra de la métrica 2 (aclaración que pidió la cliente en FUE-012).** Los valores por paso son promedios de las 20 capturas; su suma (≈ 18 s) es el promedio de la captura completa, no la mediana. Corrección del equipo (30 nov): el paso de guardar se había anotado como 3 s por error; en las 20 capturas, desde que se pulsa Guardar hasta que aparece el folio, fue menos de 1 s. Como los tiempos no pueden ser negativos, un promedio de 18 s implica que la mediana no pasa de 36 s (si pasara, al menos 10 de las 20 capturas tardarían más de 36 s y solas sumarían más de 360 s, que es el total); por eso la meta de 60 s se cumple. Aun así, el valor exacto de la mediana se documentará midiendo de nuevo 20 capturas con `aplicacion/cronometrar_captura.py`, que guarda cada tiempo en un CSV, calcula la mediana y mide aparte el tiempo del sistema al guardar, como pidió la cliente para la revisión final (30 nov).
+**Qué midió cada cifra en la primera medición de la métrica 2 (29 nov; aclaración que pidió la cliente en FUE-012).** La medición del 5 de diciembre, con los 20 tiempos guardados, la sustituye (sección «Tiempo de captura de una solicitud»). Los valores por paso son promedios de las 20 capturas; su suma (≈ 18 s) es el promedio de la captura completa, no la mediana. Corrección del equipo (30 nov): el paso de guardar se había anotado como 3 s por error; en las 20 capturas, desde que se pulsa Guardar hasta que aparece el folio, fue menos de 1 s. Como los tiempos no pueden ser negativos, un promedio de 18 s implica que la mediana no pasa de 36 s (si pasara, al menos 10 de las 20 capturas tardarían más de 36 s y solas sumarían más de 360 s, que es el total); por eso la meta de 60 s se cumple. Aun así, el valor exacto de la mediana se documentará midiendo de nuevo 20 capturas con `aplicacion/cronometrar_captura.py`, que guarda cada tiempo en un CSV, calcula la mediana y mide aparte el tiempo del sistema al guardar, como pidió la cliente para la revisión final (30 nov).
 
 ## Detalle por prueba
 
