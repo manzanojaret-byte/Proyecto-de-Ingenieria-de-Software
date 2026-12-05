@@ -31,7 +31,7 @@ Requisitos vigentes: [SRS 1.4](docs/SRS_Solicitudes_en_Orden_v1.4.pdf) · Minuta
 |---|---|---|---|
 | 1 | Prototipos | Kiran | [Prototipo navegable](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/) (14 pantallas, en [docs/prototipo/](docs/prototipo/)) · [Prototipo en Figma](https://www.figma.com/proto/Rg2PUi7AHwOdGZWnhXxr9I/Solicitudes-en-Orden-Prototipo?node-id=1-19&starting-point-node-id=1%3A19) · [docs/FIGMA.md](docs/FIGMA.md) |
 | 2 | Aplicación parcial con el proceso principal (T1 a T5) | Miguel | [aplicacion/](aplicacion/) · [video del caso de las diez carpetas](docs/video_caso_diez_carpetas.mp4) · [capturas](docs/capturas/) |
-| 3 | Código e historial en GitHub | Ángel | Este repositorio: [historial de commits](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/commits/desarrollo), [ramas y etiquetas](#ramas-y-etiquetas), [cambios del producto](CHANGELOG.md#cambios-del-producto) |
+| 3 | Código e historial en GitHub | Ángel | Este repositorio: [historial de commits](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/commits/desarrollo), [ramas y versiones de referencia](#ramas-y-versiones-de-referencia), [cambios del producto](CHANGELOG.md#cambios-del-producto) |
 | 4 | Pruebas con resultados y problemas | Ángel | [docs/PRUEBAS.md](docs/PRUEBAS.md) · [aplicacion/tests/](aplicacion/tests/) · [capturas en Windows](docs/capturas/windows/) |
 | 5 | Revisión con la cliente y SRS actualizado | Jaret | [SRS 1.4](docs/SRS_Solicitudes_en_Orden_v1.4.pdf) · [Minuta 1.3](docs/Minuta_1.3.pdf) · [evidencia de I3 a I5](docs/Evidencia_I3_I4_I5_Solicitudes_en_Orden.pdf) · [resultado de los pendientes](docs/Resultado_USB_y_tiempo_de_captura_Solicitudes_en_Orden.pdf) · [CAM-001](docs/CAM-001_Entregas_Parciales.pdf) |
 | 6 | Registro de cambios y uso de IA | Jaret | [CHANGELOG.md](CHANGELOG.md) · [docs/USO_DE_IA.md](docs/USO_DE_IA.md) |
@@ -86,7 +86,7 @@ Cada prueba lleva el ID de su criterio de aceptación del SRS (CA-001 a CA-023).
 | `restaurar.bat` | Restaurar un respaldo arrastrándolo sobre el archivo | Sí, con el sistema cerrado |
 | `iniciar.bat` | Abrir el sistema con doble clic | Sí |
 
-## Ramas y etiquetas
+## Ramas y versiones de referencia
 
 | Rama | Contenido |
 |---|---|
@@ -94,11 +94,11 @@ Cada prueba lleva el ID de su criterio de aceptación del SRS (CA-001 a CA-023).
 | `desarrollo` | Trabajo del equipo (incrementos I1 a I4, CAM-001 y documentación). GitHub Pages publica el prototipo desde su carpeta `docs/` |
 | `cam-001-entregas-parciales` | Donde se desarrolló CAM-001 mientras la cliente decidía; integrada a `desarrollo` el 27 de noviembre. Se conserva como evidencia del control de cambios |
 
-| Etiqueta | Qué marca |
-|---|---|
-| `segundo-parcial` | Entrega del segundo parcial (SRS 1.0 y minuta 1.1) |
-| `v1.2-aceptada` | Versión `a718c88` con la que la cliente aceptó T1 a T5 |
-| `tercer-parcial` | Estado del repositorio en la entrega del tercer parcial (SRS 1.4) |
+| Versión | Commit | Qué marca |
+|---|---|---|
+| Segundo parcial | [`dcda239`](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/tree/dcda239) | Entrega del segundo parcial (SRS 1.0 y minuta 1.1), 10 nov |
+| Versión 1.2 aceptada | [`a718c88`](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/tree/a718c88026c2b58763bfa8dbd88466d776f6ddfc) | Código con el que la cliente aceptó T1 a T5, 29 nov (FUE-011) |
+| Tercer parcial | [`8acdd9b`](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/tree/8acdd9b) | Repositorio en la entrega del tercer parcial (SRS 1.4), 30 nov |
 
 ## Documentos
 

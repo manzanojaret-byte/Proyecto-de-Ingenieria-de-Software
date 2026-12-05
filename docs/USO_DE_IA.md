@@ -24,7 +24,7 @@
 | 2026-11-30 | SRS 1.4 | Registro de la respuesta de la cliente (FUE-012), PEN-016 y la aclaración de la métrica 2 | El líder revisó cada cambio contra el mensaje de la cliente |
 | 2026-11-30 | Métrica 2 | `cronometrar_captura.py` y la cota de la mediana (con un promedio de 18 s no puede pasar de 36 s) | Los tiempos los midió el equipo; la IA no generó mediciones |
 | 2026-12-04 | PEN-016 | `cronometrar_captura.py` mide aparte el tiempo del sistema al guardar | El equipo hace las 20 capturas; el script solo registra y calcula |
-| 2026-12-05 | Repositorio | README con estado y mapa de evidencias, índice de documentos, etiquetas y orden de `docs/` | Revisar que los enlaces abran |
+| 2026-12-05 | Repositorio | README con estado y mapa de evidencias, índice de documentos, versiones de referencia y orden de `docs/` | Revisar que los enlaces abran |
 
 ## Criterios del equipo
 
