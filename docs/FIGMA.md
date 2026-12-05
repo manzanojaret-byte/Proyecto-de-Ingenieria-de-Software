@@ -1,5 +1,7 @@
 # Prototipo en Figma
 
+**Prototipo en Figma:** https://www.figma.com/proto/Rg2PUi7AHwOdGZWnhXxr9I/Solicitudes-en-Orden-Prototipo?node-id=1-19&starting-point-node-id=1%3A19 · **Pantallas navegables:** https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/ · Responsable: Kiran Isaac Hernández Flores.
+
 El prototipo se construye con las pantallas de la aplicación funcional, para que lo que la cliente revise en Figma sea exactamente lo que hace el sistema. Las 14 pantallas del proceso principal están en `docs/prototipo/` como páginas estáticas y navegables (cada botón lleva a la pantalla siguiente).
 
 **Responsable:** Kiran Isaac Hernández Flores (prototipo). **Revisa:** Jaret Ramírez Manzano.

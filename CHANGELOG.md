@@ -23,6 +23,11 @@ Registra los cambios del **alcance** (lo acordado con la cliente) y del **produc
 | Respuesta a los resultados | 2026-11-29 22:36 | Cliente (FUE-012) | Cierra CAL-004 / CA-017 con la USB física para a718c88; da REN-002 por comprobado en el entorno de prueba (no en la computadora de la oficina); considera preliminar la métrica 2 (promedios por paso, no mediana) y pide aclarar 3 s frente a «menos de 1 s»; confirma la aceptación de T1 a T5 | Registrado en el SRS 1.4 y la minuta 1.3; PEN-016 abierto (mediana de captura) y `aplicacion/cronometrar_captura.py` para medirla |
 | Corrección métrica 2 | 2026-11-30 | Equipo | El paso de guardar se había anotado como 3 s por error; en las 20 capturas fue menos de 1 s. El promedio de la captura completa queda en ≈ 18 s (17 s de llenado y menos de 1 s para guardar). La mediana sigue pendiente (PEN-016) | Registrado en el SRS 1.4, la minuta 1.3 y `docs/PRUEBAS.md` |
 | Métrica 2 cumple | 2026-11-30 | Equipo | Con un promedio de 18 s y tiempos no negativos, la mediana de las 20 capturas no puede pasar de 36 s, por debajo de la meta de 60 s. El valor exacto de la mediana sigue pendiente (PEN-016) | Cumple la meta; valor exacto pendiente |
+| Revisión final (PEN-016) | 2026-11-30 07:43 | Cliente (FUE-013) | Confirma el SRS 1.4, la aceptación de T1 a T5, el cierre de CA-017 y REN-002 comprobado en la computadora de prueba. Para la revisión final pide la mediana de las 20 capturas completas comparada con la meta de 60 s o menos, distinguida del tiempo que tarda el sistema en mostrar el folio después de pulsar Guardar | PEN-016 abierto; se registrará en el SRS al cerrarlo |
+
+## Documentación y repositorio
+
+- **2026-12-05:** README con el estado del proyecto, el mapa de las seis evidencias del tercer parcial, los scripts y un índice de documentos. Se agregan las versiones anteriores del SRS (1.0) y de la minuta (1.1), el plan de desarrollo 0.1, la evidencia de entrevistas y las presentaciones entregadas (`docs/entregas/`). Etiquetas `segundo-parcial`, `v1.2-aceptada` y `tercer-parcial`; `main` queda al día con `desarrollo`. `.gitattributes` conserva los `.bat` con fin de línea de Windows.
 
 ### CAM-001 · Entregas parciales
 
@@ -33,6 +38,15 @@ Registra los cambios del **alcance** (lo acordado con la cliente) y del **produc
 - **Implementación:** desarrollada en la rama `cam-001-entregas-parciales` e integrada a `desarrollo` el 27 de noviembre, después de la autorización.
 
 ## Cambios del producto
+
+### [0.6.3] 2026-12-04
+- `cronometrar_captura.py` mide también el tiempo del sistema al guardar: 20 registros en una carpeta temporal, sin tocar los datos. Muestra por separado la mediana de las 20 capturas completas y el tiempo del sistema, como pidió la cliente para PEN-016, y guarda los 40 tiempos en un CSV.
+
+### [0.6.2] 2026-11-30
+- `cronometrar_captura.py`: registra el tiempo de cada una de 20 capturas (con cronómetro o con la ventana) y calcula la mediana contra la meta de 60 s (PEN-016).
+
+### [0.6.1] 2026-11-29
+- `medir_rendimiento.py`: REN-002 con 10 000 solicitudes en una carpeta temporal, 20 repeticiones por consulta y meta de 2 s; se ejecutó en Windows 11 (folio 10 ms, pendientes 516 ms).
 
 ### [0.6.0] 2026-11-27 · I4
 - Corrección de una entrega con motivo e historial (RN-019, CA-023): el total no supera lo solicitado, una Entregada no queda con faltante y, si la corrección completa la cantidad, pasa a Entregada.

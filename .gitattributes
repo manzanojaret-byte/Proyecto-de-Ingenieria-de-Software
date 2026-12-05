@@ -1,0 +1,9 @@
+# Los .bat se guardan tal cual (CRLF) para que funcionen en Windows al descargar el zip
+*.bat -text
+# Binarios: sin conversión de fin de línea ni diferencias de texto
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.db binary

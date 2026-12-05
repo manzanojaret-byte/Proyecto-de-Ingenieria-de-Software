@@ -5,7 +5,7 @@
 
 ## Declaración
 
-«Para la elaboración de este trabajo se utilizó Claude (Anthropic) como apoyo en la redacción del análisis de impacto CAM-001, de los mensajes para la cliente y de la actualización del SRS y la minuta a la versión 1.2; la programación de la aplicación (Flask y SQLite), de sus pruebas automáticas y de la prueba en navegador; la medición de tiempos de respuesta; la preparación de las pantallas para Figma, y la redacción de esta documentación. Quienes firman este trabajo han revisado y editado el contenido, verificado las fuentes y asumen plena responsabilidad por la versión final.»
+«Para la elaboración de este trabajo se utilizó Claude (Anthropic) como apoyo en la redacción del análisis de impacto CAM-001, de los mensajes para la cliente, de la actualización del SRS a las versiones 1.2, 1.3 y 1.4 y de la minuta a las versiones 1.2 y 1.3, de la evidencia para la cliente y de las presentaciones; la programación de la aplicación (Flask y SQLite), de sus pruebas automáticas, de la prueba en navegador y de los scripts de medición; la preparación de las pantallas para Figma, y la redacción y organización de esta documentación y del repositorio. Quienes firman este trabajo han revisado y editado el contenido, verificado las fuentes y asumen plena responsabilidad por la versión final.»
 
 ## Qué se hizo con IA y cómo se revisó
 
@@ -18,10 +18,18 @@
 | 2026-11-26 | Prototipo | 14 pantallas navegables para GitHub Pages y guía para Figma | Importar y enlazar en Figma; revisar que cada pantalla corresponda a la aplicación |
 | 2026-11-27 | Integración de CAM-001 e I4 | Corrección de entregas (RN-019), constancia al cancelar, restauración desde la USB y 6 pruebas nuevas | Comprobar en Windows `restaurar.bat` con una USB real antes de la demostración de I4 |
 | 2026-11-27 | SRS 1.2 y minuta 1.2 | Cambios de requisitos, trazabilidad y pendientes a partir de las respuestas de la cliente | El líder compara cada cambio con el mensaje de la cliente antes de enviarlos |
+| 2026-11-29 | SRS 1.3, minuta 1.3 y evidencia de I3 a I5 | Documentos, video del caso de las diez carpetas y PDF de evidencia para la cliente | El líder revisó y envió por Slack; la cliente aceptó T1 a T5 |
+| 2026-11-29 | Prueba en Windows y REN-002 | Guía de pasos y `medir_rendimiento.py` | El equipo ejecutó las 47 pruebas, la restauración desde la USB y la medición en su computadora; las capturas son del equipo |
+| 2026-11-29 | Presentación del tercer parcial | `502_B_1.pdf` con las seis evidencias y sus anexos | Revisada y firmada por el líder |
+| 2026-11-30 | SRS 1.4 | Registro de la respuesta de la cliente (FUE-012), PEN-016 y la aclaración de la métrica 2 | El líder revisó cada cambio contra el mensaje de la cliente |
+| 2026-11-30 | Métrica 2 | `cronometrar_captura.py` y la cota de la mediana (con un promedio de 18 s no puede pasar de 36 s) | Los tiempos los midió el equipo; la IA no generó mediciones |
+| 2026-12-04 | PEN-016 | `cronometrar_captura.py` mide aparte el tiempo del sistema al guardar | El equipo hace las 20 capturas; el script solo registra y calcula |
+| 2026-12-05 | Repositorio | README con estado y mapa de evidencias, índice de documentos, etiquetas y orden de `docs/` | Revisar que los enlaces abran |
 
 ## Criterios del equipo
 
 - La IA solo implementa requisitos con ID aprobados en el SRS o propuestos en un CAM documentado.
 - Lo que depende de una decisión de la cliente se marca como pendiente; la IA no lo da por aprobado.
+- La IA no inventa mediciones ni respuestas de la cliente: cada dato medido viene del equipo y cada decisión, de un mensaje de la cliente con su ID de fuente (FUE).
 - Toda prueba se ejecuta antes de declararla aprobada. Los problemas que aparecen se registran en `docs/PRUEBAS.md`, aunque sean errores de la propia prueba.
 - Los commits hechos con apoyo de IA llevan la línea `Co-Authored-By: Claude`.

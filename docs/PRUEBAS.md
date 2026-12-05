@@ -9,8 +9,10 @@
 | 26 nov | `desarrollo`, alcance 1.1 (RF-001 a RF-007) | 32 | 32 | 0 | 6.8 s |
 | 26 nov | `cam-001-entregas-parciales`, propuesta de CAM-001 | 41 | 41 | 0 | 8.5 s |
 | 27 nov | `desarrollo`, versión 1.2: CAM-001 integrado e I4 | **47** | **47** | 0 | 7.0 s |
+| 29 nov | La misma versión, en la computadora del equipo con Windows 11 y Python 3.12.6 | 47 | 47 | 0 | 86.5 s |
+| 5 dic | `desarrollo` con los scripts de medición (el código de la aplicación no cambió), Linux y Python 3.13 | 47 | 47 | 0 | 8.8 s |
 
-Las pruebas usan una base temporal y un reloj fijo (2026-11-02 10:00), así que sus resultados se repiten. Cubren los criterios de aceptación CA-001 a CA-023 del SRS 1.2.
+Las pruebas usan una base temporal y un reloj fijo (2026-11-02 10:00), así que sus resultados se repiten. Cubren los criterios de aceptación CA-001 a CA-023, iguales en el SRS 1.2, 1.3 y 1.4.
 
 ## Prueba en Windows (29 de noviembre)
 
@@ -86,7 +88,7 @@ La evaluación del segundo parcial pidió una línea base medida, no solo la met
 | 4 Defectos detectados | 3 defectos del producto en 47 pruebas (6.4 %); 0 críticos o altos abiertos | 0 críticos o altos abiertos | Cumple |
 | 5 Avance funcional | 8 de 8 RF implementados y probados; T1 a T5 aceptadas por la cliente el 29 nov 18:03 (versión a718c88) | 100 % aceptados | Cumple; CAL-004 / CA-017 también se comprobó con la USB física en Windows el 29 nov |
 
-**Qué midió cada cifra de la métrica 2 (aclaración que pidió la cliente en FUE-012).** Los valores por paso son promedios de las 20 capturas; su suma (≈ 18 s) es el promedio de la captura completa, no la mediana. Corrección del equipo (30 nov): el paso de guardar se había anotado como 3 s por error; en las 20 capturas, desde que se pulsa Guardar hasta que aparece el folio, fue menos de 1 s. Como los tiempos no pueden ser negativos, un promedio de 18 s implica que la mediana no pasa de 36 s (si pasara, al menos 10 de las 20 capturas tardarían más de 36 s y solas sumarían más de 360 s, que es el total); por eso la meta de 60 s se cumple. Aun así, el valor exacto de la mediana se documentará midiendo de nuevo 20 capturas con `aplicacion/cronometrar_captura.py`, que guarda cada tiempo en un CSV y calcula la mediana.
+**Qué midió cada cifra de la métrica 2 (aclaración que pidió la cliente en FUE-012).** Los valores por paso son promedios de las 20 capturas; su suma (≈ 18 s) es el promedio de la captura completa, no la mediana. Corrección del equipo (30 nov): el paso de guardar se había anotado como 3 s por error; en las 20 capturas, desde que se pulsa Guardar hasta que aparece el folio, fue menos de 1 s. Como los tiempos no pueden ser negativos, un promedio de 18 s implica que la mediana no pasa de 36 s (si pasara, al menos 10 de las 20 capturas tardarían más de 36 s y solas sumarían más de 360 s, que es el total); por eso la meta de 60 s se cumple. Aun así, el valor exacto de la mediana se documentará midiendo de nuevo 20 capturas con `aplicacion/cronometrar_captura.py`, que guarda cada tiempo en un CSV, calcula la mediana y mide aparte el tiempo del sistema al guardar, como pidió la cliente para la revisión final (30 nov).
 
 ## Detalle por prueba
 
