@@ -1,6 +1,6 @@
 """Prueba de aceptación del proceso principal en un navegador real, con capturas.
 
-Requiere la rama cam-001-entregas-parciales (usa entregas parciales) y Playwright:
+Requiere Playwright:
     pip install playwright
     python -m playwright install chromium
     python recorrido_navegador.py
