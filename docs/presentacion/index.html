@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solicitudes en Orden · Entrega final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pr:#0F4C5C;--dk:#0B2E38;--ac:#E09F3E;--acs:#FBEFD9;--bg:#EEF3F5;--sf:#FFFFFF;--sf2:#F5F8F9;--bd:#D5DEE1;--tx:#14262B;--mu:#5B6E74;--ok:#1E6B3F;--okbg:#E6F4EA;--sp:#7A5A00;--spbg:#FFF4E0;--grid:#E3EAEC}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,"Segoe UI",sans-serif;overflow:hidden}
+#escena{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--sf);border-radius:18px;box-shadow:0 10px 40px rgba(11,46,56,.12);padding:54px 64px 48px;display:none;flex-direction:column;overflow:hidden}
+.slide.on{display:flex}
+.slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--ac)}
+.kick{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin:0 0 6px}
+h1{font-size:40px;line-height:1.1;margin:0 0 6px;color:var(--pr);letter-spacing:-.01em}
+h2{font-size:21px;font-weight:500;color:var(--mu);margin:0 0 26px;max-width:1000px;line-height:1.35}
+.pie{position:absolute;left:64px;right:64px;bottom:18px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--sf2);border:1px solid var(--bd);border-radius:14px;padding:22px 24px}
+.card h3{margin:0 0 10px;font-size:20px;color:var(--pr)}
+.card p{margin:0;font-size:17px;line-height:1.5;color:var(--tx)}
+.tag{display:inline-block;background:var(--pr);color:#fff;border-radius:7px;padding:2px 9px;font-size:13px;font-weight:700;margin-right:8px}
+.tag.ac{background:var(--ac)}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--ok);color:var(--ok);background:var(--okbg);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.chip.sp{border-color:var(--sp);color:var(--sp);background:var(--spbg)}
+.chip::before{content:"✔";font-size:11px}.chip.sp::before{content:"…"}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th{text-align:left;background:var(--pr);color:#fff;font-weight:600;padding:9px 12px;font-size:14px}
+td{padding:12px 12px;border-bottom:1px solid var(--bd);vertical-align:top;line-height:1.38}
+tr:nth-child(even) td{background:var(--sf2)}
+code{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:.88em;background:#E3EFF2;padding:1px 5px;border-radius:4px}
+a{color:var(--pr)}
+.muted{color:var(--mu)}
+/* portada */
+.portada{background:linear-gradient(135deg,#FFFFFF 0%,#F2F7F8 100%)}
+.portada .marca{display:flex;align-items:center;gap:22px;margin-top:40px}
+.portada .marca svg{width:92px;height:92px;flex:none}
+.portada h1{font-size:68px;margin:0}
+.portada .sub{font-size:24px;color:var(--mu);margin:16px 0 0;max-width:900px;line-height:1.35}
+.equipo{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:auto}
+.equipo div{border-top:3px solid var(--pr);padding-top:10px;font-size:16px;font-weight:600}
+.equipo small{display:block;font-weight:500;color:var(--mu);font-size:13.5px;margin-top:2px}
+.version{margin-top:22px;display:flex;gap:26px;font-size:15px;color:var(--mu);flex-wrap:wrap}
+.version b{color:var(--tx)}
+/* requisitos */
+.rf{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rf div{display:flex;gap:12px;align-items:baseline;background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:15px 18px;font-size:18.5px}
+.rf b{color:var(--pr);font-size:13px;min-width:56px}
+.fuera{margin-top:auto;margin-bottom:24px;font-size:16.5px;color:var(--mu);border-left:4px solid var(--ac);padding:6px 14px;background:var(--acs);border-radius:8px}
+/* linea de tiempo */
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:40px}
+.tl::before{content:"";position:absolute;left:10px;right:10px;top:15px;height:3px;background:var(--grid)}
+.tl .h{position:relative;padding-top:42px}
+.tl .h::before{content:"";position:absolute;left:0;top:5px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--pr)}
+.tl .h.fin::before{background:var(--ac);border-color:var(--ac)}
+.tl .f{font-size:14px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
+.tl h3{font-size:21px;margin:6px 0 8px;color:var(--pr)}
+.tl p{font-size:17px;margin:0;line-height:1.5}
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kpi{background:var(--sf2);border:1px solid var(--bd);border-radius:14px;padding:20px 24px}
+.kpi b{display:block;font-size:54px;line-height:1;color:var(--pr);font-weight:800;letter-spacing:-.02em}
+.kpi span{display:block;margin-top:8px;font-size:17px;color:var(--tx)}
+.kpi.bien b{color:var(--ok)}.kpi.ojo{background:var(--spbg);border-color:#F1DDB4}.kpi.ojo b{color:var(--sp)}
+.rfok{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.rfok div{border:1px solid var(--bd);border-radius:10px;padding:9px 12px;font-size:14px;background:#fff}
+.rfok b{display:block;color:var(--pr);font-size:14px}
+/* barras de comparación (una serie por gráfica, su propia escala) */
+.medida{background:var(--sf2);border:1px solid var(--bd);border-radius:14px;padding:16px 20px}
+.medida h3{margin:0 0 4px;font-size:19px;color:var(--pr)}
+.medida .nota{font-size:14.5px;color:var(--mu);margin:0 0 30px}
+.barra{display:grid;grid-template-columns:150px 1fr 92px;align-items:center;gap:12px;margin:14px 0;font-size:16px}
+.pista{position:relative;height:16px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),var(--grid) calc(25% - 1px),var(--grid) 25%);border-bottom:1px solid var(--bd)}
+.valor{position:absolute;left:0;top:2px;bottom:2px;background:var(--pr);border-radius:0 4px 4px 0;min-width:3px}
+.meta{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--dk)}
+.meta::after{content:attr(data-t);position:absolute;top:-18px;right:4px;font-size:12px;color:var(--mu);white-space:nowrap}
+.barra .n{font-weight:700;text-align:right;color:var(--tx)}
+.eje{display:grid;grid-template-columns:150px 1fr 92px;gap:12px;font-size:12px;color:var(--mu)}
+.eje div:nth-child(2){display:flex;justify-content:space-between}
+/* capturas */
+.caps{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0}
+.caps figure{margin:0;display:flex;flex-direction:column;min-height:0}
+.caps img{width:100%;flex:1;min-height:0;object-fit:contain;object-position:top left;border:1px solid var(--bd);border-radius:10px;background:#fff}
+.caps figcaption{font-size:13.5px;color:var(--mu);margin-top:5px}
+/* pasos */
+ol.pasos{margin:0;padding-left:24px;font-size:17.5px;line-height:1.55}ol.pasos li{margin:4px 0}
+.cita{font-size:21px;line-height:1.45;border-left:5px solid var(--ac);padding:8px 18px;background:var(--acs);border-radius:10px;margin:0 0 14px}
+.cita small{display:block;font-size:13.5px;color:var(--mu);margin-top:4px}
+/* cierre */
+.grande{font-size:56px;font-weight:800;color:var(--pr);margin:0;line-height:1.05}
+/* controles */
+#barra-prog{position:fixed;left:0;top:0;height:4px;background:var(--ac);transition:width .25s;z-index:5}
+#ctl{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:5;font-size:13px;color:var(--mu)}
+#ctl button{border:1px solid var(--bd);background:#fff;color:var(--pr);border-radius:8px;width:34px;height:30px;font-size:15px;cursor:pointer}
+#notas{position:fixed;left:16px;right:16px;bottom:52px;max-width:880px;margin:auto;background:#fff;border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:10px;padding:12px 16px;font-size:15px;line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;z-index:6}
+#notas.on{display:block}
+#notas b{color:var(--pr)}
+@media print{html,body{overflow:visible;background:#fff}#escena{position:static;transform:none!important;width:auto;height:auto}.slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;box-shadow:none;border-radius:0}#ctl,#barra-prog,#notas{display:none!important}}
+</style>
+</head>
+<body>
+<div id="barra-prog"></div>
+<div id="escena">
+
+<!-- 1 · Portada -->
+<section class="slide portada" data-t="0:30" data-notas="Presentar el equipo y el proyecto. Decir que todo lo que se muestra es de la versión 1.2, commit f553c1c.">
+ <p class="kick">Ingeniería de Software · Grupo 502-B · Entrega final</p>
+ <div class="marca"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#0F4C5C"/><path d="M9 11h12M9 17h9M9 23h7" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M20 22l3 3 6-7" fill="none" stroke="#E09F3E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><h1>Solicitudes en Orden</h1></div></div>
+ <p class="sub">Control de las solicitudes de material de la oficina: qué se pidió, qué se entregó, qué falta y quién cambió qué.</p>
+ <div class="version"><span><b>Equipo I</b> · cliente: Adriana Torres</span><span><b>Versión 1.2</b> · commit <code>f553c1c</code></span><span>github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software</span></div>
+ <div class="equipo"><div>Jaret Ramírez Manzano<small>Líder · contacto con la cliente</small></div><div>Kiran Isaac Hernández Flores<small>Equipo I</small></div><div>Miguel Ángel Soriano Martínez<small>Equipo I</small></div><div>Ángel Andrés García Barela<small>Equipo I</small></div></div>
+</section>
+
+<!-- 2 · Lo acordado -->
+<section class="slide" data-t="0:45" data-notas="Una auxiliar, una oficina, una computadora con Windows. Ocho requisitos funcionales; el octavo (entregas parciales) entró como cambio CAM-001 el 27 de noviembre.">
+ <p class="kick">Lo acordado con la cliente</p>
+ <h1>Ocho funciones para una auxiliar</h1>
+ <h2>La cliente necesitaba saber qué se pidió, qué se entregó y qué falta, sin perder la historia de ningún cambio. El alcance está en el SRS 1.4.</h2>
+ <div class="rf">
+  <div><b>RF-001</b>Registrar una solicitud con folio único, completa o nada</div>
+  <div><b>RF-002</b>Consultar el detalle con su historial completo</div>
+  <div><b>RF-003</b>Buscar por folio, fecha de solicitud, área y estado</div>
+  <div><b>RF-004</b>Cambiar el estado, siempre con motivo</div>
+  <div><b>RF-005</b>Corregir datos sin perder el valor anterior</div>
+  <div><b>RF-006</b>Agregar observaciones que se acumulan</div>
+  <div><b>RF-007</b>Ver la lista de pendientes en orden</div>
+  <div><b>RF-008</b>Entregas parciales y su corrección (CAM-001)</div>
+ </div>
+ <div class="fuera"><b>Fuera del alcance, por acuerdo:</b> otros roles o cuentas, administrar catálogos, imprimir o exportar, y registrar aprobaciones de otras personas.</div>
+ <div class="pie"><span>Solicitudes en Orden · Equipo I</span><span>Fuentes: FUE-007, FUE-009 · SRS 1.4</span></div>
+</section>
+
+<!-- 3 · Cómo llegamos -->
+<section class="slide" data-t="0:45" data-notas="La cliente revisó cada incremento por Slack. Cada decisión tiene su ID de fuente (FUE).">
+ <p class="kick">Cómo llegamos</p>
+ <h1>Revisado con la cliente en cada paso</h1>
+ <h2>Trabajamos por incrementos y cada cambio de alcance pasó por su autorización.</h2>
+ <div class="tl">
+  <div class="h"><span class="f">3 nov</span><h3>Alcance aprobado</h3><p>SRS y minuta; la cliente aprueba áreas, materiales y máximos (FUE-007).</p></div>
+  <div class="h"><span class="f">I1 a I2</span><h3>Registro y consulta</h3><p>Folio, validaciones, estados con motivo, historial y búsqueda.</p></div>
+  <div class="h"><span class="f">27 nov</span><h3>Cambio CAM-001</h3><p>Pidió entregas parciales; analizamos el impacto y lo autorizó (FUE-009).</p></div>
+  <div class="h"><span class="f">29 nov</span><h3>T1 a T5 aceptadas</h3><p>Satisfacción 23 de 25 (92 %). Cerró la restauración desde la USB (FUE-011, FUE-012).</p></div>
+  <div class="h fin"><span class="f">5 dic</span><h3>Versión entregada</h3><p>Aceptó la mediana de captura (PEN-016). Versión 1.2, commit <code>f553c1c</code>.</p></div>
+ </div>
+ <div class="pie"><span>Solicitudes en Orden · Equipo I</span><span>Historial completo: CHANGELOG.md</span></div>
+</section>
+
+<!-- 4 · Demostración -->
+<section class="slide" data-t="4:30" data-notas="Cambiar a la aplicación. Rol: auxiliar (Laura Méndez). En cada escenario, señalar el resultado verificable en pantalla. Si algo falla, usar la siguiente diapositiva (capturas de la misma versión).">
+ <p class="kick">Demostración en vivo · versión f553c1c</p>
+ <h1>Cinco escenarios, de inicio a resultado</h1>
+ <h2>Rol: la auxiliar, el único perfil del sistema. Lo que debe verse al final de cada uno:</h2>
+ <table>
+  <thead><tr><th style="width:7%">#</th><th style="width:30%">Escenario</th><th>Resultado verificable</th><th style="width:16%">Criterios</th><th style="width:7%">Min</th></tr></thead>
+  <tbody>
+   <tr><td><span class="tag ac">E1</span></td><td>Iniciar sesión y registrar</td><td>Fecha futura y 51 carpetas se rechazan sin guardar; 10 carpetas reciben folio en Registrada</td><td>CA-001, 002, 016</td><td>1</td></tr>
+   <tr><td><span class="tag ac">E2</span></td><td>Caso de las diez carpetas</td><td>Entrega 6, falta 4; entregar 5 da ERR-011; con 4 más pasa sola a Entregada y sale de pendientes</td><td>CA-008, 018 a 021</td><td>1.5</td></tr>
+   <tr><td><span class="tag ac">E3</span></td><td>Corregir sin perder la historia</td><td>Sin motivo no se corrige; el historial guarda 10 → 8; una Entregada no se reabre; cancelar conserva lo entregado</td><td>CA-009 a 011, 023</td><td>1</td></tr>
+   <tr><td><span class="tag ac">E4</span></td><td>Buscar y revisar pendientes</td><td>Folio directo; rango con extremos; área + estado; pendientes sin Entregadas ni Canceladas</td><td>CA-005 a 007, 012</td><td>1</td></tr>
+   <tr><td><span class="tag ac">E5</span></td><td>Respaldo y recuperación</td><td>«Crear respaldo ahora»; la copia de la USB devuelve el folio con 6 entregadas y 4 por entregar</td><td>CA-017</td><td>0.5</td></tr>
+  </tbody>
+ </table>
+ <div class="pie"><span>Repetible: <code>python escenarios_demo.py</code> · 20 de 20 pasos</span><span>Registro: docs/aceptacion/escenarios/</span></div>
+</section>
+
+<!-- 5 · Respaldo de la demo -->
+<section class="slide" data-t="opcional" data-notas="Solo si la demostración en vivo falla: son capturas de la misma versión, tomadas por escenarios_demo.py.">
+ <p class="kick">Respaldo de la demostración · misma versión</p>
+ <h1>El caso de las diez carpetas</h1>
+ <div class="caps" style="margin-top:6px">
+  <figure><img src="../aceptacion/escenarios/e2_entrega_6.png" alt="Detalle de SOL-2026-0003 con entregado 6 y falta 4"><figcaption>E2 · Mismo folio: entregado 6, falta 4, En proceso.</figcaption></figure>
+  <figure><img src="../aceptacion/escenarios/e2_historial.png" alt="Historial con las dos entregas y el paso a Entregada"><figcaption>E2 · Pasa sola a Entregada; el historial conserva las dos entregas.</figcaption></figure>
+  <figure><img src="../aceptacion/escenarios/e2_rechazo_5.png" alt="Mensaje ERR-011 al entregar 5 cuando faltan 4"><figcaption>E2 · Entregar 5 cuando faltan 4: ERR-011 y no se guarda nada.</figcaption></figure>
+  <figure><img src="../aceptacion/escenarios/e3_correccion_historial.png" alt="Historial con la corrección de 10 a 8"><figcaption>E3 · La corrección guarda el valor anterior, el responsable y el motivo.</figcaption></figure>
+ </div>
+</section>
+
+<!-- 6 · Pruebas de aceptación -->
+<section class="slide" data-t="1:00" data-notas="Cada criterio del SRS 1.4 tiene su resultado esperado, el obtenido y la evidencia (detalle en la sección 2 del PDF). Nada falló; dos verificaciones quedaron sin probar.">
+ <p class="kick">Pruebas de aceptación contra el SRS 1.4</p>
+ <h1>23 de 23 criterios cumplen</h1>
+ <h2>Todo ejecutado sobre la versión entregada (<code>f553c1c</code>) el 5 de diciembre; las mismas 47 pruebas pasaron en Windows 11.</h2>
+ <div class="kpis">
+  <div class="kpi bien"><b>23 / 23</b><span>criterios de aceptación cumplen</span></div>
+  <div class="kpi"><b>47 / 47</b><span>pruebas automáticas aprobadas</span></div>
+  <div class="kpi"><b>15 / 15</b><span>comprobaciones en el navegador</span></div>
+  <div class="kpi"><b>20 / 20</b><span>pasos de los cinco escenarios</span></div>
+  <div class="kpi bien"><b>0</b><span>criterios fallaron</span></div>
+  <div class="kpi ojo"><b>2</b><span>sin probar: rendimiento en la oficina y usabilidad con 5 personas</span></div>
+ </div>
+ <div class="rfok">
+  <div><b>RF-001 · RF-002</b><span class="chip">Cumple</span></div><div><b>RF-003 · RF-004</b><span class="chip">Cumple</span></div><div><b>RF-005 · RF-006</b><span class="chip">Cumple</span></div><div><b>RF-007 · RF-008</b><span class="chip">Cumple</span></div>
+ </div>
+ <div class="pie"><span>Evidencia: docs/aceptacion/ · docs/PRUEBAS.md</span><span>Matriz completa en el PDF 502_B_1, sección 2</span></div>
+</section>
+
+<!-- 7 · Calidad medida -->
+<section class="slide" data-t="0:45" data-notas="Dos mediciones distintas, cada una con su escala. La captura la midió el equipo en 20 capturas reales; el rendimiento, con 10 000 solicitudes en la computadora con Windows del equipo.">
+ <p class="kick">Calidad medida</p>
+ <h1>Muy por debajo de las metas</h1>
+ <h2>Cada medición se compara con su propia meta acordada.</h2>
+ <div class="grid2">
+  <div class="medida" role="img" aria-label="Mediana de captura 14.9 segundos contra una meta de 60 segundos">
+   <h3>Tiempo de captura de una solicitud (métrica 2)</h3>
+   <p class="nota">Mediana de 20 capturas completas, del formulario vacío al folio · segundos</p>
+   <div class="barra" title="Mediana: 14.9 s (de 13.8 a 16.4 s)"><span>Captura completa</span><div class="pista"><div class="valor" style="width:24.8%"></div><div class="meta" style="left:100%" data-t="meta 60 s"></div></div><span class="n">14.9 s</span></div>
+   <div class="eje"><div></div><div><span>0</span><span>15</span><span>30</span><span>45</span><span>60</span></div><div></div></div>
+   <p class="nota" style="margin:18px 0 0">Aparte, el sistema muestra el folio en <b>40 ms</b> después de pulsar Guardar. PEN-016 cerrado por la cliente.</p>
+  </div>
+  <div class="medida" role="img" aria-label="Con 10 000 solicitudes: buscar folio 10 ms y pendientes 516 ms contra una meta de 2000 ms">
+   <h3>Rendimiento con 10 000 solicitudes (REN-002)</h3>
+   <p class="nota">Mediana de 20 repeticiones en Windows 11 · milisegundos</p>
+   <div class="barra" title="Buscar un folio: 10 ms (peor caso 76 ms)"><span>Buscar un folio</span><div class="pista"><div class="valor" style="width:.5%"></div><div class="meta" style="left:100%" data-t="meta 2 000 ms"></div></div><span class="n">10 ms</span></div>
+   <div class="barra" title="Lista de pendientes completa (5 077): 516 ms (peor caso 771 ms)"><span>Lista de pendientes</span><div class="pista"><div class="valor" style="width:25.8%"></div><div class="meta" style="left:100%"></div></div><span class="n">516 ms</span></div>
+   <div class="eje"><div></div><div><span>0</span><span>500</span><span>1 000</span><span>1 500</span><span>2 000</span></div><div></div></div>
+   <p class="nota" style="margin:18px 0 0">Comprobado por la cliente en el entorno de prueba; falta medirlo en la computadora de la oficina.</p>
+  </div>
+ </div>
+ <div class="grid3" style="margin-top:18px">
+  <div class="card"><h3>Recuperación (CA-017)</h3><p>Con la USB física en Windows, el folio volvió con 6 entregadas y 4 por entregar.</p></div>
+  <div class="card"><h3>Satisfacción</h3><p>23 de 25 (92 %) en la valoración de la cliente; la meta era 85 %.</p></div>
+  <div class="card"><h3>Integridad</h3><p>Ningún registro a medias ni historial perdido en 47 pruebas (CAL-001, CAL-002).</p></div>
+ </div>
+</section>
+
+<!-- 8 · Versión y ejecución -->
+<section class="slide" data-t="0:30" data-notas="La versión exacta es el commit f553c1c en main. El código de la aplicación es el mismo que la cliente aceptó (a718c88). No hay versión en línea: corre en la computadora de la oficina.">
+ <p class="kick">Aplicación y código</p>
+ <h1>Versión 1.2 · commit f553c1c</h1>
+ <h2>Repositorio: <a href="https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software">github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software</a>, rama <code>main</code>.</h2>
+ <div class="grid2">
+  <div class="card"><h3>Cómo ejecutarla en Windows</h3>
+   <ol class="pasos"><li>Instalar Python 3.11 o posterior.</li><li>Descargar el ZIP del commit <code>f553c1c</code>.</li><li>En <code>aplicacion</code>: <code>pip install -r requirements.txt</code></li><li><code>python app.py inicializar</code> crea la base, los catálogos y la cuenta.</li><li>Doble clic en <code>iniciar.bat</code>: abre el navegador.</li></ol></div>
+  <div class="card"><h3>Qué hay en la versión</h3>
+   <p style="margin-bottom:10px">Flask y SQLite en un solo módulo; cada regla cita su ID del SRS. El código es el mismo que la cliente aceptó (<code>a718c88</code>).</p>
+   <p style="margin-bottom:10px">No tiene versión en línea: se usa en la computadora de la oficina, como se acordó (RES-005).</p>
+   <p>Sin instalar: <a href="../prototipo/">prototipo navegable</a> de las 14 pantallas.</p></div>
+ </div>
+ <div class="pie"><span>Pruebas: <code>python -m pytest -v</code></span><span>Instrucciones de uso: PDF 502_B_1, sección 4</span></div>
+</section>
+
+<!-- 9 · Pendientes -->
+<section class="slide" data-t="0:45" data-notas="Ningún pendiente está abierto con la cliente. Estos cuatro completan la verificación y el cierre; ninguno bloquea el uso.">
+ <p class="kick">Pendientes conocidos</p>
+ <h1>Cuatro pendientes, ninguno bloquea el uso</h1>
+ <h2>No quedan pendientes abiertos con la cliente (PEN-001 a PEN-016 resueltos). Esto falta para completar la verificación y el cierre:</h2>
+ <table>
+  <thead><tr><th style="width:7%">ID</th><th style="width:27%">Pendiente</th><th style="width:18%">Afecta</th><th>Impacto para la cliente</th></tr></thead>
+  <tbody>
+   <tr><td><b>P-1</b></td><td>Medir el rendimiento en la computadora de la oficina</td><td>REN-002 · buscar y pendientes</td><td>Riesgo bajo: unas 2 600 solicitudes al año, contra 10 000 probadas. Se mide al instalar con <code>medir_rendimiento.py</code>.</td></tr>
+   <tr><td><b>P-2</b></td><td>Prueba de usabilidad con cinco personas nuevas</td><td>CAL-003 · registrar</td><td>No está comprobado que alguien nuevo aprenda solo en 3 minutos; los 14.9 s son de alguien con práctica.</td></tr>
+   <tr><td><b>P-3</b></td><td>Entregar la base y el último respaldo</td><td>CAL-005 · cierre</td><td>Hasta entonces, la cliente no tiene su propia copia de la información.</td></tr>
+   <tr><td><b>P-4</b></td><td>Supuestos sin confirmar (SUP-002, SUP-004 y otros)</td><td>SRS, sección 2.5</td><td>Si alguno no se cumple, cambia un requisito; mientras, rigen como postura del equipo.</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<!-- 10 · Limitaciones -->
+<section class="slide" data-t="0:30" data-notas="Son límites acordados o propios del uso; no son defectos. El del reloj lo vivimos el 5 de diciembre: el formulario propuso el 24/12/2026.">
+ <p class="kick">Limitaciones de la versión</p>
+ <h1>Lo que la cliente debe saber</h1>
+ <h2>No son defectos: son límites acordados o propios de cómo se usa el sistema.</h2>
+ <div class="grid3">
+  <div class="card"><h3>Una computadora, un usuario</h3><p>No se usa en red ni desde otro equipo (SUP-002, RES-005).</p></div>
+  <div class="card"><h3>El reloj de Windows manda</h3><p>Si la hora está mal, la fecha de captura y el año del folio también. Hay que dejar la hora automática.</p></div>
+  <div class="card"><h3>La copia a la USB es manual</h3><p>Si la computadora falla, se pierde lo registrado después de la última copia; la cliente lo aceptó.</p></div>
+  <div class="card"><h3>Catálogos fijos</h3><p>Agregar un área o un material lo hace el equipo, con su autorización (RES-002).</p></div>
+  <div class="card"><h3>Sin imprimir ni exportar</h3><p>Los pendientes solo se consultan en pantalla (RES-003).</p></div>
+  <div class="card"><h3>Contraseña sin pantalla</h3><p>Se define al instalar; cambiarla requiere ayuda técnica.</p></div>
+ </div>
+</section>
+
+<!-- 11 · Aceptación -->
+<section class="slide" data-t="0:20" data-notas="Leer la cita de la cliente.">
+ <p class="kick">Aceptación de la cliente</p>
+ <h1>Lo que dijo la cliente</h1>
+ <div class="cita">«Doy por cerrada la verificación CAL-004 / CA-017 con la USB física en Windows, para la versión a718c88.»<small>Adriana Torres · Slack, 29 de noviembre, 22:36 (FUE-012)</small></div>
+ <div class="cita">«La aceptación de T1 a T5 queda confirmada.»<small>Adriana Torres · Slack, 29 de noviembre, 22:36 (FUE-012)</small></div>
+ <table style="margin-top:4px">
+  <tbody>
+   <tr><td style="width:16%"><b>FUE-010</b> 29 nov</td><td>Autoriza la versión 1.2 como base de trabajo</td></tr>
+   <tr><td><b>FUE-011</b> 29 nov</td><td>Acepta T1 a T5 con una satisfacción de 23 de 25</td></tr>
+   <tr><td><b>FUE-014</b> 5 dic</td><td>Acepta la mediana de captura (14.9 s): no quedan pendientes abiertos con ella</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<!-- 12 · Cierre -->
+<section class="slide" data-t="0:10" data-notas="Cerrar con el resultado y abrir las preguntas (5 minutos).">
+ <p class="kick">Cierre</p>
+ <p class="grande">Alcance comprobado.</p>
+ <h2 style="margin-top:14px">8 de 8 requisitos funcionales y 23 de 23 criterios de aceptación en la versión <code>f553c1c</code>, con cuatro pendientes que no bloquean el uso.</h2>
+ <div class="grid3" style="margin-top:auto">
+  <div class="card"><h3>Repositorio</h3><p><a href="https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software">github.com/manzanojaret-byte/<br>Proyecto-de-Ingenieria-de-Software</a></p></div>
+  <div class="card"><h3>Documento</h3><p><a href="../entregas/final_502_B_1.pdf">502_B_1.pdf</a>: pruebas de aceptación, instrucciones de uso y pendientes.</p></div>
+  <div class="card"><h3>Prototipo</h3><p><a href="../prototipo/">Las 14 pantallas</a>, navegables sin instalar nada.</p></div>
+ </div>
+ <p style="font-size:30px;font-weight:700;color:var(--ac);margin:26px 0 0">¿Preguntas?</p>
+</section>
+
+</div>
+<div id="notas"></div>
+<div id="ctl"><span id="num"></span><button id="ant" aria-label="Anterior">‹</button><button id="sig" aria-label="Siguiente">›</button><button id="nt" aria-label="Notas" title="Notas (N)">N</button></div>
+<script>
+const S=[...document.querySelectorAll('.slide')],esc=document.getElementById('escena'),num=document.getElementById('num'),notas=document.getElementById('notas'),prog=document.getElementById('barra-prog');
+let i=0;
+function ajusta(){const k=Math.min(innerWidth/1340,innerHeight/770);esc.style.transform=`translate(-50%,-50%) scale(${k})`}
+function ve(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
+ num.textContent=`${i+1} / ${S.length}`+(S[i].dataset.t?` · ${S[i].dataset.t}`:'');prog.style.width=`${(i+1)/S.length*100}%`;
+ notas.innerHTML=`<b>Diapositiva ${i+1}${S[i].dataset.t?' · '+S[i].dataset.t:''}.</b> `+(S[i].dataset.notas||'');
+ try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();ve(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();ve(i-1)}
+ else if(e.key==='Home')ve(0);else if(e.key==='End')ve(S.length-1);
+ else if(e.key==='n'||e.key==='N')notas.classList.toggle('on');
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
+document.getElementById('ant').onclick=()=>ve(i-1);document.getElementById('sig').onclick=()=>ve(i+1);document.getElementById('nt').onclick=()=>notas.classList.toggle('on');
+let x0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)ve(i+(d<0?1:-1));x0=null});
+addEventListener('resize',ajusta);ajusta();ve((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

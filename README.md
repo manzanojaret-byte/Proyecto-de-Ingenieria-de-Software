@@ -12,6 +12,16 @@ Cliente: Adriana Torres, encargada administrativa (personaje simulado por el doc
 | Miguel Ángel Soriano Martínez | Aplicación parcial con el proceso principal |
 | Ángel Andrés García Barela | Código e historial en GitHub; pruebas, resultados y problemas |
 
+## Entrega final
+
+| Qué | Dónde |
+|---|---|
+| **Versión entregada** | 1.2 · commit [`f553c1c`](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/tree/f553c1c82a3e4e0441fb736cbd4a520336f1bc65) · [descargar ZIP](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/archive/f553c1c82a3e4e0441fb736cbd4a520336f1bc65.zip). El código de la aplicación es el mismo que la cliente aceptó (`a718c88`); los commits posteriores solo agregan documentos |
+| **Documento (pruebas de aceptación, instrucciones de uso y pendientes)** | [docs/entregas/final_502_B_1.pdf](docs/entregas/final_502_B_1.pdf) |
+| **Presentación** | [manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/presentacion/](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/presentacion/) (flechas para avanzar, N para notas, F para pantalla completa) |
+| **Evidencia de aceptación** | [docs/aceptacion/](docs/aceptacion/): 47 de 47 pruebas, 15 de 15 comprobaciones en el navegador y 20 de 20 pasos de los escenarios E1 a E5, sobre `f553c1c` |
+| **Demostración** | Escenarios E1 a E5; para repetirla sin intervención: `cd aplicacion` y `python escenarios_demo.py` |
+
 ## Estado del proyecto
 
 | Qué | Estado | Fuente |
@@ -21,7 +31,7 @@ Cliente: Adriana Torres, encargada administrativa (personaje simulado por el doc
 | Restauración desde la memoria USB física (CAL-004 / CA-017) | Cerrada por la cliente | FUE-012 |
 | Rendimiento con 10 000 solicitudes (REN-002) | Comprobado en el entorno de prueba: folio 10 ms, pendientes 516 ms | FUE-012 |
 | Pruebas automáticas | 47 de 47 en Linux y en Windows | [docs/PRUEBAS.md](docs/PRUEBAS.md) |
-| **PEN-016**: mediana de 20 capturas completas (meta: 60 s o menos), separada del tiempo del sistema al guardar | **Medido el 5 dic: mediana de 14.9 s; el sistema responde en 40 ms.** Enviado a la cliente para que revise el cierre | [docs/PRUEBAS.md](docs/PRUEBAS.md#tiempo-de-captura-de-una-solicitud-métrica-2-pen-016) · [CSV](docs/mediciones/tiempos_captura_2026-12-05_0156.csv) · [PDF para la cliente](docs/Resultado_PEN-016_Tiempo_de_captura_Solicitudes_en_Orden.pdf) |
+| **PEN-016**: mediana de 20 capturas completas (meta: 60 s o menos), separada del tiempo del sistema al guardar | **Cerrado**: mediana de 14.9 s; el sistema responde en 40 ms. La cliente aceptó el resultado el 5 dic | FUE-014 · [docs/PRUEBAS.md](docs/PRUEBAS.md#tiempo-de-captura-de-una-solicitud-métrica-2-pen-016) · [PDF para la cliente](docs/Resultado_PEN-016_Tiempo_de_captura_Solicitudes_en_Orden.pdf) |
 
 Requisitos vigentes: [SRS 1.4](docs/SRS_Solicitudes_en_Orden_v1.4.pdf) · Minuta vigente: [Minuta 1.3](docs/Minuta_1.3.pdf) · Historial: [CHANGELOG.md](CHANGELOG.md).
 
@@ -36,7 +46,7 @@ Requisitos vigentes: [SRS 1.4](docs/SRS_Solicitudes_en_Orden_v1.4.pdf) · Minuta
 | 5 | Revisión con la cliente y SRS actualizado | Jaret | [SRS 1.4](docs/SRS_Solicitudes_en_Orden_v1.4.pdf) · [Minuta 1.3](docs/Minuta_1.3.pdf) · [evidencia de I3 a I5](docs/Evidencia_I3_I4_I5_Solicitudes_en_Orden.pdf) · [resultado de los pendientes](docs/Resultado_USB_y_tiempo_de_captura_Solicitudes_en_Orden.pdf) · [CAM-001](docs/CAM-001_Entregas_Parciales.pdf) |
 | 6 | Registro de cambios y uso de IA | Jaret | [CHANGELOG.md](CHANGELOG.md) · [docs/USO_DE_IA.md](docs/USO_DE_IA.md) |
 
-Las presentaciones entregadas están en [docs/entregas/](docs/entregas/): [segundo parcial](docs/entregas/2_parcial_502_B_1.pdf) y [tercer parcial](docs/entregas/3_parcial_502_B_1.pdf).
+Las presentaciones entregadas están en [docs/entregas/](docs/entregas/): [segundo parcial](docs/entregas/2_parcial_502_B_1.pdf), [tercer parcial](docs/entregas/3_parcial_502_B_1.pdf) y [entrega final](docs/entregas/final_502_B_1.pdf).
 
 ## Proceso principal
 
@@ -82,6 +92,7 @@ Cada prueba lleva el ID de su criterio de aceptación del SRS (CA-001 a CA-023).
 | `python -m pytest -v` | 47 pruebas automáticas por criterio de aceptación | No (base temporal) |
 | `python recorrido_navegador.py` | Recorre el proceso principal en el navegador y guarda capturas en `docs/capturas/` (requiere `pip install playwright` y `python -m playwright install chromium`) | No |
 | `python medir_rendimiento.py` | REN-002: búsqueda y pendientes con 10 000 solicitudes, 20 repeticiones por consulta | No (carpeta temporal) |
+| `python escenarios_demo.py` | Recorre en el navegador los escenarios E1 a E5 de la demostración final y deja capturas y registro en `docs/aceptacion/escenarios/` (requiere Playwright) | No (base temporal) |
 | `python cronometrar_captura.py` | Métrica 2 / PEN-016: mediana de 20 capturas completas y, aparte, el tiempo del sistema al guardar; deja un CSV con los tiempos | Solo las capturas que haga la persona |
 | `restaurar.bat` | Restaurar un respaldo arrastrándolo sobre el archivo | Sí, con el sistema cerrado |
 | `iniciar.bat` | Abrir el sistema con doble clic | Sí |
@@ -131,5 +142,7 @@ docs/
   capturas/              Capturas del proceso principal; windows/ con las pruebas en la computadora del equipo
   prototipo/             14 pantallas navegables (GitHub Pages)
   mediciones/            Datos de las mediciones (CSV de las 20 capturas de PEN-016)
-  entregas/              Presentaciones entregadas en cada parcial
+  aceptacion/            Evidencia de aceptación de la versión entregada (pruebas, recorrido y escenarios)
+  presentacion/          Presentación de la entrega final (GitHub Pages)
+  entregas/              Documentos entregados en cada parcial y en la entrega final
 ```

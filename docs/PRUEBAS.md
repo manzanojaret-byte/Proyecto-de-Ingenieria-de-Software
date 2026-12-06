@@ -10,7 +10,7 @@
 | 26 nov | `cam-001-entregas-parciales`, propuesta de CAM-001 | 41 | 41 | 0 | 8.5 s |
 | 27 nov | `desarrollo`, versión 1.2: CAM-001 integrado e I4 | **47** | **47** | 0 | 7.0 s |
 | 29 nov | La misma versión, en la computadora del equipo con Windows 11 y Python 3.12.6 | 47 | 47 | 0 | 86.5 s |
-| 5 dic | `desarrollo` con los scripts de medición (el código de la aplicación no cambió), Linux y Python 3.13 | 47 | 47 | 0 | 8.8 s |
+| 5 dic | **Versión entregada 1.2, commit `f553c1c`** (mismo código de la aplicación que `a718c88`), Linux y Python 3.13. Además: 15 de 15 comprobaciones en el navegador y 20 de 20 pasos de los escenarios E1 a E5; evidencia en `docs/aceptacion/` | 47 | 47 | 0 | 8.7 s |
 
 Las pruebas usan una base temporal y un reloj fijo (2026-11-02 10:00), así que sus resultados se repiten. Cubren los criterios de aceptación CA-001 a CA-023, iguales en el SRS 1.2, 1.3 y 1.4.
 
