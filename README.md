@@ -18,7 +18,7 @@ Cliente: Adriana Torres, encargada administrativa (personaje simulado por el doc
 |---|---|
 | **Versión entregada** | 1.2 · commit [`f553c1c`](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/tree/f553c1c82a3e4e0441fb736cbd4a520336f1bc65) · [descargar ZIP](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/archive/f553c1c82a3e4e0441fb736cbd4a520336f1bc65.zip). El código de la aplicación es el mismo que la cliente aceptó (`a718c88`); los commits posteriores solo agregan documentos |
 | **Documento (pruebas de aceptación, instrucciones de uso y pendientes)** | [docs/entregas/final_502_B_1.pdf](docs/entregas/final_502_B_1.pdf) |
-| **Presentación** | [manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/presentacion/](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/presentacion/) (15 hojas; flechas o clic para avanzar, N para notas, F para pantalla completa, A para apagar o encender las animaciones; funciona sin internet) |
+| **Presentación** | [manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/presentacion/](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/presentacion/) (16 hojas; las hojas 6 a 9 simulan la demostración de los escenarios E1 a E4 con las pantallas reales de la versión entregada. Flechas o clic para avanzar; durante una simulación, el primer avance la termina al instante y R la repite. N para notas, F para pantalla completa, A para apagar o encender las animaciones; funciona sin internet) |
 | **Evidencia de aceptación** | [docs/aceptacion/](docs/aceptacion/): 47 de 47 pruebas, 15 de 15 comprobaciones en el navegador y 20 de 20 pasos de los escenarios E1 a E5, sobre `f553c1c` |
 | **Demostración** | Escenarios E1 a E5 ejecutados en el navegador sobre `f553c1c` (registro y capturas en `docs/aceptacion/escenarios/`); para repetirla: `cd aplicacion` y `python escenarios_demo.py` |
 
@@ -93,6 +93,7 @@ Cada prueba lleva el ID de su criterio de aceptación del SRS (CA-001 a CA-023).
 | `python recorrido_navegador.py` | Recorre el proceso principal en el navegador y guarda capturas en `docs/capturas/` (requiere `pip install playwright` y `python -m playwright install chromium`) | No |
 | `python medir_rendimiento.py` | REN-002: búsqueda y pendientes con 10 000 solicitudes, 20 repeticiones por consulta | No (carpeta temporal) |
 | `python escenarios_demo.py` | Recorre en el navegador los escenarios E1 a E5 de la demostración final y deja capturas y registro en `docs/aceptacion/escenarios/` (requiere Playwright) | No (base temporal) |
+| `python capturar_simulacion.py` | Sigue el guion de E1 a E4 en el navegador y guarda el HTML de cada pantalla que usa la simulación de la presentación en `docs/presentacion/simulacion_pantallas.json` (requiere Playwright) | No (base temporal) |
 | `python cronometrar_captura.py` | Métrica 2 / PEN-016: mediana de 20 capturas completas y, aparte, el tiempo del sistema al guardar; deja un CSV con los tiempos | Solo las capturas que haga la persona |
 | `restaurar.bat` | Restaurar un respaldo arrastrándolo sobre el archivo | Sí, con el sistema cerrado |
 | `iniciar.bat` | Abrir el sistema con doble clic | Sí |

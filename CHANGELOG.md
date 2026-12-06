@@ -31,6 +31,7 @@ Registra los cambios del **alcance** (lo acordado con la cliente) y del **produc
 ## Documentación y repositorio
 
 - **2026-12-05:** README con el estado del proyecto, el mapa de las seis evidencias del tercer parcial, los scripts y un índice de documentos. Se agregan las versiones anteriores del SRS (1.0) y de la minuta (1.1), el plan de desarrollo 0.1, la evidencia de entrevistas y las presentaciones entregadas (`docs/entregas/`). El README enlaza las versiones de referencia (segundo parcial, versión 1.2 aceptada y tercer parcial); `main` queda al día con `desarrollo`. `.gitattributes` conserva los `.bat` con fin de línea de Windows.
+- **2026-12-06:** La presentación final pasa a 16 hojas: las hojas 6 a 9 simulan la demostración (E1 a E4) con las pantallas reales de la versión entregada, capturadas con `aplicacion/capturar_simulacion.py`. No cambia el código de la aplicación.
 
 ### CAM-001 · Entregas parciales
 
