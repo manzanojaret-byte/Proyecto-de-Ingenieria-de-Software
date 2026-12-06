@@ -1,0 +1,186 @@
+{
+ "fecha_ejecucion": "2026-12-05T22:24:03",
+ "commit": "f553c1c82a3e4e0441fb736cbd4a520336f1bc65",
+ "pasos": [
+  {
+   "escenario": "E1",
+   "paso": 1,
+   "accion": "Iniciar sesión con la cuenta de la auxiliar",
+   "esperado": "Abre pendientes con la sesión de Laura Méndez",
+   "obtenido": "Sesión: Laura Méndez · auxiliar",
+   "ok": true,
+   "captura": null
+  },
+  {
+   "escenario": "E1",
+   "paso": 2,
+   "accion": "Registrar con fecha de solicitud 2026-12-24 (futura)",
+   "esperado": "ERR-002; no se guarda y se conserva lo capturado",
+   "obtenido": "ERR-002 La fecha de solicitud no puede ser posterior a hoy.",
+   "ok": true,
+   "captura": "e1_fecha_futura"
+  },
+  {
+   "escenario": "E1",
+   "paso": 3,
+   "accion": "Registrar 51 carpetas (máximo 50)",
+   "esperado": "ERR-003; no se guarda",
+   "obtenido": "ERR-003 La cantidad excede el máximo permitido de 50 pieza (el máximo es inclusivo).",
+   "ok": true,
+   "captura": "e1_maximo"
+  },
+  {
+   "escenario": "E1",
+   "paso": 4,
+   "accion": "Registrar 10 carpetas para Administración",
+   "esperado": "Folio SOL-2026-0003 en Registrada; solo un registro nuevo",
+   "obtenido": "Solicitud guardada: SOL-2026-0003 · Registrada. · solicitudes en la base: 3",
+   "ok": true,
+   "captura": "e1_registrada"
+  },
+  {
+   "escenario": "E2",
+   "paso": 1,
+   "accion": "Pasar a En proceso con motivo",
+   "esperado": "Estado En proceso y línea de historial con motivo",
+   "obtenido": "En proceso; historial con «Material pedido al almacén»",
+   "ok": true,
+   "captura": null
+  },
+  {
+   "escenario": "E2",
+   "paso": 2,
+   "accion": "Entregar 6 de 10",
+   "esperado": "Mismo folio; entregado 6, falta 4; En proceso",
+   "obtenido": "SOL-2026-0003 · entregado 6 · falta 4 · En proceso",
+   "ok": true,
+   "captura": "e2_entrega_6"
+  },
+  {
+   "escenario": "E2",
+   "paso": 3,
+   "accion": "Abrir pendientes",
+   "esperado": "El folio aparece con solicitado 10, entregado 6 y falta 4",
+   "obtenido": "SOL-2026-0003 en pendientes con falta 4",
+   "ok": true,
+   "captura": "e2_pendientes_falta_4"
+  },
+  {
+   "escenario": "E2",
+   "paso": 4,
+   "accion": "Intentar entregar 5 cuando faltan 4",
+   "esperado": "ERR-011; no se guarda nada",
+   "obtenido": "ERR-011 La entrega (5) supera lo pendiente (4 pieza). No se guardó nada.",
+   "ok": true,
+   "captura": "e2_rechazo_5"
+  },
+  {
+   "escenario": "E2",
+   "paso": 5,
+   "accion": "Entregar las 4 restantes",
+   "esperado": "Pasa sola a Entregada, sale de pendientes y el historial conserva ambas entregas",
+   "obtenido": "Entregada; fuera de pendientes; historial con entrega 1 (6) y entrega 2 (4)",
+   "ok": true,
+   "captura": "e2_historial"
+  },
+  {
+   "escenario": "E3",
+   "paso": 1,
+   "accion": "Corregir la cantidad de SOL-2026-0002 sin motivo",
+   "esperado": "ERR-005; sin cambios",
+   "obtenido": "ERR-005 Indique el motivo del cambio.",
+   "ok": true,
+   "captura": null
+  },
+  {
+   "escenario": "E3",
+   "paso": 2,
+   "accion": "Corregir 10 → 8 con motivo y anotar una observación",
+   "esperado": "Cantidad 8; historial con valor anterior 10, nuevo 8, responsable y motivo; observación con responsable y hora",
+   "obtenido": "Historial: cantidad 10 → 8 · Laura Méndez · «Sistemas pidió 8, no 10»; observación guardada",
+   "ok": true,
+   "captura": "e3_correccion_historial"
+  },
+  {
+   "escenario": "E3",
+   "paso": 3,
+   "accion": "En la Entregada, intentar corregir la entrega 2 a 3 (dejaría faltante)",
+   "esperado": "ERR-003; sigue Entregada; no hay acción para reabrir",
+   "obtenido": "ERR-003 Una solicitud Entregada no se reabre: la corrección dejaría un faltante de 1 pieza. Si falta material, registre una solicitud nueva.",
+   "ok": true,
+   "captura": "e3_entregada_sin_faltante"
+  },
+  {
+   "escenario": "E3",
+   "paso": 4,
+   "accion": "Cancelar SOL-2026-0001 con 1 de 3 paquetes entregado",
+   "esperado": "Cancelada con motivo; se conserva lo entregado; sale de pendientes",
+   "obtenido": "Cancelada; historial: «Se conserva lo entregado; se cancela lo que faltaba (2 paquete)»; fuera de pendientes",
+   "ok": true,
+   "captura": "e3_cancelar_parcial"
+  },
+  {
+   "escenario": "E4",
+   "paso": 1,
+   "accion": "Buscar el folio SOL-2026-0002",
+   "esperado": "Abre directamente el detalle",
+   "obtenido": "Abre el detalle de SOL-2026-0002",
+   "ok": true,
+   "captura": null
+  },
+  {
+   "escenario": "E4",
+   "paso": 2,
+   "accion": "Buscar un folio que no existe",
+   "esperado": "ERR-006",
+   "obtenido": "ERR-006 No existe una solicitud con el folio SOL-2026-0099.",
+   "ok": true,
+   "captura": null
+  },
+  {
+   "escenario": "E4",
+   "paso": 3,
+   "accion": "Buscar el rango 2026-12-01 a 2026-12-05",
+   "esperado": "Las tres solicitudes, extremos incluidos",
+   "obtenido": "3 coincidencias de SOL-2026-0001 a 0003",
+   "ok": true,
+   "captura": "e4_rango"
+  },
+  {
+   "escenario": "E4",
+   "paso": 4,
+   "accion": "Buscar Administración + Entregada",
+   "esperado": "Solo SOL-2026-0003",
+   "obtenido": "Solo SOL-2026-0003",
+   "ok": true,
+   "captura": "e4_area_estado"
+  },
+  {
+   "escenario": "E4",
+   "paso": 5,
+   "accion": "Abrir pendientes",
+   "esperado": "Solo Registradas y En proceso; sin la Entregada ni la Cancelada",
+   "obtenido": "Solo SOL-2026-0002 (Registrada)",
+   "ok": true,
+   "captura": "e4_pendientes"
+  },
+  {
+   "escenario": "E5",
+   "paso": 1,
+   "accion": "Pulsar «Crear respaldo ahora»",
+   "esperado": "Se crea un respaldo con fecha y hora en la carpeta de respaldos",
+   "obtenido": "Respaldo creado: solicitudes_2026-12-05_093000_1.db.",
+   "ok": true,
+   "captura": "e5_respaldo"
+  },
+  {
+   "escenario": "Todos",
+   "paso": 0,
+   "accion": "Consola del navegador",
+   "esperado": "Sin errores de JavaScript",
+   "obtenido": "Sin errores",
+   "ok": true,
+   "captura": null
+  }
+ ]
+}

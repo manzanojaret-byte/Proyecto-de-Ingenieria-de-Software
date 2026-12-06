@@ -1,0 +1,58 @@
+Pruebas automáticas · Solicitudes en Orden · versión entregada 1.2 · commit f553c1c
+Ejecutadas: 2026-12-05 22:23 · Linux 6.18.44-fc-v1252 · Python 3.13.18
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: aplicacion
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 47 items
+
+tests/test_consulta.py::test_ca005_folio_existente_abre_el_detalle PASSED [  2%]
+tests/test_consulta.py::test_ca005_folio_inexistente PASSED              [  4%]
+tests/test_consulta.py::test_ca006_dia_exacto_y_rango_con_extremos PASSED [  6%]
+tests/test_consulta.py::test_ca006_rango_invertido PASSED                [  8%]
+tests/test_consulta.py::test_ca007_filtros_combinados PASSED             [ 10%]
+tests/test_consulta.py::test_ca007_sin_criterios_paginado_mas_reciente_primero PASSED [ 12%]
+tests/test_consulta.py::test_ca013_observaciones_con_responsable_y_limite PASSED [ 14%]
+tests/test_consulta.py::test_ca015_historial_no_se_edita_ni_borra PASSED [ 17%]
+tests/test_correccion.py::test_ca010_correccion_conserva_lo_anterior PASSED [ 19%]
+tests/test_correccion.py::test_ca010_otros_campos_y_validaciones PASSED  [ 21%]
+tests/test_correccion.py::test_ca011_entregada_se_corrige_sin_reabrir PASSED [ 23%]
+tests/test_correccion.py::test_ca014_regla_nueva_no_cambia_lo_anterior PASSED [ 25%]
+tests/test_correccion.py::test_cam001_cantidad_no_menor_que_lo_entregado PASSED [ 27%]
+tests/test_entregas.py::test_ca018_entrega_parcial_conserva_el_folio PASSED [ 29%]
+tests/test_entregas.py::test_ca019_entrega_mayor_que_lo_pendiente PASSED [ 31%]
+tests/test_entregas.py::test_ca020_completar_pasa_a_entregada_y_sale_de_pendientes PASSED [ 34%]
+tests/test_entregas.py::test_ca021_historial_muestra_ambas_entregas PASSED [ 36%]
+tests/test_entregas.py::test_ca022_fecha_de_entrega_invalida PASSED      [ 38%]
+tests/test_entregas.py::test_entrega_respeta_la_unidad PASSED            [ 40%]
+tests/test_entregas.py::test_cancelar_con_entrega_parcial PASSED         [ 42%]
+tests/test_entregas.py::test_ca023_corregir_entrega_con_motivo_e_historial PASSED [ 44%]
+tests/test_entregas.py::test_ca023_correccion_no_supera_lo_solicitado PASSED [ 46%]
+tests/test_entregas.py::test_ca023_entregada_no_se_reabre_al_corregir PASSED [ 48%]
+tests/test_entregas.py::test_correccion_que_completa_pasa_a_entregada PASSED [ 51%]
+tests/test_entregas.py::test_correccion_de_entrega_detecta_conflicto PASSED [ 53%]
+tests/test_entregas.py::test_de_una_entrega_solo_se_corrige_la_cantidad PASSED [ 55%]
+tests/test_estados.py::test_ca008_recorrido_completo_con_historial PASSED [ 57%]
+tests/test_estados.py::test_ca009_transiciones_no_permitidas PASSED      [ 59%]
+tests/test_estados.py::test_ca003_folio_de_cancelada_no_se_reutiliza PASSED [ 61%]
+tests/test_estados.py::test_err009_version_vieja_no_pisa_cambios PASSED  [ 63%]
+tests/test_estados.py::test_ca012_pendientes_en_orden_sin_finales PASSED [ 65%]
+tests/test_estados.py::test_ca007_estado_combinado_con_area PASSED       [ 68%]
+tests/test_registro.py::test_ca001_registro_valido PASSED                [ 70%]
+tests/test_registro.py::test_ca002_datos_incorrectos_no_guardan PASSED   [ 72%]
+tests/test_registro.py::test_ca002_conserva_lo_capturado PASSED          [ 74%]
+tests/test_registro.py::test_ca002_maximo_inclusivo_y_litros PASSED      [ 76%]
+tests/test_registro.py::test_ca003_folio_consecutivo_y_anual PASSED      [ 78%]
+tests/test_registro.py::test_ca004_doble_envio_no_duplica PASSED         [ 80%]
+tests/test_registro.py::test_ca004_fallo_al_guardar_no_deja_nada PASSED  [ 82%]
+tests/test_registro.py::test_ca016_sin_sesion_no_registra PASSED         [ 85%]
+tests/test_registro.py::test_ca016_responsable_desde_la_sesion PASSED    [ 87%]
+tests/test_registro.py::test_rn011_guarda_la_regla_vigente PASSED        [ 89%]
+tests/test_respaldo.py::test_respaldo_diario_una_vez_por_dia PASSED      [ 91%]
+tests/test_respaldo.py::test_conserva_los_ultimos_30 PASSED              [ 93%]
+tests/test_respaldo.py::test_ca017_restaurar_respaldo_desde_la_usb PASSED [ 95%]
+tests/test_respaldo.py::test_restaurar_no_reutiliza_folios PASSED        [ 97%]
+tests/test_respaldo.py::test_restaurar_un_archivo_que_no_es_respaldo PASSED [100%]
+
+============================== 47 passed in 8.69s ==============================

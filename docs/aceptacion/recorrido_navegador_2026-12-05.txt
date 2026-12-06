@@ -1,0 +1,17 @@
+Recorrido del proceso principal en el navegador · commit f553c1c · 2026-12-05 22:23
+
+OK | T1 Iniciar sesión: abre pendientes y muestra «Sesión: Laura Méndez»
+OK | T2 Registrar: 51 carpetas se rechaza (máximo 50) y conserva lo capturado
+OK | T2 Registrar: 10 carpetas se guardan como SOL-2026-0003 en Registrada
+OK | T3 Atender: pasa a En proceso con motivo e historial
+OK | T4 Entregar: 6 de 10 deja 4 pendientes con el mismo folio
+OK | T4 Entregar: 5 con 4 pendientes se rechaza (ERR-011)
+OK | T5 Pendientes: muestra folio, área, material y falta 4
+OK | P-05: cada folio y cada faltante ocupan una sola línea
+OK | T4 Entregar: con 4 más se completa y pasa sola a Entregada
+OK | T5 Pendientes: la solicitud completa sale de la lista
+OK | Buscar: área Administración + estado Entregada la encuentra
+OK | I4 Corregir entrega: 5 → 3 con motivo; falta 5 y el valor anterior queda en el historial
+OK | I4 Corregir entrega: 9 de 8 supera lo solicitado y se rechaza (ERR-011)
+OK | Respaldo diario creado al iniciar sesión
+OK | Sin errores de JavaScript en el navegador
