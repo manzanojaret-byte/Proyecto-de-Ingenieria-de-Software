@@ -211,6 +211,7 @@ canvas.confeti{position:absolute;inset:0;pointer-events:none;z-index:5}
 .items{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px}
 .item{padding-left:22px;border-left:4px solid var(--linea)}
 .item.p{border-left-color:var(--ambar)}
+.item.hecho{border-left-color:var(--sello)}.item.hecho .afecta{color:var(--sello);background:var(--sello-suave)}
 .item h3{margin:0 0 8px;font-size:28px;font-stretch:108%;color:var(--tinta);line-height:1.18}
 .item .afecta{display:inline-block;font-stretch:80%;font-weight:700;font-size:15px;color:#9A6312;background:var(--ambar-suave);border-radius:999px;padding:2px 10px;margin-bottom:8px}
 .item p{font-size:20.5px;line-height:1.42}
@@ -421,12 +422,12 @@ body.sin-anim .valor,body.sin-anim .proceso::before,body.sin-anim .fechas::after
 </section>
 
 <!-- pendientes -->
-<section class="hoja" data-fx="deal" data-notas="Con la cliente no queda nada abierto. Estos cuatro pendientes completan la verificación y el cierre; ninguno impide usar el sistema.">
+<section class="hoja" data-fx="deal" data-notas="Con la cliente no queda nada abierto. La base y el último respaldo ya se le entregaron, adjuntos al documento de entrega. Los otros tres puntos completan la verificación; ninguno impide usar el sistema.">
  <h1 class="titulo">Lo que sigue después de la entrega</h1>
  <div class="cuerpo items">
   <div class="item p b"><span class="afecta">REN-002 · rendimiento</span><h3>Medir en la computadora de la oficina</h3><p>Riesgo bajo: unas 2 600 solicitudes al año contra 10 000 probadas.</p></div>
   <div class="item p b"><span class="afecta">CAL-003 · registrar</span><h3>Probar con cinco personas nuevas</h3><p>Confirmar que alguien sin práctica aprenda solo en 3 minutos.</p></div>
-  <div class="item p b"><span class="afecta">CAL-005 · cierre</span><h3>Entregar la base y el último respaldo</h3><p>Con eso, la cliente tiene su propia copia de la información.</p></div>
+  <div class="item hecho b"><span class="afecta">CAL-005 · cierre</span><h3>Base y último respaldo: entregados</h3><p>Van adjuntos al documento de entrega; la cliente ya tiene su propia copia.</p></div>
   <div class="item p b"><span class="afecta">SUP-002 y SUP-004</span><h3>Confirmar dos supuestos</h3><p>Si alguno cambia, se ajusta un requisito.</p></div>
  </div>
  <p class="nota-pie b">Ninguno impide usar el sistema.</p>
