@@ -18,7 +18,7 @@ Cliente: Adriana Torres, encargada administrativa (personaje simulado por el doc
 |---|---|
 | **Versión entregada** | 1.2 · commit [`f553c1c`](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/tree/f553c1c82a3e4e0441fb736cbd4a520336f1bc65) · [descargar ZIP](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/archive/f553c1c82a3e4e0441fb736cbd4a520336f1bc65.zip). El código de la aplicación es el mismo que la cliente aceptó (`a718c88`); los commits posteriores solo agregan documentos |
 | **Documento (pruebas de aceptación, instrucciones de uso y pendientes)** | [docs/entregas/final_502_B_1.pdf](docs/entregas/final_502_B_1.pdf) |
-| **Presentación** | [manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/presentacion/](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/presentacion/) (13 hojas; flechas o clic para avanzar, N para notas, F para pantalla completa; funciona sin internet) |
+| **Presentación** | [manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/presentacion/](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/presentacion/) (15 hojas; flechas o clic para avanzar, N para notas, F para pantalla completa, A para apagar o encender las animaciones; funciona sin internet) |
 | **Evidencia de aceptación** | [docs/aceptacion/](docs/aceptacion/): 47 de 47 pruebas, 15 de 15 comprobaciones en el navegador y 20 de 20 pasos de los escenarios E1 a E5, sobre `f553c1c` |
 | **Demostración** | Escenarios E1 a E5 ejecutados en el navegador sobre `f553c1c` (registro y capturas en `docs/aceptacion/escenarios/`); para repetirla: `cd aplicacion` y `python escenarios_demo.py` |
 
