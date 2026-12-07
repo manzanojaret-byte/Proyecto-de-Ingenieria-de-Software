@@ -89,6 +89,23 @@ p{margin:0}
 .equipo div{font-size:18.5px;font-weight:600}
 .equipo small{display:block;font-weight:400;color:var(--gris);font-size:15px;margin-top:3px}
 .portada .sello{right:100px;top:118px}
+/* contexto: la cliente, su problema y lo que pidió */
+.contexto{display:grid;grid-template-columns:1fr 1.12fr;gap:76px;align-items:start}
+.persona{border-left:5px solid var(--tinta);padding:4px 0 4px 28px}
+.persona h3{margin:0;font-size:36px;font-stretch:112%;font-weight:800;color:var(--tinta);line-height:1.08}
+.persona small{display:block;font-size:21px;color:var(--ambar-osc);font-weight:700;margin-top:8px}
+.persona p{font-size:25px;line-height:1.45;color:var(--grafito);margin:24px 0 0}
+.hoy h3{margin:0 0 6px;font-size:22px;font-weight:700;color:var(--gris)}
+.hoy ul{list-style:none;margin:0;padding:0}
+.hoy li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:baseline;font-size:30px;line-height:1.24;font-weight:700;color:var(--tinta);padding:18px 0;border-bottom:1px solid var(--linea)}
+.hoy li::before{content:"✕";color:var(--rojo);font-size:26px;font-weight:800}
+.pide .lead{font-size:24px;color:var(--gris);margin:0 0 14px}
+.pide .preguntas p{font-size:60px}
+.pide .preguntas p:nth-child(2){padding-left:72px}.pide .preguntas p:nth-child(3){padding-left:144px}
+.condiciones{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px}
+.condiciones div{border-top:4px solid var(--linea);padding-top:14px;font-size:19.5px;line-height:1.38;color:var(--grafito)}
+.condiciones b{display:block;color:var(--tinta);font-size:22px;font-stretch:106%;margin-bottom:6px;line-height:1.2}
+.condiciones .cambio{border-top-color:var(--ambar)}.condiciones .cambio b{color:var(--ambar-osc)}
 /* preguntas */
 .preguntas{display:flex;flex-direction:column;gap:12px}
 .preguntas p{font-stretch:114%;font-weight:800;font-size:78px;line-height:1.05;color:var(--tinta)}
@@ -245,12 +262,34 @@ body.sin-anim .valor,body.sin-anim .proceso::before,body.sin-anim .fechas::after
 </section>
 
 <!-- 2 · el problema -->
-<section class="hoja" data-fx="deal" data-notas="La cliente, Adriana Torres, necesitaba que su auxiliar respondiera estas tres preguntas sin perder la historia de cada cambio.">
- <h1 class="titulo">Tres preguntas que el sistema responde</h1>
- <div class="cuerpo preguntas"><p class="b">¿Qué se pidió?</p><p class="b">¿Qué se entregó?</p><p class="b">¿Qué falta?</p></div>
+<section class="hoja" data-fx="deal" data-notas="Nuestra cliente es Adriana Torres, encargada administrativa de una oficina. Su auxiliar recibe las solicitudes de material de siete áreas, unas 50 por semana. El problema que nos planteó: no había un folio único, los registros quedaban incompletos y no se sabía qué cambió ni quién lo cambió.">
+ <h1 class="titulo">La cliente y su problema</h1>
+ <div class="cuerpo contexto">
+  <div class="persona b"><h3>Adriana Torres</h3><small>Encargada administrativa de una oficina</small>
+   <p>Su auxiliar recibe las solicitudes de material de siete áreas, como papel, carpetas y bolígrafos: unas 50 por semana.</p></div>
+  <div class="hoy"><h3 class="b">Hoy no se asegura:</h3><ul>
+   <li class="b">Un folio único para cada solicitud</li>
+   <li class="b">Que cada registro quede completo</li>
+   <li class="b">Qué cambió y quién lo cambió</li></ul></div>
+ </div>
 </section>
 
-<!-- 3 · lo acordado -->
+<!-- 3 · lo que pidió -->
+<section class="hoja pide" data-fx="flip" data-notas="Lo que quería: que su auxiliar pueda responder estas tres preguntas de cualquier solicitud. Con cuatro condiciones. Las entregas por partes las pidió a mitad del proyecto: lo tratamos como cambio de alcance (CAM-001) y ella lo autorizó el 27 de noviembre.">
+ <h1 class="titulo">Lo que nos pidió</h1>
+ <div class="cuerpo">
+  <p class="lead b">Que su auxiliar pueda responder, de cualquier solicitud y en cualquier momento:</p>
+  <div class="preguntas"><p class="b">¿Qué se pidió?</p><p class="b">¿Qué se entregó?</p><p class="b">¿Qué falta?</p></div>
+  <div class="condiciones">
+   <div class="b"><b>Una auxiliar, con su cuenta</b>Todo queda a nombre de quien lo hizo.</div>
+   <div class="b"><b>Nada se borra</b>Cada cambio, con su motivo y en el historial.</div>
+   <div class="b"><b>En su computadora con Windows</b>Sin versión en línea; respaldo diario a una USB.</div>
+   <div class="b cambio"><b>Entregas por partes</b>Lo pidió a mitad del proyecto: 10 carpetas, 6 hoy y 4 después.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 · lo acordado -->
 <section class="hoja" data-fx="deal" data-notas="Ocho funciones acordadas con la cliente en el SRS 1.4. Las entregas parciales las pidió a mitad del proyecto y las autorizó como cambio.">
  <h1 class="titulo">Lo que acordamos con la cliente</h1>
  <div class="cuerpo funciones">
@@ -261,20 +300,8 @@ body.sin-anim .valor,body.sin-anim .proceso::before,body.sin-anim .fechas::after
  </div>
 </section>
 
-<!-- 4 · proceso -->
-<section class="hoja" data-fx="flip" data-notas="Las cinco tareas del proceso principal; la cliente las revisó y aceptó una por una.">
- <h1 class="titulo">El proceso principal</h1>
- <div class="cuerpo proceso">
-  <div class="paso b"><div class="n">1</div><h3>Iniciar sesión</h3><p>Todo queda a nombre de la auxiliar.</p></div>
-  <div class="paso b"><div class="n">2</div><h3>Registrar</h3><p>Completa o no se guarda.</p></div>
-  <div class="paso b"><div class="n">3</div><h3>Atender</h3><p>Cada cambio, con su motivo.</p></div>
-  <div class="paso b"><div class="n">4</div><h3>Entregar</h3><p>Por partes, mismo folio.</p></div>
-  <div class="paso b"><div class="n">5</div><h3>Pendientes</h3><p>Lo que falta, en orden.</p></div>
- </div>
-</section>
-
 <!-- 5 · con la cliente -->
-<section class="hoja" data-fx="deal" data-notas="Trabajamos por incrementos y la cliente aprobó cada paso por Slack. El 7 de diciembre aceptó la entrega final y cerró el proyecto.">
+<section class="hoja" data-fx="flip" data-notas="Trabajamos por incrementos y la cliente aprobó cada paso por Slack. El 29 de noviembre aceptó las cinco tareas del proceso: iniciar sesión, registrar, atender, entregar y revisar pendientes. El 7 de diciembre aceptó la entrega final y cerró el proyecto.">
  <h1 class="titulo">Aprobado por la cliente en cada paso</h1>
  <div class="cuerpo fechas">
   <div class="fecha b"><div class="dia" data-cuenta="3">3</div><div class="mes">noviembre</div><p>Aprobó el alcance.</p></div>
