@@ -32,8 +32,12 @@ Cliente: Adriana Torres, encargada administrativa (personaje simulado por el doc
 | Rendimiento con 10 000 solicitudes (REN-002) | Comprobado en el entorno de prueba: folio 10 ms, pendientes 516 ms | FUE-012 |
 | Pruebas automáticas | 47 de 47 en Linux y en Windows | [docs/PRUEBAS.md](docs/PRUEBAS.md) |
 | **PEN-016**: mediana de 20 capturas completas (meta: 60 s o menos), separada del tiempo del sistema al guardar | **Cerrado**: mediana de 14.9 s; el sistema responde en 40 ms. La cliente aceptó el resultado el 5 dic | FUE-014 · [docs/PRUEBAS.md](docs/PRUEBAS.md#tiempo-de-captura-de-una-solicitud-métrica-2-pen-016) · [PDF para la cliente](docs/Resultado_PEN-016_Tiempo_de_captura_Solicitudes_en_Orden.pdf) |
+| Supuestos del SRS (SUP-001 a SUP-010) | Los diez confirmados; la cliente confirmó los ocho pendientes el 7 dic | FUE-015 |
+| Base de datos y último respaldo (CAL-005) | Entregados adjuntos al documento final; la cliente confirmó la recepción y que las huellas coinciden. Contienen datos de prueba | FUE-015 |
+| REN-002 en la computadora de la oficina y prueba con cinco personas (CAL-003) | **Pendientes de ejecución, a cargo de la oficina**, para la puesta en operación | FUE-015 · [Minuta 1.4](docs/Minuta_1.4.pdf) |
+| **Entrega final y cierre del proyecto** | **Aceptados por la cliente el 7 dic, 11:31**: versión 1.2 (`f553c1c`) conforme al alcance del SRS 1.4 | FUE-015 · [Minuta 1.4](docs/Minuta_1.4.pdf) |
 
-Requisitos vigentes: [SRS 1.4](docs/SRS_Solicitudes_en_Orden_v1.4.pdf) · Minuta vigente: [Minuta 1.3](docs/Minuta_1.3.pdf) · Historial: [CHANGELOG.md](CHANGELOG.md).
+Requisitos vigentes: [SRS 1.4](docs/SRS_Solicitudes_en_Orden_v1.4.pdf) · Minuta vigente: [Minuta 1.4, cierre](docs/Minuta_1.4.pdf) · Historial: [CHANGELOG.md](CHANGELOG.md).
 
 ## Evidencias del tercer parcial
 
@@ -117,7 +121,7 @@ Cada prueba lleva el ID de su criterio de aceptación del SRS (CA-001 a CA-023).
 | Tipo | Vigente | Versiones anteriores |
 |---|---|---|
 | Requisitos (SRS, plantilla IEEE 830 adaptada) | [SRS 1.4](docs/SRS_Solicitudes_en_Orden_v1.4.pdf) | [1.3](docs/SRS_Solicitudes_en_Orden_v1.3.pdf) · [1.2, autorizada](docs/SRS_Solicitudes_en_Orden_v1.2.pdf) · [1.0](docs/SRS_Solicitudes_en_Orden_v1.0.docx) |
-| Minuta de alcance | [Minuta 1.3](docs/Minuta_1.3.pdf) | [1.2](docs/Minuta_1.2.pdf) · [1.1](docs/Minuta_1.1.pdf) |
+| Minuta de alcance | [Minuta 1.4, cierre](docs/Minuta_1.4.pdf) | [1.3](docs/Minuta_1.3.pdf) · [1.2](docs/Minuta_1.2.pdf) · [1.1](docs/Minuta_1.1.pdf) |
 | Cambio de alcance | [CAM-001 Entregas parciales](docs/CAM-001_Entregas_Parciales.pdf) (autorizado) | — |
 | Plan | Plan 1.2 (cinco incrementos, en el [CHANGELOG](CHANGELOG.md#cambios-de-alcance)) | [Plan de desarrollo y Kanban 0.1](docs/Plan_de_Desarrollo_y_Kanban_v0.1.pdf) |
 | Evidencia con la cliente | [Evidencia de I3 a I5](docs/Evidencia_I3_I4_I5_Solicitudes_en_Orden.pdf) · [Resultado de los pendientes](docs/Resultado_USB_y_tiempo_de_captura_Solicitudes_en_Orden.pdf) · [Resultado de PEN-016](docs/Resultado_PEN-016_Tiempo_de_captura_Solicitudes_en_Orden.pdf) | [Entrevistas en Slack](docs/Evidencia_Entrevistas_Slack.docx) (segundo parcial) |

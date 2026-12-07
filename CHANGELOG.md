@@ -27,12 +27,14 @@ Registra los cambios del **alcance** (lo acordado con la cliente) y del **produc
 | PEN-016 medido | 2026-12-05 01:56 | Equipo | 20 capturas completas cronometradas en la computadora del equipo con Windows: mediana de 14.9 s (13.8 a 16.4 s), meta de 60 s o menos. Aparte, el sistema responde con el folio en 40 ms de mediana (27 a 61 ms). Datos en `docs/mediciones/`, detalle en `docs/PRUEBAS.md` y PDF para la cliente en `docs/Resultado_PEN-016_Tiempo_de_captura_Solicitudes_en_Orden.pdf` | Cumple; enviado a la cliente para revisar el cierre |
 | PEN-016 cerrado | 2026-12-05 | Cliente (FUE-014) | Acepta el resultado de la mediana de captura (14.9 s; sistema 40 ms). No quedan pendientes abiertos con la cliente | Cerrado |
 | Entrega final | 2026-12-05 | Equipo | Versión entregada 1.2 en el commit `f553c1c` (código de la aplicación igual a `a718c88`). Pruebas de aceptación contra el SRS 1.4 (23 de 23 criterios), escenarios de la demostración, instrucciones de uso, pendientes y limitaciones en `docs/entregas/final_502_B_1.pdf`; presentación en `docs/presentacion/` | Entregado |
+| Cierre del proyecto | 2026-12-07 11:31 | Cliente (FUE-015) | Acepta la entrega final v1.2 (`f553c1c`) conforme al alcance del SRS 1.4 y da por cerrado el proyecto. Confirma los ocho supuestos pendientes, acepta las limitaciones y confirma la recepción de la base y el respaldo (contienen datos de prueba; la oficina iniciará la captura real con una base sin ellos). REN-002 en la computadora de la oficina y CAL-003 quedan pendientes de ejecución, a cargo de la oficina. Pide asentarlo en la minuta: `docs/Minuta_1.4.pdf` | Cerrado |
 
 ## Documentación y repositorio
 
 - **2026-12-05:** README con el estado del proyecto, el mapa de las seis evidencias del tercer parcial, los scripts y un índice de documentos. Se agregan las versiones anteriores del SRS (1.0) y de la minuta (1.1), el plan de desarrollo 0.1, la evidencia de entrevistas y las presentaciones entregadas (`docs/entregas/`). El README enlaza las versiones de referencia (segundo parcial, versión 1.2 aceptada y tercer parcial); `main` queda al día con `desarrollo`. `.gitattributes` conserva los `.bat` con fin de línea de Windows.
 - **2026-12-06:** La presentación final pasa a 16 hojas: las hojas 6 a 9 simulan la demostración (E1 a E4) con las pantallas reales de la versión entregada, capturadas con `aplicacion/capturar_simulacion.py`. No cambia el código de la aplicación.
 - **2026-12-06:** Entrega a la cliente de la base de datos y del último respaldo (CAL-005, pendiente P-3), adjuntos al documento final, que agrega la sección 4.5 con sus huellas SHA-256 y su contenido. La copia del repositorio no lleva los archivos.
+- **2026-12-07:** Minuta 1.4 con las precisiones de cierre de la cliente (FUE-015). El documento final registra FUE-015 y el estado de P-1 a P-4; la presentación muestra el cierre en las hojas 5, 14 y 16.
 
 ### CAM-001 · Entregas parciales
 

@@ -27,6 +27,7 @@
 | 2026-12-05 | Repositorio | README con estado y mapa de evidencias, índice de documentos, versiones de referencia y orden de `docs/` | Revisar que los enlaces abran |
 | 2026-12-05 | PEN-016 | Revisión de que las horas del CSV correspondan a capturas reales, cálculo de la mediana y su registro en la documentación | Los 20 tiempos los cronometró el equipo en el sistema; el script guardó la hora de cada uno |
 | 2026-12-05 | Entrega final | `escenarios_demo.py`, matriz de pruebas de aceptación contra el SRS 1.4, instrucciones de uso, pendientes y limitaciones (502_B_1.pdf) y la presentación web | El líder revisó cada criterio contra el SRS y los resultados de las pruebas; las pruebas se ejecutaron sobre `f553c1c` |
+| 2026-12-07 | Cierre con la cliente | Mensaje de cierre, base y respaldo adjuntos al PDF con sus huellas, minuta 1.4 con las precisiones de la cliente (FUE-015) y actualización del documento final y la presentación | El líder envió el mensaje y la cliente respondió por escrito; cada precisión de la minuta se comparó con su respuesta |
 
 ## Criterios del equipo
 
