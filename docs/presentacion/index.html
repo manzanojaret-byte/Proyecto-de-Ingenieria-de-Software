@@ -90,15 +90,11 @@ p{margin:0}
 .equipo small{display:block;font-weight:400;color:var(--gris);font-size:15px;margin-top:3px}
 .portada .sello{right:100px;top:118px}
 /* contexto: la cliente, su problema y lo que pidió */
-.contexto{display:grid;grid-template-columns:1fr 1.12fr;gap:76px;align-items:start}
+.contexto{max-width:900px}
 .persona{border-left:5px solid var(--tinta);padding:4px 0 4px 28px}
-.persona h3{margin:0;font-size:36px;font-stretch:112%;font-weight:800;color:var(--tinta);line-height:1.08}
-.persona small{display:block;font-size:21px;color:var(--ambar-osc);font-weight:700;margin-top:8px}
-.persona p{font-size:25px;line-height:1.45;color:var(--grafito);margin:24px 0 0}
-.hoy h3{margin:0 0 6px;font-size:22px;font-weight:700;color:var(--gris)}
-.hoy ul{list-style:none;margin:0;padding:0}
-.hoy li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:baseline;font-size:30px;line-height:1.24;font-weight:700;color:var(--tinta);padding:18px 0;border-bottom:1px solid var(--linea)}
-.hoy li::before{content:"✕";color:var(--rojo);font-size:26px;font-weight:800}
+.persona h3{margin:0;font-size:52px;font-stretch:112%;font-weight:800;color:var(--tinta);line-height:1.08}
+.persona small{display:block;font-size:26px;color:var(--ambar-osc);font-weight:700;margin-top:8px}
+.persona p{font-size:32px;line-height:1.42;color:var(--grafito);margin:30px 0 0}
 .pide .lead{font-size:24px;color:var(--gris);margin:0 0 14px}
 .pide .preguntas p{font-size:60px}
 .pide .preguntas p:nth-child(2){padding-left:72px}.pide .preguntas p:nth-child(3){padding-left:144px}
@@ -262,15 +258,11 @@ body.sin-anim .valor,body.sin-anim .proceso::before,body.sin-anim .fechas::after
 </section>
 
 <!-- 2 · el problema -->
-<section class="hoja" data-fx="deal" data-notas="Nuestra cliente es Adriana Torres, encargada administrativa de una oficina. Su auxiliar recibe las solicitudes de material de siete áreas, unas 50 por semana. El problema que nos planteó: no había un folio único, los registros quedaban incompletos y no se sabía qué cambió ni quién lo cambió.">
- <h1 class="titulo">La cliente y su problema</h1>
+<section class="hoja" data-fx="deal" data-notas="Nuestra cliente es Adriana Torres, encargada administrativa de una oficina. Su auxiliar recibe las solicitudes de material de siete áreas, unas 50 por semana.">
+ <h1 class="titulo">Nuestra cliente</h1>
  <div class="cuerpo contexto">
   <div class="persona b"><h3>Adriana Torres</h3><small>Encargada administrativa de una oficina</small>
    <p>Su auxiliar recibe las solicitudes de material de siete áreas, como papel, carpetas y bolígrafos: unas 50 por semana.</p></div>
-  <div class="hoy"><h3 class="b">Hoy no se asegura:</h3><ul>
-   <li class="b">Un folio único para cada solicitud</li>
-   <li class="b">Que cada registro quede completo</li>
-   <li class="b">Qué cambió y quién lo cambió</li></ul></div>
  </div>
 </section>
 
