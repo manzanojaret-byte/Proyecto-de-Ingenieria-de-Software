@@ -22,6 +22,49 @@ Cliente: Adriana Torres, encargada administrativa (personaje simulado por el doc
 | **Evidencia de aceptación** | [docs/aceptacion/](docs/aceptacion/): 47 de 47 pruebas, 15 de 15 comprobaciones en el navegador y 20 de 20 pasos de los escenarios E1 a E5, sobre `f553c1c` |
 | **Demostración** | Escenarios E1 a E5 ejecutados en el navegador sobre `f553c1c` (registro y capturas en `docs/aceptacion/escenarios/`); para repetirla: `cd aplicacion` y `python escenarios_demo.py` |
 
+## Cómo verificar cada entrega
+
+Esta sección reúne lo necesario para comprobar cada entrega sin instalar nada.
+
+### Código e historial de cada corte
+
+Cada entrega tiene una **rama fija** que apunta al commit exacto del corte y no se vuelve a mover. `main` y `desarrollo` siguen con el trabajo posterior, así que para revisar una entrega hay que usar su rama, no `main`.
+
+| Entrega | Commit del corte | Rama fija (código tal como se entregó) | Historial hasta el corte | Qué cambió después |
+|---|---|---|---|---|
+| Segundo parcial, 10 nov | [`dcda239`](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/commit/dcda239a8b49c360be8c7fa6313ef69de3a03b60) | [`segundo-parcial`](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/tree/segundo-parcial) | [1 commit](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/commits/segundo-parcial) | [del segundo al tercer parcial](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/compare/dcda239...8acdd9b) |
+| Tercer parcial, 30 nov | [`8acdd9b`](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/commit/8acdd9b96b1bfb9133aefd9c8f9967cdf922ca83) | [`tercer-parcial`](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/tree/tercer-parcial) | [27 commits](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/commits/tercer-parcial) | [del tercer parcial a la entrega final](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/compare/8acdd9b...f553c1c) |
+| Entrega final (versión 1.2), 5 dic | [`f553c1c`](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/commit/f553c1c82a3e4e0441fb736cbd4a520336f1bc65) | [`entrega-final`](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/tree/entrega-final) | [33 commits](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/commits/entrega-final) | [después de la entrega final](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/compare/f553c1c...main) |
+
+El código de la aplicación (`aplicacion/app.py`, `templates/` y `static/`) es idéntico en `a718c88` (versión que aceptó la cliente), `8acdd9b` y `f553c1c`: `git diff a718c88 f553c1c -- aplicacion/app.py aplicacion/templates aplicacion/static` no muestra diferencias. Lo posterior a cada corte son documentos, evidencias y scripts de medición.
+
+### Pruebas ejecutadas por GitHub
+
+[![Verificar entregas](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/actions/workflows/verificar-entregas.yml/badge.svg)](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/actions/workflows/verificar-entregas.yml)
+
+La acción [Verificar entregas](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/actions/workflows/verificar-entregas.yml) obtiene el código exacto de `8acdd9b` y de `f553c1c` y corre las 47 pruebas de aceptación en una máquina **Windows** de GitHub, sin intervención del equipo. Primera ejecución, 8 de diciembre de 2026: [47 de 47 en los dos cortes](https://github.com/manzanojaret-byte/Proyecto-de-Ingenieria-de-Software/actions/runs/48203013507). Se repite cada vez que se actualiza `main`.
+
+### Prototipo navegable
+
+- **Figma:** [prototipo con el flujo «Proceso principal»](https://www.figma.com/proto/Rg2PUi7AHwOdGZWnhXxr9I/Solicitudes-en-Orden-Prototipo?node-id=1-19&starting-point-node-id=1%3A19).
+- **Sin Figma:** las mismas 14 pantallas están publicadas como páginas HTML enlazadas en [GitHub Pages](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/). Cada botón es un enlace o un formulario cuyo destino es la pantalla siguiente, así que el recorrido se puede seguir en cualquier navegador o leyendo el HTML. No cambiaron desde el tercer parcial: `git diff 8acdd9b main -- docs/prototipo` no muestra diferencias.
+
+| Paso | Pantalla | Botón o enlace | Lleva a |
+|---|---|---|---|
+| 1 | [01 · Entrar](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/01-entrar.html) | «Entrar» | [02 · Pendientes al inicio](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/02-pendientes.html) |
+| 2 | 02 · Pendientes al inicio | Pestaña «Registrar» | [03 · Registrar](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/03-registrar.html) |
+| 3 | 03 · Registrar (51 carpetas) | «Guardar solicitud» | [04 · Rechazo ERR-003](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/04-registrar-error.html) |
+| 4 | 04 · Rechazo ERR-003 (corrige a 10) | «Guardar solicitud» | [05 · Registrada, SOL-2026-0003](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/05-registrada.html) |
+| 5 | 05 · Registrada | «Ver SOL-2026-0003» | [06 · Detalle](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/06-detalle.html) |
+| 6 | 06 · Detalle | «Cambiar estado» | [07 · En proceso con motivo](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/07-en-proceso.html) |
+| 7 | 07 · En proceso | «Registrar entrega» (6) | [08 · Entrega de 6, faltan 4](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/08-entrega-parcial.html) |
+| 8 | 08 · Entrega de 6 | «Registrar entrega» (5) | [09 · Rechazo ERR-011](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/09-entrega-rechazada.html) |
+| 9 | 09 · Rechazo ERR-011 | «Registrar entrega» (4) | [11 · Entregada, con las dos entregas](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/11-entregada.html) |
+| 10 | 11 · Entregada | Pestaña «Pendientes» | [14 · Pendientes al terminar](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/14-pendientes-final.html) |
+| — | 08 o 09 | Pestaña «Pendientes» | [10 · Pendientes con lo que falta](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/10-pendientes-faltante.html) |
+| — | Cualquier pantalla | Pestañas «Buscar» y «Respaldos» | [12 · Búsqueda combinada](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/12-buscar.html) · [13 · Respaldos y copia a USB](https://manzanojaret-byte.github.io/Proyecto-de-Ingenieria-de-Software/prototipo/13-respaldos.html) |
+| — | Cualquier pantalla | «Salir» | 01 · Entrar |
+
 ## Estado del proyecto
 
 | Qué | Estado | Fuente |
@@ -109,6 +152,7 @@ Cada prueba lleva el ID de su criterio de aceptación del SRS (CA-001 a CA-023).
 | `main` | Versión estable; se actualiza en cada entrega |
 | `desarrollo` | Trabajo del equipo (incrementos I1 a I4, CAM-001 y documentación). GitHub Pages publica el prototipo desde su carpeta `docs/` |
 | `cam-001-entregas-parciales` | Donde se desarrolló CAM-001 mientras la cliente decidía; integrada a `desarrollo` el 27 de noviembre. Se conserva como evidencia del control de cambios |
+| `segundo-parcial`, `tercer-parcial`, `entrega-final` | Ramas fijas: cada una apunta al commit exacto de su entrega y no se mueve (ver [Cómo verificar cada entrega](#cómo-verificar-cada-entrega)) |
 
 | Versión | Commit | Qué marca |
 |---|---|---|

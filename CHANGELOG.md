@@ -35,6 +35,7 @@ Registra los cambios del **alcance** (lo acordado con la cliente) y del **produc
 - **2026-12-06:** La presentación final pasa a 16 hojas: las hojas 6 a 9 simulan la demostración (E1 a E4) con las pantallas reales de la versión entregada, capturadas con `aplicacion/capturar_simulacion.py`. No cambia el código de la aplicación.
 - **2026-12-06:** Entrega a la cliente de la base de datos y del último respaldo (CAL-005, pendiente P-3), adjuntos al documento final, que agrega la sección 4.5 con sus huellas SHA-256 y su contenido. La copia del repositorio no lleva los archivos.
 - **2026-12-07:** Minuta 1.4 con las precisiones de cierre de la cliente (FUE-015). El documento final registra FUE-015 y el estado de P-1 a P-4; la presentación muestra el cierre en las hojas 5, 14 y 16. Las hojas 2 y 3 presentan a la cliente y lo que pidió; la hoja del proceso principal sale porque la simulación lo muestra. También sale la hoja «Listo para usarse»; la versión, el repositorio y las instrucciones siguen en el documento final. Quedan 15 hojas.
+- **2026-12-08:** Para facilitar la verificación que pidió la evaluación del tercer parcial: ramas fijas `segundo-parcial` (`dcda239`), `tercer-parcial` (`8acdd9b`) y `entrega-final` (`f553c1c`); la acción de GitHub «Verificar entregas» corre las 47 pruebas en Windows sobre `8acdd9b` y `f553c1c` (47 de 47 en ambos); el README agrega «Cómo verificar cada entrega» con el historial de cada corte y el mapa de navegación del prototipo. No cambia la aplicación.
 
 ### CAM-001 · Entregas parciales
 
