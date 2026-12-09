@@ -1,0 +1,37 @@
+# Corre las 47 pruebas automáticas sobre el código exacto de cada entrega, en Windows,
+# para que cualquiera pueda comprobar el resultado sin instalar nada (pestaña Actions).
+name: Verificar entregas
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    name: ${{ matrix.entrega }} · ${{ matrix.commit }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - entrega: Tercer parcial
+            commit: 8acdd9b96b1bfb9133aefd9c8f9967cdf922ca83
+          - entrega: Entrega final (versión 1.2)
+            commit: f553c1c82a3e4e0441fb736cbd4a520336f1bc65
+    steps:
+      - name: Obtener el código de la entrega
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.commit }}
+      - name: Confirmar el commit verificado
+        run: git log -1 --format="%H %ad %s" --date=iso
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias
+        working-directory: aplicacion
+        run: pip install -r requirements.txt
+      - name: Correr las pruebas de aceptación
+        working-directory: aplicacion
+        run: python -m pytest -v
