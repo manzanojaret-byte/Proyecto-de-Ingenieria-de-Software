@@ -166,6 +166,7 @@ p{margin:0}
 .guion small{display:block;font-size:16.5px;line-height:1.36;margin-top:5px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--curva),opacity .5s}
 .guion small.si{color:var(--sello)}.guion small.no{color:var(--rojo)}
 .guion li.activo,.guion li.hecho{opacity:1}
+.guion li.siguiente{opacity:.78}
 .guion li.activo .n{border-color:var(--ambar);color:var(--ambar-osc);box-shadow:0 0 0 6px var(--ambar-suave)}
 .guion li.hecho .n{border-color:var(--sello);background:var(--sello);color:#fff}
 .guion li.hecho small{max-height:90px;opacity:1}
@@ -304,7 +305,7 @@ body.sin-anim .valor,body.sin-anim .proceso::before,body.sin-anim .fechas::after
 </section>
 
 <!-- 6 · simulación E1 -->
-<section class="hoja demo-hoja" data-fx="circle" data-demo="registrar" data-inicio="entrar" data-notas="Simulación con pantallas reales de la versión 1.2. Laura inicia sesión; intenta registrar 51 carpetas y el sistema no guarda (ERR-003); con 10 se genera el folio SOL-2026-0003. Flecha derecha: termina la simulación al instante; otra vez: siguiente hoja. R la repite.">
+<section class="hoja demo-hoja" data-fx="circle" data-demo="registrar" data-inicio="entrar" data-notas="Simulación con pantallas reales de la versión 1.2. Laura inicia sesión; intenta registrar 51 carpetas y el sistema no guarda (ERR-003); con 10 se genera el folio SOL-2026-0003. Cada clic o flecha derecha ejecuta un paso; si un paso va a la mitad, el clic lo termina. Después del último paso, el clic pasa a la siguiente hoja. R reinicia la simulación.">
  <div class="demo-cab"><h1 class="titulo">Registrar una solicitud</h1><span class="rf b">Escenario E1 · RF-001</span></div>
  <div class="demo">
   <div class="navegador b" role="img" aria-label="Simulación: la auxiliar inicia sesión, intenta registrar 51 carpetas y el sistema lo rechaza; con 10 se guarda con el folio SOL-2026-0003.">
@@ -324,7 +325,7 @@ body.sin-anim .valor,body.sin-anim .proceso::before,body.sin-anim .fechas::after
 </section>
 
 <!-- 7 · simulación E2 -->
-<section class="hoja demo-hoja" data-fx="deal" data-demo="entregar" data-inicio="s3" data-notas="El caso que usted nos planteó: 10 carpetas. Se entregan 6 con el mismo folio; el sistema no deja entregar 5 cuando faltan 4; con las 4 restantes pasa sola a Entregada y conserva las dos entregas. Flecha derecha: termina la simulación al instante; otra vez: siguiente hoja. R la repite.">
+<section class="hoja demo-hoja" data-fx="deal" data-demo="entregar" data-inicio="s3" data-notas="El caso que usted nos planteó: 10 carpetas. Se entregan 6 con el mismo folio; el sistema no deja entregar 5 cuando faltan 4; con las 4 restantes pasa sola a Entregada y conserva las dos entregas. Cada clic o flecha derecha ejecuta un paso; si un paso va a la mitad, el clic lo termina. Después del último paso, el clic pasa a la siguiente hoja. R reinicia la simulación.">
  <div class="demo-cab"><h1 class="titulo">Entregar por partes</h1><span class="rf b">Escenario E2 · RF-008</span></div>
  <div class="demo">
   <div class="navegador b" role="img" aria-label="Simulación: la solicitud pasa a En proceso, se entregan 6 de 10 carpetas, se rechaza entregar 5 cuando faltan 4 y con las 4 restantes pasa sola a Entregada.">
@@ -345,7 +346,7 @@ body.sin-anim .valor,body.sin-anim .proceso::before,body.sin-anim .fechas::after
 </section>
 
 <!-- 8 · simulación E3 -->
-<section class="hoja demo-hoja" data-fx="flip" data-demo="corregir" data-inicio="s2" data-notas="Corregir nunca borra. Sin motivo no se guarda (ERR-005); con motivo, la cantidad pasa de 10 a 8 y el historial conserva el valor anterior, el nuevo, el responsable y el motivo. Flecha derecha: termina la simulación al instante; otra vez: siguiente hoja. R la repite.">
+<section class="hoja demo-hoja" data-fx="flip" data-demo="corregir" data-inicio="s2" data-notas="Corregir nunca borra. Sin motivo no se guarda (ERR-005); con motivo, la cantidad pasa de 10 a 8 y el historial conserva el valor anterior, el nuevo, el responsable y el motivo. Cada clic o flecha derecha ejecuta un paso; si un paso va a la mitad, el clic lo termina. Después del último paso, el clic pasa a la siguiente hoja. R reinicia la simulación.">
  <div class="demo-cab"><h1 class="titulo">Corregir sin perder nada</h1><span class="rf b">Escenario E3 · RF-005</span></div>
  <div class="demo">
   <div class="navegador b" role="img" aria-label="Simulación: la corrección sin motivo se rechaza; con motivo, la cantidad pasa de 10 a 8 y el historial guarda el valor anterior, el nuevo, quién y por qué.">
@@ -365,7 +366,7 @@ body.sin-anim .valor,body.sin-anim .proceso::before,body.sin-anim .fechas::after
 </section>
 
 <!-- 9 · simulación E4 -->
-<section class="hoja demo-hoja" data-fx="deal" data-demo="buscar" data-inicio="buscar" data-notas="El folio exacto abre la solicitud; el rango de fechas incluye los extremos; la lista de pendientes solo muestra Registradas y En proceso. Flecha derecha: termina la simulación al instante; otra vez: siguiente hoja. R la repite.">
+<section class="hoja demo-hoja" data-fx="deal" data-demo="buscar" data-inicio="buscar" data-notas="El folio exacto abre la solicitud; el rango de fechas incluye los extremos; la lista de pendientes solo muestra Registradas y En proceso. Cada clic o flecha derecha ejecuta un paso; si un paso va a la mitad, el clic lo termina. Después del último paso, el clic pasa a la siguiente hoja. R reinicia la simulación.">
  <div class="demo-cab"><h1 class="titulo">Buscar y ver lo pendiente</h1><span class="rf b">Escenario E4 · RF-003 · RF-007</span></div>
  <div class="demo">
   <div class="navegador b" role="img" aria-label="Simulación: el folio exacto abre la solicitud, la búsqueda por rango encuentra las tres solicitudes y la lista de pendientes solo muestra lo que falta.">
@@ -525,43 +526,50 @@ function halo(d,q,m=6){const el=typeof q==='string'?$s(d,q):q;if(!el)return;cons
 const paso=(d,n)=>d.pasos.forEach((li,j)=>li.classList.toggle('activo',j===n));
 const hecho=(d,n)=>{const li=d.pasos[n];li.classList.remove('activo');li.classList.add('hecho');li.querySelector('.n').textContent='✓'};
 const GUIONES={
- registrar:async d=>{
-  paso(d,0);await escribe(d,'#usuario','lmendez');await escribe(d,'#clave','clave-segura');await pulsa(d,'button.p');await carga(d,'pendientes_inicio');
-  halo(d,'.sesion span',4);hecho(d,0);await espera(d,1400);
-  paso(d,1);await pulsa(d,'nav a[href="/registrar"]');await carga(d,'registrar');await fecha(d,'#fecha_solicitud','2026-12-05');
-  await elige(d,'#area_id','1');await elige(d,'#material_id','1');await escribe(d,'#cantidad','51');await pulsa(d,'button.p');await carga(d,'registrar_51');
-  halo(d,'.msj');halo(d,'#cantidad',4);hecho(d,1);await espera(d,1900);
-  paso(d,2);await escribe(d,'#cantidad','10',true);await pulsa(d,'button.p');await carga(d,'registrar_ok');halo(d,'.msj');hecho(d,2)},
- entregar:async d=>{
-  paso(d,0);await elige(d,'#destino','En proceso');await escribe(d,'#motivo_estado','Material pedido al almacén');await pulsa(d,'form[action$="/estado"] button');
-  await carga(d,'s3_en_proceso');halo(d,'h1 .b',4);halo(d,'.msj');hecho(d,0);await espera(d,1500);
-  paso(d,1);await escribe(d,'#entrega','6');await pulsa(d,'form[action$="/entrega"] button');await carga(d,'s3_entrega_6');halo(d,'.msj');
-  await espera(d,450);halo(d,dato(d,'Falta'),5);hecho(d,1);await espera(d,1700);
-  paso(d,2);await escribe(d,'#entrega','5');await pulsa(d,'form[action$="/entrega"] button');await carga(d,'s3_entrega_5');halo(d,'.msj');hecho(d,2);await espera(d,1800);
-  paso(d,3);await escribe(d,'#entrega','4',true);await pulsa(d,'form[action$="/entrega"] button');await carga(d,'s3_entregada');halo(d,'h1 .b',4);halo(d,'.msj');
-  hecho(d,3);await espera(d,1600);const t=$s(d,'main .tw');await muestra(d,t,.4);halo(d,t)},
- corregir:async d=>{
-  const f='form[action$="0002/corregir"]';
-  paso(d,0);await elige(d,'#campo','cantidad');await escribe(d,'#valor','8');await pulsa(d,f+' button');await carga(d,'s2_sin_motivo');halo(d,'.msj');hecho(d,0);await espera(d,1800);
-  paso(d,1);await escribe(d,'#motivo_corr','Sistemas pidió 8, no 10');await pulsa(d,f+' button');await carga(d,'s2_corregida');halo(d,'.msj');
-  await espera(d,450);halo(d,dato(d,'Cantidad solicitada'),5);hecho(d,1);await espera(d,1700);
-  paso(d,2);const t=trasTitulo(d,'Historial');await muestra(d,t,.3);await espera(d,200);halo(d,t.querySelector('tbody tr'),3);hecho(d,2)},
- buscar:async d=>{
-  paso(d,0);await escribe(d,'#folio','SOL-2026-0002');await pulsa(d,'button.p');await carga(d,'buscar_folio');halo(d,'h1',5);hecho(d,0);await espera(d,1500);
-  paso(d,1);await pulsa(d,'nav a[href="/buscar"]');await carga(d,'buscar');await elige(d,'#modo','rango');await fecha(d,'#f1','2026-12-01');await fecha(d,'#f2','2026-12-05');
-  await pulsa(d,'button.p');await carga(d,'buscar_rango');const t=$s(d,'main .tw');await muestra(d,t,.35);halo(d,t);hecho(d,1);await espera(d,1800);
-  paso(d,2);await pulsa(d,'nav a[href="/pendientes"]');await carga(d,'pendientes_final');halo(d,'main .tw');hecho(d,2)}};
+ registrar:[
+  async d=>{await escribe(d,'#usuario','lmendez');await escribe(d,'#clave','clave-segura');await pulsa(d,'button.p');await carga(d,'pendientes_inicio');halo(d,'.sesion span',4)},
+  async d=>{await pulsa(d,'nav a[href="/registrar"]');await carga(d,'registrar');await fecha(d,'#fecha_solicitud','2026-12-05');
+   await elige(d,'#area_id','1');await elige(d,'#material_id','1');await escribe(d,'#cantidad','51');await pulsa(d,'button.p');await carga(d,'registrar_51');
+   halo(d,'.msj');halo(d,'#cantidad',4)},
+  async d=>{await escribe(d,'#cantidad','10',true);await pulsa(d,'button.p');await carga(d,'registrar_ok');halo(d,'.msj')}],
+ entregar:[
+  async d=>{await elige(d,'#destino','En proceso');await escribe(d,'#motivo_estado','Material pedido al almacén');await pulsa(d,'form[action$="/estado"] button');
+   await carga(d,'s3_en_proceso');halo(d,'h1 .b',4);halo(d,'.msj')},
+  async d=>{await escribe(d,'#entrega','6');await pulsa(d,'form[action$="/entrega"] button');await carga(d,'s3_entrega_6');halo(d,'.msj');
+   await espera(d,450);halo(d,dato(d,'Falta'),5)},
+  async d=>{await escribe(d,'#entrega','5');await pulsa(d,'form[action$="/entrega"] button');await carga(d,'s3_entrega_5');halo(d,'.msj')},
+  async d=>{await escribe(d,'#entrega','4',true);await pulsa(d,'form[action$="/entrega"] button');await carga(d,'s3_entregada');halo(d,'h1 .b',4);halo(d,'.msj');
+   await espera(d,1400);const t=$s(d,'main .tw');await muestra(d,t,.4);halo(d,t)}],
+ corregir:[
+  async d=>{await elige(d,'#campo','cantidad');await escribe(d,'#valor','8');await pulsa(d,'form[action$="0002/corregir"] button');await carga(d,'s2_sin_motivo');halo(d,'.msj')},
+  async d=>{await escribe(d,'#motivo_corr','Sistemas pidió 8, no 10');await pulsa(d,'form[action$="0002/corregir"] button');await carga(d,'s2_corregida');halo(d,'.msj');
+   await espera(d,450);halo(d,dato(d,'Cantidad solicitada'),5)},
+  async d=>{const t=trasTitulo(d,'Historial');await muestra(d,t,.3);await espera(d,200);halo(d,t.querySelector('tbody tr'),3)}],
+ buscar:[
+  async d=>{await escribe(d,'#folio','SOL-2026-0002');await pulsa(d,'button.p');await carga(d,'buscar_folio');halo(d,'h1',5)},
+  async d=>{await pulsa(d,'nav a[href="/buscar"]');await carga(d,'buscar');await elige(d,'#modo','rango');await fecha(d,'#f1','2026-12-01');await fecha(d,'#f2','2026-12-05');
+   await pulsa(d,'button.p');await carga(d,'buscar_rango');const t=$s(d,'main .tw');await muestra(d,t,.35);halo(d,t)},
+  async d=>{await pulsa(d,'nav a[href="/pendientes"]');await carga(d,'pendientes_final');halo(d,'main .tw')}]};
 document.querySelectorAll('[data-demo]').forEach(h=>{const nav=h.querySelector('.navegador'),root=nav.querySelector('.app').attachShadow({mode:'open'});
  root.innerHTML=`<style>${CSS_APP}</style><div class="lienzo"><div class="cuerpo"></div></div>`;
  const d={h,nav,root,vista:nav.querySelector('.vista'),lienzo:root.querySelector('.lienzo'),cuerpo:root.querySelector('.cuerpo'),cursor:nav.querySelector('.cursor'),
   dir:nav.querySelector('.dir'),carga:nav.querySelector('.carga'),pasos:[...h.querySelectorAll('.guion li')],guion:GUIONES[h.dataset.demo],inicio:h.dataset.inicio,tok:0,rapido:false,corriendo:false};
  demos.set(h,d);reinicia(d)});
-function reinicia(d){d.pasos.forEach((li,j)=>{li.classList.remove('activo','hecho');li.querySelector('.n').textContent=j+1});
+function reinicia(d){d.pasos.forEach((li,j)=>{li.classList.remove('activo','hecho','siguiente');li.querySelector('.n').textContent=j+1});
  d.cursor.style.opacity=0;d.cx=520;d.cy=440;d.cursor.style.setProperty('--t','0ms');d.cursor.style.transform=`translate(${d.cx}px,${d.cy}px)`;pon(d,d.inicio)}
-function detiene(d){d.tok++;d.corriendo=false;d.nav.classList.remove('corre');d.lienzo.classList.remove('ya');d.nav.classList.remove('ya');reinicia(d)}
-async function corre(d,rapido){d.tok++;const t=d.tok;d.rapido=!!rapido;d.nav.classList.toggle('ya',d.rapido);reinicia(d);d.corriendo=true;d.nav.classList.add('corre');
- try{await espera(d,1000);d.cursor.style.opacity=1;await espera(d,300);await d.guion(d);await espera(d,500)}catch(e){if(e!==ALTO)console.error(e);return}
- if(t!==d.tok)return;d.cursor.style.opacity=0;d.corriendo=false;d.nav.classList.remove('corre');d.nav.classList.remove('ya');d.lienzo.classList.remove('ya')}
+const marca=d=>d.pasos.forEach((li,j)=>li.classList.toggle('siguiente',j===d.k&&!d.corriendo));
+function prepara(d){d.tok++;d.k=0;d.corriendo=false;d.rapido=false;d.nav.classList.remove('corre','ya');reinicia(d);d.lienzo.classList.remove('ya');marca(d);
+ const t=d.tok;setTimeout(()=>{if(t===d.tok)d.cursor.style.opacity=1},quieto?0:700)}
+function detiene(d){prepara(d);d.cursor.style.opacity=0}
+async function ejecuta(d,k,rapido){d.tok++;d.rapido=!!rapido;d.nav.classList.toggle('ya',d.rapido);d.lienzo.classList.toggle('ya',d.rapido);
+ d.corriendo=true;d.nav.classList.add('corre');d.cursor.style.opacity=1;paso(d,k);marca(d);
+ try{await d.guion[k](d)}catch(e){if(e!==ALTO)console.error(e);return false}
+ hecho(d,k);d.k=k+1;d.corriendo=false;d.nav.classList.remove('corre');marca(d);
+ if(d.k===d.guion.length){if(d.rapido)d.cursor.style.opacity=0;else{const t=d.tok;setTimeout(()=>{if(t===d.tok)d.cursor.style.opacity=0},900)}}
+ return true}
+async function completa(d,hasta){prepara(d);for(let j=0;j<=hasta;j++)if(!await ejecuta(d,j,true))return;
+ d.rapido=false;d.nav.classList.remove('ya');d.lienzo.classList.remove('ya')}
+window.__completa=()=>{const d=demos.get(H[i]);return d?completa(d,d.guion.length-1):null};
 function golpe(h){if(quieto)return;h.classList.remove('golpe');void h.offsetWidth;h.classList.add('golpe')}
 function estampa(s,h){s.classList.remove('cae');void s.offsetWidth;s.classList.add('cae');en(330,()=>golpe(h));if(s.dataset.confeti)en(350,()=>confeti(h))}
 function cuenta(h){h.querySelectorAll('[data-cuenta]').forEach(e=>{const fin=parseFloat(e.dataset.cuenta),dec=+(e.dataset.dec||0);if(quieto){e.textContent=fin.toFixed(dec);return}
@@ -572,7 +580,7 @@ function confeti(h){if(quieto)return;const c=document.createElement('canvas');c.
  for(let k=0;k<150;k++){const a=-Math.PI/2+(Math.random()-.5)*1.9,v=9+Math.random()*12;P.push({x:1000+Math.random()*80-40,y:200,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6.3,vr:(Math.random()-.5)*.4,w:7+Math.random()*7,h:4+Math.random()*5,c:col[k%col.length]})}
  const t0=performance.now();(function cuadro(t){const e=(t-t0)/1000;g.clearRect(0,0,1280,720);P.forEach(p=>{p.vy+=.38;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.globalAlpha=Math.max(0,1-e/3.2);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));g.restore()});
  if(e<3.3)requestAnimationFrame(cuadro);else c.remove()})(t0)}
-function activa(h){h.classList.add('listo');cuenta(h);h.querySelectorAll('.sello[data-cae]').forEach(s=>en(+s.dataset.cae,()=>estampa(s,h)));if(demos.has(h))corre(demos.get(h),quieto)}
+function activa(h){h.classList.add('listo');cuenta(h);h.querySelectorAll('.sello[data-cae]').forEach(s=>en(+s.dataset.cae,()=>estampa(s,h)));if(demos.has(h))prepara(demos.get(h))}
 function apaga(h){h.classList.remove('listo');h.querySelectorAll('.sello').forEach(s=>s.classList.remove('cae'));h.querySelectorAll('canvas.confeti').forEach(c=>c.remove());if(demos.has(h))detiene(demos.get(h))}
 const FX=['deal','flip','circle','dive'],CL=FX.flatMap(f=>[`in-${f}`,`out-${f}`,`in-${f}-back`,`out-${f}-back`]);
 function limpia(h){h.classList.remove(...CL,'golpe')}
@@ -595,9 +603,11 @@ addEventListener('keydown',e=>{const k=e.key;
  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();ve(i-1)}
  else if(k==='Home')ve(0);else if(k==='End')ve(H.length-1);
  else if(k==='n'||k==='N')notas.classList.toggle('on');else if(k==='f'||k==='F')pantalla();
- else if((k==='r'||k==='R')&&demos.has(H[i]))corre(demos.get(H[i]),quieto)
+ else if((k==='r'||k==='R')&&demos.has(H[i]))prepara(demos.get(H[i]))
  else if(k==='a'||k==='A')alterna()});
-function avanza(ox,oy){const d=demos.get(H[i]);if(d&&d.corriendo&&!d.rapido&&!anim){corre(d,true);return}ve(i+1,ox,oy)}
+function avanza(ox,oy){const d=demos.get(H[i]);
+ if(d&&(d.corriendo||d.k<d.guion.length)){if(anim)termina();if(d.corriendo)completa(d,d.k);else ejecuta(d,d.k,quieto);return}
+ ve(i+1,ox,oy)}
 function alterna(){try{localStorage.setItem('seo-sin-anim',quieto?'0':'1')}catch(e){}location.reload()}
 const av=document.getElementById('aviso');function aviso(t){av.textContent=t;av.classList.add('on');setTimeout(()=>av.classList.remove('on'),2200)}
 esc.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=esc.getBoundingClientRect(),ox=(e.clientX-r.left)/r.width*100,oy=(e.clientY-r.top)/r.height*100;ox<25?ve(i-1,ox,oy):avanza(ox,oy)});
